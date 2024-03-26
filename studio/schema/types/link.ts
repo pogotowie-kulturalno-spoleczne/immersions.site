@@ -21,7 +21,7 @@ const linkFields = (includeTitle: boolean = false) => [
     type: 'reference',
     to: [{ type: 'page' }],
     hidden: ({ parent }) => parent?.type !== 'internal',
-    validation: (Rule) => Rule.custom((value: any, context: any): CustomValidatorResult => {
+    validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
       if (context?.parent?.type === 'internal' && !value) {
         return 'Page is required';
       }
@@ -33,7 +33,7 @@ const linkFields = (includeTitle: boolean = false) => [
     title: 'URL',
     type: 'url',
     hidden: ({ parent }) => parent?.type !== 'external',
-    validation: (Rule) => Rule.custom((value: any, context: any): CustomValidatorResult => {
+    validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
       if (context?.parent?.type === 'external' && !value) {
         return 'URL is required';
       }

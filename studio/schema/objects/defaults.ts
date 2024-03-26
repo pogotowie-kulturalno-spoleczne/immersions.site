@@ -1,5 +1,5 @@
 import slugify from 'slugify';
-import { defineField } from 'sanity';
+import { Rule, defineField } from 'sanity';
 import { validateSlug } from './validation';
 
 export const title = (args: any = {}) => defineField({
@@ -26,7 +26,7 @@ export const slug = (args: any = {}) => defineField({
     source: 'title',
     slugify: (input: string) => slugify(input, { lower: true }),
   },
-  validation: (Rule) => Rule.required().custom(validateSlug),
+  validation: (Rule: Rule) => Rule.required().custom(validateSlug),
   ...args,
 });
 

@@ -10,7 +10,7 @@ export const frontPage = defineType({
       title: 'Title',
       type: 'string',
       description: 'The title in the header of the front page.',
-      validation: (Rule) => Rule.required(),
+      validation: Rule => Rule.required(),
     }),
   ],
 })
