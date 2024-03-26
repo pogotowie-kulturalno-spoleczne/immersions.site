@@ -5,6 +5,7 @@ import { recordingListItem } from './recordingListItem'
 import { frontPageListItem } from './frontPageListItem'
 import { subPagesListItem } from './subPagesListItem'
 import { settingsListItem } from './settingsListItem';
+import { partnerListItem } from './partnerListItem'
 
 export const structureConfig: StructureToolOptions = {
   structure: (S: StructureBuilder) => 
@@ -17,6 +18,7 @@ export const structureConfig: StructureToolOptions = {
         eventListItem(S),
         recordingListItem(S),
         activityListItem(S),
+        partnerListItem(S),
         S.divider(),
         settingsListItem(S),
         S.documentTypeListItem('media.tag'),

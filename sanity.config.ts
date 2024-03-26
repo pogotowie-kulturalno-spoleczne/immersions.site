@@ -11,7 +11,7 @@ import { schemaTypes } from './studio/schema'
 import { structureConfig } from './studio/structure'
 import LogoIcon from './studio/components/LogoIcon'
 
-const singletonTypes = new Set(['settings', 'frontPage', 'activityPage'])
+const singletonTypes = new Set(['settings', 'frontPage', 'activityPage', 'eventPage', 'partnerPage', 'recordingPage'])
 const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
 
 const plugins = [

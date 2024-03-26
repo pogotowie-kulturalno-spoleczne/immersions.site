@@ -3,22 +3,21 @@ import { defineField } from 'sanity';
 import { validateSlug } from './validation';
 
 export const title = (args: any = {}) => defineField({
-  ...args,
   name: 'title',
   title: 'Title',
   type: 'string',
+  ...args,
 });
 
 export const parentPage = (args: any = {}) => defineField({
-  ...args,
   name: 'parentPage',
   title: 'Parent Page',
   type: 'reference',
   to: [{ type: 'page' }],
+  ...args,
 });
 
 export const slug = (args: any = {}) => defineField({
-  ...args,
   title: 'Slug',
   name: 'slug',
   type: 'slug',
@@ -28,43 +27,43 @@ export const slug = (args: any = {}) => defineField({
     slugify: (input: string) => slugify(input, { lower: true }),
   },
   validation: (Rule) => Rule.required().custom(validateSlug),
+  ...args,
 });
 
 export const textContent = (args: any = {}) => defineField({
-  ...args,
   name: 'content',
   title: 'Content',
   type: 'text',
+  ...args,
 });
 
 export const blockContent = (args: any = {}) => defineField({
-  ...args,
   name: 'content',
   title: 'Content',
   type: 'blockContent',
+  ...args,
 });
 
 export const seoFields = (args: any = {}) => defineField({
-  ...args,
   name: 'seo',
   title: 'SEO',
   type: 'object',
   fields: [
-    {
+    defineField({
       name: 'metaTitle',
       title: 'Meta Title',
       type: 'string',
-      
-    },
-    {
+    }),
+    defineField({
       name: 'metaDescription',
       title: 'Meta Description',
       type: 'text',
-    },
-    {
+    }),
+    defineField({
       name: 'openGraphImage',
       title: 'Open Graph Image',
       type: 'image',
-    },
+    }),
   ],
+  ...args,
 });
