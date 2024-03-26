@@ -2,20 +2,21 @@ import { StructureBuilder } from 'sanity/structure';
 import { CalendarIcon, EditIcon } from '@sanity/icons';
 import { apiVersion } from '../env';
 
+const title = 'Events';
 export const eventListItem = (S: StructureBuilder) => 
   S.listItem()
-    .title('Events')
+    .title(title)
     .icon(CalendarIcon)
     .child(
       S.list()
-        .title('Events')
+        .title(title)
         .items([
           S.listItem()
             .title('Edit page')
             .icon(EditIcon)
             .child(
               S.document()
-                .title('Event Page')
+                .title(`${title} Page`)
                 .schemaType('eventPage')
                 .documentId('eventPage')
             ),
@@ -24,7 +25,8 @@ export const eventListItem = (S: StructureBuilder) =>
             .icon(CalendarIcon)
             .child(
               S.documentList()
-                .title('Events')
+                .title('Event')
+                .canHandleIntent(() => true)
                 .apiVersion(apiVersion)
                 .filter('_type == "event"')
                 .child((documentId) =>

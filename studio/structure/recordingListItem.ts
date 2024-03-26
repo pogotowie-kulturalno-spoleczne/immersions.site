@@ -2,20 +2,21 @@ import { StructureBuilder } from 'sanity/structure';
 import { PlayIcon, EditIcon } from '@sanity/icons';
 import { apiVersion } from '../env';
 
+const title = 'Recordings';
 export const recordingListItem = (S: StructureBuilder) => 
   S.listItem()
-    .title('Recordings')
+    .title(title)
     .icon(PlayIcon)
     .child(
       S.list()
-        .title('Recordings')
+        .title(title)
         .items([
           S.listItem()
             .title('Edit page')
             .icon(EditIcon)
             .child(
               S.document()
-                .title('Recordings Page')
+                .title(`${title} Page`)
                 .schemaType('recordingPage')
                 .documentId('recordingPage')
             ),
@@ -24,7 +25,8 @@ export const recordingListItem = (S: StructureBuilder) =>
             .icon(PlayIcon)
             .child(
               S.documentList()
-                .title('Recordings')
+                .title('Recording')
+                .canHandleIntent(() => true)
                 .apiVersion(apiVersion)
                 .filter('_type == "recording"')
                 .child((documentId) =>

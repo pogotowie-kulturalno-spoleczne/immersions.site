@@ -1,14 +1,15 @@
 import { StructureBuilder } from 'sanity/structure'
 import { CogIcon } from '@sanity/icons';
 
+const title = 'Settings';
 export const settingsListItem = (S: StructureBuilder) => 
   S.listItem()
-    .title('Settings')
+    .title(title)
     .icon(CogIcon)
     .id('settings')
     .child(
       S.document()
-        .title('Settings')
+        .title(title)
         .schemaType('settings')
         .documentId('settings')
     )
