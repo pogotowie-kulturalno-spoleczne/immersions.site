@@ -8,11 +8,8 @@ import { structureTool } from 'sanity/structure'
 import { apiVersion, dataset, projectId } from './studio/env'
 import { media } from 'sanity-plugin-media'
 import { schemaTypes } from './studio/schema'
-import { structureConfig } from './studio/structure'
+import { structureConfig, singletonTypes, singletonActions } from './studio/structure'
 import LogoIcon from './studio/components/LogoIcon'
-
-const singletonTypes = new Set(['settings', 'frontPage', 'activityPage', 'eventPage', 'partnerPage', 'recordingPage'])
-const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
 
 const plugins = [
   structureTool(structureConfig),

@@ -4,17 +4,21 @@ import { event } from './documents/event'
 import { page } from './documents/page'
 import { recording } from './documents/recording'
 import { partner } from './documents/partner'
-import blockContent from './types/blockContent'
+import blockContent from './objects/blockContent'
 import { settings } from './singletons/settings'
 import { frontPage } from './singletons/frontPage'
-import { linkWithTitle, link } from './types/link'
-import socialMediaLinks from './types/socialMediaLinks'
+import { linkWithTitle, link } from './objects/link'
+import socialMediaLinks from './objects/socialMediaLinks'
 import { activityPage } from './singletons/activityPage'
 import { eventPage } from './singletons/eventPage'
 import { recordingPage } from './singletons/recordingPage'
 import { partnerPage } from './singletons/partnerPage'
+import seo from './objects/seo'
 
 export const schemaTypes: SchemaTypeDefinition[] = [
+  // Objects
+  seo,
+
   // Types
   blockContent,
   linkWithTitle,

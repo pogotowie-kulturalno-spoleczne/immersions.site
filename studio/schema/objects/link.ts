@@ -1,28 +1,51 @@
 import { CustomValidatorResult, FieldDefinition, defineField, defineType } from 'sanity';
+import { listPages } from '../../structure';
 
 const linkFields = (includeTitle: boolean = false) => [
+  includeTitle ? defineField({
+    title: 'Title',
+    name: 'title',
+    type: 'string',
+    description: 'If left empty, the URL/title of the page will be used.',
+  }) : false,
   defineField({
     name: 'type',
     title: 'Type',
     type: 'string',
-    initialValue: 'internal',
+    initialValue: 'dynamicPage',
     options: {
       layout: 'radio',
       direction: 'horizontal',
       list: [
-        { title: 'Internal', value: 'internal' },
-        { title: 'External', value: 'external' },
+        { title: 'Dynamic Page', value: 'dynamicPage' },
+        { title: 'List page', value: 'listPage' },
+        { title: 'URL', value: 'external' },
       ],
     },
   }),
   defineField({
-    name: 'internalLink',
+    name: 'dynamicPage',
     title: 'Page',
     type: 'reference',
     to: [{ type: 'page' }],
-    hidden: ({ parent }) => parent?.type !== 'internal',
+    hidden: ({ parent }) => parent?.type !== 'dynamicPage',
     validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
-      if (context?.parent?.type === 'internal' && !value) {
+      if (context?.parent?.type === 'dynamicPage' && !value) {
+        return 'Page is required';
+      }
+      return true;
+    }),
+  }),
+  defineField({
+    name: 'listPage',
+    title: 'Page',
+    type: 'string',
+    options: {
+      list: listPages,
+    },
+    hidden: ({ parent }) => parent?.type !== 'listPage',
+    validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
+      if (context?.parent?.type === 'listPage' && !value) {
         return 'Page is required';
       }
       return true;
@@ -40,12 +63,6 @@ const linkFields = (includeTitle: boolean = false) => [
       return true;
     }),
   }),
-  includeTitle ? defineField({
-    title: 'Title',
-    name: 'Title',
-    type: 'string',
-    description: 'If left empty, the URL/title of the page will be used.',
-  }) : false,
   defineField({
     title: 'Open in new tab',
     name: 'targetBlank',
@@ -62,6 +79,11 @@ export const link = defineType({
     collapsed: true,
   },
   fields: linkFields(),
+  preview: {
+    select: {
+      title: 'title',
+    }
+  }
 });
 export const linkWithTitle = defineType({
   name: 'linkWithTitle',
@@ -72,4 +94,9 @@ export const linkWithTitle = defineType({
     collapsed: true,
   },
   fields: linkFields(true),
+  preview: {
+    select: {
+      title: 'title',
+    }
+  }
 });

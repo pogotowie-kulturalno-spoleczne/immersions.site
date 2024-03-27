@@ -1,5 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
-import { title, slug, textContent, seoFields } from '../objects/defaults';
+import { title, slug, textContent, seoFields } from '../defaults';
 import { CalendarIcon } from '@sanity/icons';
 
 export const event = defineType({

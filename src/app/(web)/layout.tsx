@@ -8,10 +8,11 @@ export default function Layout({
 }) {
   return (
     <body className={`${EuroTechnicExtended.variable} ${Eina.variable} no-transition`}>
-      <div className='z-10 relative pointer-events-none'>
-        {children}
-      </div>
-      
+      <main>      
+        <div className='z-10 relative pointer-events-none'>
+          {children}
+        </div>
+      </main>  
       <script dangerouslySetInnerHTML={{__html: `window.addEventListener('load', function() { document.body.classList.remove('no-transition'); });`}}></script>
       <script defer data-domain="immersions.site" src="https://plausible.ichiva.no/js/script.js"></script>
     </body>

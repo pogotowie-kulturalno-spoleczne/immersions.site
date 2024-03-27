@@ -47,23 +47,6 @@ export const blockContent = (args: any = {}) => defineField({
 export const seoFields = (args: any = {}) => defineField({
   name: 'seo',
   title: 'SEO',
-  type: 'object',
-  fields: [
-    defineField({
-      name: 'metaTitle',
-      title: 'Meta Title',
-      type: 'string',
-    }),
-    defineField({
-      name: 'metaDescription',
-      title: 'Meta Description',
-      type: 'text',
-    }),
-    defineField({
-      name: 'openGraphImage',
-      title: 'Open Graph Image',
-      type: 'image',
-    }),
-  ],
+  type: 'seo',
   ...args,
 });

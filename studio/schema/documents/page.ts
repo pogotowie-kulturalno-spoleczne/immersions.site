@@ -1,6 +1,6 @@
 import { defineType } from 'sanity'
 import { DocumentsIcon } from '@sanity/icons'
-import { title, slug, blockContent, seoFields } from '../objects/defaults';
+import { title, slug, blockContent, seoFields } from '../defaults';
 
 export const page = defineType({
   name: 'page',
@@ -21,6 +21,12 @@ export const page = defineType({
     select: {
       title: 'title',
       subtitle: 'slug.current'
+    },
+    prepare({ title, subtitle }) {
+      return {
+        title,
+        subtitle: `/${subtitle.replace(/^\//, '')}`
+      }
     }
   }
 })

@@ -1,6 +1,6 @@
 import { defineType } from 'sanity';
 import { ActivityIcon } from '@sanity/icons';
-import { title, textContent } from '../objects/defaults';
+import { title, textContent } from '../defaults';
 
 export const activity = defineType({
   name: 'activity',

@@ -1,6 +1,6 @@
 import { Rule, defineField, defineType } from 'sanity';
 import { DocumentsIcon } from '@sanity/icons';
-import { title, slug, blockContent, textContent, seoFields } from '../objects/defaults';
+import { title, slug, blockContent, textContent, seoFields } from '../defaults';
 
 export const partner = defineType({
   name: 'partner',
@@ -13,23 +13,34 @@ export const partner = defineType({
   ],
   fields: [
     title({ group: 'content' }),
+    defineField({
+      name: 'longTitle',
+      title: 'Long Title',
+      type: 'string',
+      description: 'This is the title that will be displayed on the partner page. If left empty, the title will be used.',
+    }),
     slug({ group: 'content' }),
     defineField({
       name: 'logo',
-      title: 'Logo',
+      title: 'Partner logo',
       type: 'image',
       group: 'content',
     }),
     textContent({ 
       name: 'intoText',
       title: 'Intro Text',
+      description: 'Short text that will be displayed in the listing, but also at the top of the partner single page.',
       validation: (Rule: Rule) => Rule.required(), 
       group: 'content'
     }),
-    blockContent({ group: 'content'}),
+    blockContent({ 
+      description: 'The main content of the partner page. This can include images, videos, and text.',
+      group: 'content'
+    }),
     defineField({
       name: 'url',
       title: 'URL',
+      description: 'The URL of the partner website. This will be used for the "Discover more"-button.',
       type: 'url',
       group: 'content',
     }),

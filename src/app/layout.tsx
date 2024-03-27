@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next'
+import './globals.css'
 
-const language = 'en';
+const language = 'en'
 export const metadata: Metadata = {
   title: 'Immersions',
   description: 'European hybrid music network for cultural peripheries',
-};
+}
 
 export default function RootLayout({
   children,
@@ -16,5 +16,5 @@ export default function RootLayout({
     <html lang={language}>
       {children}
     </html>
-  );
+  )
 }
