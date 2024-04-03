@@ -1,7 +1,3 @@
-/**
- * This configuration is used to for the Sanity Studio that’s mounted on the `/app/studio/[[...index]]/page.tsx` route
- */
-
 import { visionTool } from '@sanity/vision'
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
@@ -10,6 +6,7 @@ import { media } from 'sanity-plugin-media'
 import { schemaTypes } from './studio/schema'
 import { structureConfig, singletonTypes, singletonActions } from './studio/structure'
 import LogoIcon from './studio/components/LogoIcon'
+import { defaultTitle } from '@/constants'
 
 const plugins = [
   structureTool(structureConfig),
@@ -21,8 +18,8 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 export default defineConfig({
-  name: 'immersions',
-  title: 'IMMERSIONS',
+  name: defaultTitle.toLowerCase(),
+  title: defaultTitle.toUpperCase(),
   icon: LogoIcon,
   basePath: '/studio',
   projectId,
@@ -33,8 +30,6 @@ export default defineConfig({
     templates: (templates) => templates.filter(({ schemaType }) => !singletonTypes.has(schemaType)),
   },
   document: {
-    // For singleton types, filter out actions that are not explicitly included
-    // in the `singletonActions` list defined above
     actions: (input, context) =>
       singletonTypes.has(context.schemaType)
         ? input.filter(({ action }) => action && singletonActions.has(action))

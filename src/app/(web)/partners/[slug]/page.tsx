@@ -5,12 +5,16 @@ import SinglePartnerPagePreview from '@/components/templates/PartnerPage/Single/
 import { sanityFetch, token } from '@/../studio/lib/fetch'
 import { createPageQuery, singlePartnerQuery } from '@/../studio/lib/queries'
 import { draftMode } from 'next/headers'
+import { Metadata } from 'next'
+import { buildTitle } from '@/helpers'
 
 type Props = {
   params: {
     slug: string
   };
 };
+
+export const metadata: Metadata = { title: '' }
 
 export default async function Page({ params }: Props) {
   if (!params?.slug) {
@@ -22,6 +26,9 @@ export default async function Page({ params }: Props) {
     params: { slug: params.slug },
     tags: [`partnerPage-${params.slug}`],
   })
+
+  
+  metadata.title = buildTitle(data.page.title)
 
   if (!data || !data.page) {
     return notFound()

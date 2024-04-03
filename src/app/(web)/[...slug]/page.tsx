@@ -5,6 +5,10 @@ import PagePreview from '@/components/templates/Page/Preview'
 import { sanityFetch, token } from '@/../studio/lib/fetch'
 import { createPageQuery, pageQuery } from '@/../studio/lib/queries'
 import { draftMode } from 'next/headers'
+import { buildTitle } from '@/helpers'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = { title: '' }
 
 type Props = {
   params: {
@@ -22,13 +26,14 @@ export default async function Subpage({ params }: Props) {
   const data = await sanityFetch<PageWithExtras<Page>>({
     query: createPageQuery(pageQuery),
     params: { path },
-    tags: ['page'],
+    tags: [`page-${path}`],
   })
 
   if (!data || !data.page) {
     return notFound()
   }
 
+  metadata.title = buildTitle(data.page?.title ?? 'Events')
   const isDraftMode = draftMode().isEnabled
 
   if (isDraftMode && token) {

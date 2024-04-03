@@ -4,7 +4,10 @@ import FrontPagePreview from '@/components/templates/FrontPage/Preview'
 import { sanityFetch, token } from '@/../studio/lib/fetch'
 import { createPageQuery, frontPageQuery } from '@/../studio/lib/queries'
 import { draftMode } from 'next/headers'
-import Head from 'next/head'
+import { Metadata } from 'next'
+import { defaultDescription, defaultTitle, titleDelimiter } from '@/constants'
+
+export const metadata: Metadata = { title: '' }
 
 export default async function Home() {
   const data = await sanityFetch<PageWithExtras<FrontPage>>({
@@ -12,6 +15,7 @@ export default async function Home() {
     tags: ['frontPage'],
   })
 
+  metadata.title = `${defaultTitle} ${titleDelimiter} ${defaultDescription}`
   const isDraftMode = draftMode().isEnabled
 
   if (isDraftMode && token) {
@@ -21,12 +25,5 @@ export default async function Home() {
       </PreviewProvider>
     )
   }
-  return (
-    <>
-      <Head>
-        <title>My page title</title>
-      </Head>
-      <FrontPage data={data} />
-    </>
-  )
+  return <FrontPage data={data} />
 }
