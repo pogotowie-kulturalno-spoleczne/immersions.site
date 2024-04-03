@@ -15,9 +15,7 @@ export default async function Home() {
     tags: ['frontPage'],
   })
 
-  return <h1>hehe</h1>
-
-  /*const isDraftMode = draftMode().isEnabled
+  const isDraftMode = draftMode().isEnabled
 
   if (isDraftMode && token) {
     return (
@@ -26,5 +24,6 @@ export default async function Home() {
       </PreviewProvider>
     )
   }
-  return <FrontPage data={data} />*/
+  return <h1>hehe</h1>
+  //return <FrontPage data={data} />
 }
