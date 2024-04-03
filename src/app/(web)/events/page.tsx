@@ -6,7 +6,7 @@ import { eventPageQuery } from '@/../studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 
-export default async () => {
+export default async function Page() {
   const data = await sanityFetch<EventPage>({
     query: eventPageQuery,
     tags: ['eventPage'],

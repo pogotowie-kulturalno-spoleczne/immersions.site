@@ -4,6 +4,7 @@ import FrontPagePreview from '@/components/templates/FrontPage/Preview'
 import { sanityFetch, token } from '@/../studio/lib/fetch'
 import { createPageQuery, frontPageQuery } from '@/../studio/lib/queries'
 import { draftMode } from 'next/headers'
+import Head from 'next/head'
 
 export default async function Home() {
   const data = await sanityFetch<PageWithExtras<FrontPage>>({
@@ -20,5 +21,12 @@ export default async function Home() {
       </PreviewProvider>
     )
   }
-  return <FrontPage data={data} />
+  return (
+    <>
+      <Head>
+        <title>My page title</title>
+      </Head>
+      <FrontPage data={data} />
+    </>
+  )
 }

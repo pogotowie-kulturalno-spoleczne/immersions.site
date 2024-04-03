@@ -1,10 +1,10 @@
 import { PortableText } from '@portabletext/react';
 
-export default ({
+export default function SinglePartnerPage ({
   data,
 }: {
   data: SinglePartnerPage
-}) => {
+}) {
   return (
     <main>
       <div className="flex flex-col gap-section">

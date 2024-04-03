@@ -12,7 +12,7 @@ type Props = {
   };
 };
 
-export default async ({ params }: Props) => {
+export default async function Page({ params }: Props) {
   if (!params?.slug) {
     return notFound()
   }

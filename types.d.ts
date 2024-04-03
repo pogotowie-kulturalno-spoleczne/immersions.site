@@ -141,10 +141,9 @@ declare global {
   } & PageMeta<Type>
 
   type FrontPage = {
-    _type: 'frontPage'
-    title: string,
+    title: string
     seo: Seo
-  } & PageMeta<'page'>
+  } & PageMeta<'frontPage'>
 
   type ImageReference = {
     _type: 'image'

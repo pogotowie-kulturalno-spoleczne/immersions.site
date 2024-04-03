@@ -1,10 +1,10 @@
 import { PortableText } from '@portabletext/react';
 
-export default ({
+export default function RecordingPage ({
   data,
 }: {
   data: RecordingPage
-}) => {
+}) {
   return (
     <main>
       <div className="flex flex-col gap-section">

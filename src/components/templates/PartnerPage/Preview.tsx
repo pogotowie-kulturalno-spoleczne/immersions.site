@@ -5,11 +5,11 @@ import { useParams } from 'next/navigation'
 import PartnerPage from './index'
 import { createPageQuery, frontPageQuery } from '@/../studio/lib/queries'
 
-const ActivityPagePreview = ({
+export default function PartnerPagePreview ({
   data: serverData,
 }: {
   data: PartnerPage
-}) => {
+}) {
   const params = useParams()
   const [data] = useLiveQuery(
     serverData,
@@ -19,5 +19,3 @@ const ActivityPagePreview = ({
 
   return <PartnerPage data={data} />
 }
-
-export default ActivityPagePreview

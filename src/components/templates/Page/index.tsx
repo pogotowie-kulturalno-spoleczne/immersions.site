@@ -6,7 +6,7 @@ const Page = ({
   return (
     <main>
       <div className="flex flex-col gap-section">
-        "{data.page.title}"
+        {data.page.title}
       </div>
     </main>
   )

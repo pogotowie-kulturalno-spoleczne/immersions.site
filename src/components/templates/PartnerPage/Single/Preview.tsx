@@ -5,11 +5,11 @@ import { useParams } from 'next/navigation'
 import SinglePartnerPageComponent from './index'
 import { createPageQuery, singlePartnerQuery } from '@/../studio/lib/queries'
 
-export default ({
+export default function SinglePartnerPagePreview ({
   data: serverData,
 }: {
   data: SinglePartnerPage
-}) => {
+}) {
   const params = useParams()
   const [data] = useLiveQuery(
     serverData,
