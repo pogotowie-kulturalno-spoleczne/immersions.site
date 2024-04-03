@@ -6,21 +6,30 @@ import { recordingPageQuery } from '@/../studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
-import { buildTitle } from '@/helpers'
+import { buildTitle, notFoundMetadata } from '@/helpers'
 
-export const metadata: Metadata = { title: '' }
-
-export default async function Page() {
-  const data = await sanityFetch<RecordingPage>({
+const getData = async () => {
+  return await sanityFetch<RecordingPage>({
     query: recordingPageQuery,
     tags: ['recordingPage'],
   })
+}
 
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await getData()
+  if (!data || !data.page) {
+    return notFoundMetadata()
+  }
+  return {
+    title: buildTitle(data.page?.title ?? 'Recordings'),
+  }
+}
+
+export default async function Page() {
+  const data = await getData()
   if (!data) {
     return notFound()
   }
-
-  metadata.title = buildTitle(data.page?.title ?? 'Recordings')
 
   const isDraftMode = draftMode().isEnabled
 

@@ -1,7 +1,7 @@
-import { buildTitle } from '@/helpers'
+import { buildTitle, notFoundMetadata } from '@/helpers'
 import { Metadata } from 'next'
 
-export const metadata: Metadata = { title: buildTitle('Could not find page') }
+export const generateMetadata = (): Metadata => notFoundMetadata()
 
 export default async function NotFound() {
   return (

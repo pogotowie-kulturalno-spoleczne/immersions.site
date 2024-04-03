@@ -5,10 +5,8 @@ import PagePreview from '@/components/templates/Page/Preview'
 import { sanityFetch, token } from '@/../studio/lib/fetch'
 import { createPageQuery, pageQuery } from '@/../studio/lib/queries'
 import { draftMode } from 'next/headers'
-import { buildTitle } from '@/helpers'
+import { buildTitle, generateDefaultMetadata, notFoundMetadata } from '@/helpers'
 import { Metadata } from 'next'
-
-export const metadata: Metadata = { title: '' }
 
 type Props = {
   params: {
@@ -16,24 +14,36 @@ type Props = {
   };
 };
 
-export default async function Subpage({ params }: Props) {
-  if (!params?.slug) {
-    return notFound()
-  }
-
-  const path = params.slug.join('/')
-
-  const data = await sanityFetch<PageWithExtras<Page>>({
+const getData = async (path: string) => {
+  return await sanityFetch<PageWithExtras<Page>>({
     query: createPageQuery(pageQuery),
     params: { path },
     tags: [`page-${path}`],
   })
+}
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (!params?.slug) {
+    return generateDefaultMetadata()
+  }
+  const data = await getData(params.slug.join('/'))
+  if (!data || !data.page) {
+    return notFoundMetadata()
+  }
+  return {
+    title: buildTitle(data.page?.title ?? 'Events'),
+  }
+}
+
+export default async function Subpage({ params }: Props) {
+  if (!params?.slug) {
+    return notFound()
+  }
+  const data = await getData(params.slug.join('/'))
   if (!data || !data.page) {
     return notFound()
   }
 
-  metadata.title = buildTitle(data.page?.title ?? 'Events')
   const isDraftMode = draftMode().isEnabled
 
   if (isDraftMode && token) {

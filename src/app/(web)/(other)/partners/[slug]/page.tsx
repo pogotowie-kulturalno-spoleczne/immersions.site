@@ -6,7 +6,7 @@ import { sanityFetch, token } from '@/../studio/lib/fetch'
 import { createPageQuery, singlePartnerQuery } from '@/../studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { Metadata } from 'next'
-import { buildTitle } from '@/helpers'
+import { buildTitle, notFoundMetadata } from '@/helpers'
 
 type Props = {
   params: {
@@ -14,22 +14,32 @@ type Props = {
   };
 };
 
-export const metadata: Metadata = { title: '' }
+const getData = async (slug: string) => {
+  return await sanityFetch<SinglePartnerPage>({
+    query: createPageQuery(singlePartnerQuery),
+    params: { slug: slug },
+    tags: [`partnerPage-${slug}`],
+  })
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (!params?.slug) {
+    return notFoundMetadata('partner')
+  }
+  const data = await getData(params.slug)
+  if (!data || !data.page) {
+    return notFoundMetadata('partner')
+  }
+  return {
+    title: buildTitle(data.page?.title ?? 'Partner'),
+  }
+}
 
 export default async function Page({ params }: Props) {
   if (!params?.slug) {
     return notFound()
   }
-
-  const data = await sanityFetch<SinglePartnerPage>({
-    query: createPageQuery(singlePartnerQuery),
-    params: { slug: params.slug },
-    tags: [`partnerPage-${params.slug}`],
-  })
-
-  
-  metadata.title = buildTitle(data.page.title)
-
+  const data = await getData(params?.slug)
   if (!data || !data.page) {
     return notFound()
   }

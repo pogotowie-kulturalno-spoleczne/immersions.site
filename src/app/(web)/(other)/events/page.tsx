@@ -6,21 +6,32 @@ import { eventPageQuery } from '@/../studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
-import { buildTitle } from '@/helpers'
+import { buildTitle, notFoundMetadata } from '@/helpers'
 
-export const metadata: Metadata = { title: '' }
-
-export default async function Page() {
-  const data = await sanityFetch<EventPage>({
+const getData = async () => {
+  return await sanityFetch<EventPage>({
     query: eventPageQuery,
     tags: ['eventPage'],
   })
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await getData()
+  if (!data || !data.page) {
+    return notFoundMetadata()
+  }
+  return {
+    title: buildTitle(data.page?.title ?? 'Events'),
+  }
+}
+
+export default async function Page() {
+  const data = await getData()
 
   if (!data) {
     return notFound()
   }
 
-  metadata.title = buildTitle(data.page?.title ?? 'Events')
   const isDraftMode = draftMode().isEnabled
 
   if (isDraftMode && token) {
