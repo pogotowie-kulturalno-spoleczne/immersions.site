@@ -24,6 +24,5 @@ export default async function Home() {
       </PreviewProvider>
     )
   }
-  return <h1>hehe</h1>
-  //return <FrontPage data={data} />
+  return <FrontPage data={data} />
 }

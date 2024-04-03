@@ -19,7 +19,7 @@ export default function FrontPage ({
         </div>
         <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-32 gap-x-12 justify-center'>
           <div className='text-offwhite font-eina text-lg sm:text-xl xl:text-lg 2xl:text-xl uppercase text-center sm:text-right'>
-            {data.page.title}
+            {data.page?.title}
           </div>
           <DotsIcon className='w-24 sm:w-32 fill-offwhite' />
         </div>
