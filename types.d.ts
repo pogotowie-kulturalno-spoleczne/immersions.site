@@ -49,7 +49,7 @@ declare global {
 
   type SinglePartnerPage = {
     page: Partner
-  } & PageWithExtras<SingletonPage<'partnerPage'>>
+  } & PageWithExtras<Page>
   
   type PartnerPage = {
     partners: Partner[]
@@ -81,6 +81,16 @@ declare global {
   type FooterData = {
     fundingNoteLink: LinkWithTitle
     socialMediaLinks: SocialMediaLinks
+  }
+
+  type Sitemap = {
+    pages: Page[]
+    partners: any
+    activityPage: SingletonPage<'activityPage'>
+    eventPage: SingletonPage<'eventPage'>
+    partnerPage: SingletonPage<'partnerPage'>
+    recordingPage: SingletonPage<'recordingPage'>
+    frontPage: FrontPage
   }
 
   type SocialMediaLinks = {
@@ -117,6 +127,8 @@ declare global {
     seo: Seo
   } & PageMeta<'page'>
 
+  type SinglePartner = Partner & PageMeta<'page'>
+
   type Activity = {
     title: string
     content?: string
@@ -144,6 +156,12 @@ declare global {
     title: string
     seo: Seo
   } & PageMeta<'frontPage'>
+
+  type StaticPage = {
+    title: string
+    value: string
+    type: 'eventPage' | 'activityPage' | 'partnerPage' | 'recordingPage'
+  }
 
   type ImageReference = {
     _type: 'image'

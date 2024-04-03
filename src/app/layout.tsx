@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import './globals.css'
+import './styling/globals.css'
 import { defaultDescription, defaultTitle } from '@/constants';
 
 const language = 'en'

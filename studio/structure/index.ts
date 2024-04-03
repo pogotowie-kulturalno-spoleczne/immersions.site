@@ -9,11 +9,11 @@ import { partnerListItem } from './partnerListItem'
 
 export const singletonTypes = new Set(['settings', 'frontPage', 'activityPage', 'eventPage', 'partnerPage', 'recordingPage'])
 export const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
-export const listPages = [
-  { title: 'Events', value: 'events' },
-  { title: 'Activities', value: 'activities' },
-  { title: 'Partners', value: 'partners' },
-  { title: 'Recordings', value: 'recordings' },
+export const listPages: StaticPage[] = [
+  { title: 'Events', value: 'events', type: 'eventPage' },
+  { title: 'Activities', value: 'activities', type: 'activityPage' },
+  { title: 'Partners', value: 'partners', type: 'partnerPage' },
+  { title: 'Recordings', value: 'recordings', type: 'recordingPage' },
 ]
 
 export const structureConfig: StructureToolOptions = {

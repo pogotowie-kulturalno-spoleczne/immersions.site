@@ -29,10 +29,25 @@ export const singleTonPage = groq`
   ${pageMeta}
 `
 
+export const partnerItem = groq`
+  title,
+  longTitle,
+  slug,
+  logo->,
+  introText,
+  content,
+  url,
+  links,
+`
+
 export const eventPage = singleTonPage
 export const activityPage = singleTonPage
 export const recordingPage = singleTonPage
 export const partnerPage = singleTonPage
+export const singlePartnerPage = groq`
+  ${partnerItem}
+  ${pageMeta}
+`
 
 export const link = groq`
   dynamicPage->,
@@ -44,17 +59,6 @@ export const link = groq`
 export const linkWithTitle = groq`
   title,
   ${link}
-`
-
-export const partnerItem = groq`
-  title,
-  longTitle,
-  slug,
-  logo->,
-  introText,
-  content,
-  url,
-  links,
 `
 
 export const eventItem = groq`

@@ -8,10 +8,26 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        offwhite: '#eed7c6',
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      },
+      fontFamily: {
+        eina: ['var(--font-eina)'],
+        arial: ['var(--font-arial)'],
+        'euro-technic-extended': ['var(--font-euro-technic-extended)'],
+      },
+      fontSize: {
+        '10xl': '9rem',
+        '11xl': '10rem',
+        '12xl': '11rem',
+      },
+      maxWidth: {
+        '8xl': '96rem',
       },
     },
   },

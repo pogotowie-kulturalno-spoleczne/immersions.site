@@ -6,3 +6,10 @@ export const buildTitle = (title: string): string => {
   }
   return defaultTitle
 }
+
+export const scrollBelowFold = (e: React.MouseEvent<HTMLElement>) => {
+  const element = (e.target as HTMLElement)?.closest('header')
+  if (element?.nextSibling) {
+    (element.nextSibling as HTMLDivElement).scrollIntoView({ behavior: 'smooth' })
+  }
+}

@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Generated using https://cssgrid-generator.netlify.app/ */
+.frontPageGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(10, 1fr);
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+}
+  
+.frontPageGrid-header { grid-area: 1 / 1 / 3 / 2; }
+.frontPageGrid-content { grid-area: 4 / 1 / 8 / 2; }
+.frontPageGrid-aboveTheFold { grid-area: 8 / 1 / 11 / 2; }
