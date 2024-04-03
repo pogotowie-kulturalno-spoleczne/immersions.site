@@ -40,7 +40,7 @@ const linkFields = (includeTitle: boolean = false) => [
     type: 'reference',
     description: 'An internal page. Use the search field to find the page.',
     to: [{ type: 'page' }],
-    hidden: ({ document }) => document?.type !== 'dynamicPage',
+    hidden: ({ parent }) => parent?.type !== 'dynamicPage',
     validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
       if (maybeSkipValidation(context)) {
         return true
@@ -59,7 +59,7 @@ const linkFields = (includeTitle: boolean = false) => [
     options: {
       list: listPages,
     },
-    hidden: ({ document }) => document?.type !== 'listPage',
+    hidden: ({ parent }) => parent?.type !== 'listPage',
     validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
       if (maybeSkipValidation(context)) {
         return true
@@ -75,7 +75,7 @@ const linkFields = (includeTitle: boolean = false) => [
     title: 'URL',
     type: 'string',
     description: 'Can be both a internal (relative) or external URL.',
-    hidden: ({ document }) => document?.type !== 'url',
+    hidden: ({ parent }) => parent?.type !== 'url',
     validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
       if (maybeSkipValidation(context)) {
         return true

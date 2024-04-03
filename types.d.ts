@@ -91,7 +91,7 @@ declare global {
   }
 
   type Navigation = {
-    menuItems: linkWithTitle[]
+    menuItems: LinkWithTitle[]
   }
 
   type Settings = FooterData & Navgation

@@ -13,7 +13,7 @@ export const recording = defineType({
       name: 'date',
       title: 'Date',
       description: 'Publish date.',
-      type: 'datetime',
+      type: 'date',
     }),
     defineField({
       name: 'activity',
@@ -54,4 +54,16 @@ export const recording = defineType({
       hidden: ({ document }) => document?.type !== 'imageWithLink',
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      date: 'date',
+    },
+    prepare({ title, date }) {
+      return {
+        title,
+        subtitle: date,
+      }
+    }
+  }
 })

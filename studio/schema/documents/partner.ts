@@ -72,4 +72,16 @@ export const partner = defineType({
     }),
     seoFields({ group: 'seo' }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      slug: 'slug.current',
+    },
+    prepare({ title, slug }) {
+      return {
+        title,
+        subtitle: `/partners/${slug}`
+      }
+    }
+  }
 })

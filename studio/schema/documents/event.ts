@@ -53,4 +53,17 @@ export const event = defineType({
       ],
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+      date: 'date',
+      activity: 'activity.title',
+    },
+    prepare({ title, activity, date }) {
+      return {
+        title,
+        subtitle: [activity, date].filter(Boolean).join(' - ')
+      }
+    }
+  }
 })
