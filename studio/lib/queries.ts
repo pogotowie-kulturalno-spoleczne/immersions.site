@@ -10,13 +10,13 @@ export const pageQuery = groq`*[_type == 'page' && slug.current == $path][0]{
 }`
 
 export const sitemapQuery = groq `{
-  'pages': *[_type == 'page'] { ${page} },
-  'partners': *[_type == 'partner'] { ${singlePartnerPage} },
+  'pages': *[_type == 'page']{ ${page} },
+  'partners': *[_type == 'partner']{ ${singlePartnerPage} },
   'activityPage': *[_type == 'activityPage'][0]{ ${activityPage} },
   'eventPage': *[_type == 'eventPage'][0]{ ${eventPage} },
   'partnerPage': *[_type == 'partnerPage'][0]{ ${partnerPage} },
   'recordingPage': *[_type == 'recordingPage'][0]{ ${recordingPage} },
-  'frontPage': *[_type == 'frontPage'][0]{ ${frontPage} },
+  'frontPage': ${frontPageQuery},
 }`
 
 export const recordingPageQuery = groq`{
@@ -27,7 +27,7 @@ export const recordingPageQuery = groq`{
 
 export const eventPageQuery = groq`{
   'page': *[_type == 'eventPage'][0]{ ${eventPage} },
-  'events': *[_type == 'event' && dateTime(date + 'T23:59:59Z') >= dateTime(now())] { ${eventItem} },
+  'events': *[_type == 'event' && dateTime(date + 'T23:59:59Z') >= dateTime(now())]{ ${eventItem} },
   'pastEvents': *[_type == 'event' && dateTime(date + 'T23:59:59Z') < dateTime(now())],
   ${globalData}
 }`

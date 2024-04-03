@@ -13,7 +13,7 @@ export default function FrontPage ({
 }) {
   return (
     <>
-      <FrontPageHeader title={data.page.title}>
+      <FrontPageHeader>
         <div className='frontPageGrid-header pt-10'>
           <Header />
         </div>

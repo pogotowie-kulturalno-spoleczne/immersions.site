@@ -11,8 +11,8 @@ export const frontPage = defineType({
   ],
   fields: [
     title({
-      group: 'content',
       description: 'The title in the header of the front page.',
+      group: 'content',
     }),
     seoFields({ group: 'seo' }),
   ],
