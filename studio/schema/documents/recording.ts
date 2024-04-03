@@ -1,6 +1,6 @@
 import { defineField, defineType } from 'sanity';
 import { PlayIcon } from '@sanity/icons';
-import { title, slug, textContent, seoFields } from '../defaults';
+import { title } from '../defaults';
 
 export const recording = defineType({
   name: 'recording',
@@ -12,6 +12,7 @@ export const recording = defineType({
     defineField({
       name: 'date',
       title: 'Date',
+      description: 'Publish date.',
       type: 'datetime',
     }),
     defineField({
@@ -47,7 +48,7 @@ export const recording = defineType({
       hidden: ({ document }) => document?.type !== 'imageWithLink',
     }),
     defineField({
-      name: 'linkWithTitle',
+      name: 'link',
       title: 'Link',
       type: 'link',
       hidden: ({ document }) => document?.type !== 'imageWithLink',

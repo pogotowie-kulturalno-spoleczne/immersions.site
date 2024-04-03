@@ -7,33 +7,25 @@ export const event = defineType({
   title: 'Events',
   type: 'document',
   icon: CalendarIcon,
-  groups: [
-    { title: 'Content', name: 'content', default: true },
-    { title: 'SEO', name: 'seo' },
-  ],
   fields: [
-    title({ group: 'content' }),
-    slug({ group: 'content' }),
-    textContent({ group: 'content' }),
+    title(),
+    textContent(),
     defineField({
       name: 'date',
       title: 'Date',
       type: 'date',
-      group: 'content'
     }),
     defineField({
       name: 'activity',
       title: 'Activity',
       type: 'reference',
       to: [{ type: 'activity' }],
-      group: 'content'
     }),
     defineField({
       name: 'linkTitle',
       title: 'Link Title',
       description: 'This text will be displayed above the links.',
       type: 'string',
-      group: 'content'
     }),
     defineField({
       name: 'links',
@@ -59,8 +51,6 @@ export const event = defineType({
           ]
         })
       ],
-      group: 'content',
     }),
-    seoFields({ group: 'seo' }),
   ],
 })

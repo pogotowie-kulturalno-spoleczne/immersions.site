@@ -1,11 +1,11 @@
 import { StructureBuilder } from 'sanity/structure';
 import { StarIcon } from '@sanity/icons';
-import { listItemHelper } from './helpers';
+import { documentListItem } from './helpers';
 
-export const partnerListItem = (S: StructureBuilder) => listItemHelper({ 
+export const partnerListItem = (S: StructureBuilder) => documentListItem( 
   S, 
-  documentType: 'partner', 
-  singular: 'Partner', 
-  plural: 'Partners', 
-  icon: StarIcon
-})
+  'partner', 
+  'Partner', 
+  'Partners', 
+  StarIcon
+)

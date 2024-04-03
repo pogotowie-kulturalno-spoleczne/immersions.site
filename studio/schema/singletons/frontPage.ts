@@ -1,16 +1,19 @@
-import { defineField, defineType } from 'sanity'
+import { defineType } from 'sanity'
+import { seoFields, title } from '../defaults'
 
 export const frontPage = defineType({
   name: 'frontPage',
   title: 'Front Page',
   type: 'document',
+  groups: [
+    { title: 'Content', name: 'content', default: true },
+    { title: 'SEO', name: 'seo' },
+  ],
   fields: [
-    defineField({
-      name: 'title',
-      title: 'Title',
-      type: 'string',
+    title({
+      group: 'content',
       description: 'The title in the header of the front page.',
-      validation: Rule => Rule.required(),
     }),
+    seoFields({ group: 'seo' }),
   ],
 })

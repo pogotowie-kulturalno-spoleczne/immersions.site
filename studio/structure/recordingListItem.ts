@@ -1,11 +1,11 @@
 import { StructureBuilder } from 'sanity/structure';
 import { PlayIcon } from '@sanity/icons';
-import { listItemHelper } from './helpers';
+import { documentListItem } from './helpers';
 
-export const recordingListItem = (S: StructureBuilder) => listItemHelper({ 
+export const recordingListItem = (S: StructureBuilder) => documentListItem(
   S, 
-  documentType: 'recording',
-  singular: 'Recording',
-  plural: 'Recordings',
-  icon: PlayIcon
-})
+  'recording',
+  'Recording',
+  'Recordings',
+  PlayIcon
+)

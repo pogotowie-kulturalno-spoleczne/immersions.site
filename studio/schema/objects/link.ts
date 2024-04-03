@@ -1,6 +1,17 @@
 import { CustomValidatorResult, FieldDefinition, defineField, defineType } from 'sanity';
 import { listPages } from '../../structure';
 
+const maybeSkipValidation = (context: any): boolean|undefined => {
+  // Context based validation, not sure how to move this to the upper levels of the field hierarchy
+  switch (context.document._type) {
+    case 'recording':
+      if (context.document.type !== 'imageWithLink') {
+        return true;
+      }
+      break
+  }
+}
+
 const linkFields = (includeTitle: boolean = false) => [
   includeTitle ? defineField({
     title: 'Title',
@@ -19,7 +30,7 @@ const linkFields = (includeTitle: boolean = false) => [
       list: [
         { title: 'Dynamic Page', value: 'dynamicPage' },
         { title: 'List page', value: 'listPage' },
-        { title: 'URL', value: 'external' },
+        { title: 'URL', value: 'url' },
       ],
     },
   }),
@@ -27,9 +38,13 @@ const linkFields = (includeTitle: boolean = false) => [
     name: 'dynamicPage',
     title: 'Page',
     type: 'reference',
+    description: 'An internal page. Use the search field to find the page.',
     to: [{ type: 'page' }],
-    hidden: ({ parent }) => parent?.type !== 'dynamicPage',
+    hidden: ({ document }) => document?.type !== 'dynamicPage',
     validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
+      if (maybeSkipValidation(context)) {
+        return true
+      }
       if (context?.parent?.type === 'dynamicPage' && !value) {
         return 'Page is required';
       }
@@ -40,11 +55,15 @@ const linkFields = (includeTitle: boolean = false) => [
     name: 'listPage',
     title: 'Page',
     type: 'string',
+    description: 'An internal page that lists items. Use the dropdown to select a page.',
     options: {
       list: listPages,
     },
-    hidden: ({ parent }) => parent?.type !== 'listPage',
+    hidden: ({ document }) => document?.type !== 'listPage',
     validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
+      if (maybeSkipValidation(context)) {
+        return true
+      }
       if (context?.parent?.type === 'listPage' && !value) {
         return 'Page is required';
       }
@@ -52,12 +71,16 @@ const linkFields = (includeTitle: boolean = false) => [
     }),
   }),
   defineField({
-    name: 'externalLink',
+    name: 'url',
     title: 'URL',
-    type: 'url',
-    hidden: ({ parent }) => parent?.type !== 'external',
+    type: 'string',
+    description: 'Can be both a internal (relative) or external URL.',
+    hidden: ({ document }) => document?.type !== 'url',
     validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
-      if (context?.parent?.type === 'external' && !value) {
+      if (maybeSkipValidation(context)) {
+        return true
+      }
+      if (context?.parent?.type === 'url' && !value) {
         return 'URL is required';
       }
       return true;
@@ -68,7 +91,27 @@ const linkFields = (includeTitle: boolean = false) => [
     name: 'targetBlank',
     type: 'boolean',
   }),
-].filter(Boolean) as FieldDefinition[];
+].filter(Boolean) as FieldDefinition[]
+
+const resolveTitleByLinkType = ({ type, dynamicPage, listPage, url }: BaseLink): any|undefined => {
+  switch (type) {
+    case 'dynamicPage':
+      return {
+        title: dynamicPage,
+        subtitle: 'Page',
+      }
+    case 'listPage':
+      return {
+        title: listPage,
+        subtitle: 'Page',
+      }
+    case 'url':
+      return {
+        title: url,
+        subtitle: 'URL',
+      }
+  }
+}
 
 export const link = defineType({
   name: 'link',
@@ -81,10 +124,21 @@ export const link = defineType({
   fields: linkFields(),
   preview: {
     select: {
-      title: 'title',
+      type: 'type',
+      dynamicPage: 'dynamicPage.title',
+      listPage: 'listPage',
+      url: 'url',
+    },
+    prepare({ type, dynamicPage, listPage, url }) {
+      const byType = resolveTitleByLinkType({ type, dynamicPage, listPage, url })
+      if (byType) {
+        return byType;
+      }
+      return { title: 'Unknown link type' }
     }
   }
 });
+
 export const linkWithTitle = defineType({
   name: 'linkWithTitle',
   title: 'Link with title',
@@ -97,6 +151,20 @@ export const linkWithTitle = defineType({
   preview: {
     select: {
       title: 'title',
+      type: 'type',
+      dynamicPage: 'dynamicPage.title',
+      listPage: 'listPage',
+      url: 'url',
+    },
+    prepare({ title, type, dynamicPage, listPage, url }) {
+      if (title) {
+        return { title }
+      }
+      const byType = resolveTitleByLinkType({ type, dynamicPage, listPage, url })
+      if (byType) {
+        return byType;
+      }
+      return { title: 'Unknown link type' }
     }
   }
 });

@@ -1,19 +1,14 @@
 import { StructureBuilder } from 'sanity/structure'
-import { apiVersion } from '../env'
 
-const title = 'Sub pages';
 export const subPagesListItem = (S: StructureBuilder) =>
-  S.listItem()
-    .title(title)
-    .id('subpages')
+  S.documentTypeListItem('page')
+    .title('Sub Pages')
     .child(
       S.documentTypeList('page')
-        .title(title)
-        .apiVersion(apiVersion)
-        .filter('_type == "page"')
-        .child((documentId: string) =>
+        .title('Sub Pages')
+        .child((id) =>
           S.document()
-            .documentId(documentId)
+            .documentId(id)
             .schemaType('page')
-        ),
+      ),
     )

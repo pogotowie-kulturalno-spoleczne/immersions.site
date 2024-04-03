@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
 
 export const settings = defineType({
   name: 'settings',
@@ -25,10 +25,10 @@ export const settings = defineType({
       type: 'array',
       group: 'header',
       of: [
-        {
+        defineArrayMember({
           type: 'linkWithTitle',
           title: 'Link',
-        }
+        })
       ],
     }),
     defineField({

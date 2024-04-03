@@ -1,19 +1,39 @@
-import { MenuItem, MenuItemBuilder, StructureBuilder } from 'sanity/structure';
+import {  MenuItem, MenuItemBuilder, StructureBuilder } from 'sanity/structure';
 import { EditIcon } from '@sanity/icons';
-import { apiVersion } from '../env';
 import React from 'react';
 
-type Props = {
-  S: StructureBuilder,
-  documentType: string,
-  singular: string,
-  plural: string,
-  icon: React.ComponentType,
-  documentListMenuItems?: (MenuItem | MenuItemBuilder)[] | false,
+export const getDefaultDocumentNode = (S: StructureBuilder) => {
+  return [
+    S.view.form().icon(EditIcon),
+  ]
 }
 
-export const listItemHelper = ({ S, documentType, singular, plural, icon, documentListMenuItems = false }: Props) => {
-  return S.listItem()
+export const singletonListItem = (
+  S: StructureBuilder,
+  documentType: string,
+  title: string,
+  icon: React.ComponentType
+) => 
+  S.listItem()
+    .title(title)
+    .icon(icon)
+    .id(documentType)
+    .child(
+      S.document()
+        .title(title)
+        .schemaType(documentType)
+        .documentId(documentType)
+    )
+
+export const documentListItem = (
+  S: StructureBuilder,
+  documentType: string,
+  singular: string, 
+  plural: string,
+  icon: React.ComponentType,
+  documentListMenuItems?: (MenuItem | MenuItemBuilder)[] | false
+) => 
+  S.listItem()
     .title(plural)
     .icon(icon)
     .child(
@@ -29,23 +49,18 @@ export const listItemHelper = ({ S, documentType, singular, plural, icon, docume
                 .schemaType(`${documentType}Page`)
                 .documentId(`${documentType}Page`)
             ),
-          S.listItem()
+          S.documentTypeListItem(documentType)
             .title(`${singular} Items`)
-            .icon(icon)
             .child(
-              S.documentList()
-                .title(singular)
+              S.documentTypeList(documentType)
                 .menuItems(documentListMenuItems ? documentListMenuItems : (S.documentTypeList(documentType).getMenuItems() || []))
-                .canHandleIntent(() => true)
-                .apiVersion(apiVersion)
-                .filter(`_type == "${documentType}"`)
-                .child((documentId) =>
+                .child((id) =>
                   S.document()
-                    .documentId(documentId)
+                    .documentId(id)
                     .schemaType(documentType)
-                ),
-            ),
+                    .views(getDefaultDocumentNode(S)),
+              ),
+            )
         ])
-  )
-}
+    )
   

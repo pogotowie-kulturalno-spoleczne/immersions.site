@@ -1,14 +1,5 @@
 import { StructureBuilder } from 'sanity/structure'
 import { HomeIcon } from '@sanity/icons'
+import { singletonListItem } from './helpers'
 
-export const frontPageListItem = (S: StructureBuilder) =>
-  S.listItem()
-  .title('Front Page')
-  .id('frontPage')
-  .icon(HomeIcon)
-  .child(
-    S.document()
-      .title('Front Page')
-      .schemaType('frontPage')
-      .documentId('frontPage')
-  )
+export const frontPageListItem = (S: StructureBuilder) => singletonListItem(S, 'frontPage', 'Front Page', HomeIcon)

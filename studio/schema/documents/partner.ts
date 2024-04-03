@@ -1,4 +1,4 @@
-import { Rule, defineField, defineType } from 'sanity';
+import { Rule, defineArrayMember, defineField, defineType } from 'sanity';
 import { DocumentsIcon } from '@sanity/icons';
 import { title, slug, blockContent, textContent, seoFields } from '../defaults';
 
@@ -27,7 +27,7 @@ export const partner = defineType({
       group: 'content',
     }),
     textContent({ 
-      name: 'intoText',
+      name: 'introText',
       title: 'Intro Text',
       description: 'Short text that will be displayed in the listing, but also at the top of the partner single page.',
       validation: (Rule: Rule) => Rule.required(), 
@@ -50,18 +50,23 @@ export const partner = defineType({
       description: 'Used for social media etc.',
       type: 'array',
       of : [
-        {
-          name: 'Title',
-          title: 'title',
-          type: 'string',
-          validation: Rule => Rule.required(),
-        },
-        {
-          name: 'URL',
-          title: 'url',
-          type: 'url',
-          validation: Rule => Rule.required(),
-        },
+        defineArrayMember({
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Title',
+              type: 'string',
+              validation: Rule => Rule.required(),
+            }),
+            defineField({
+              name: 'url',
+              title: 'URL',
+              type: 'url',
+              validation: Rule => Rule.required(),
+            }),
+          ]
+        }),
       ],
       group: 'content',
     }),
