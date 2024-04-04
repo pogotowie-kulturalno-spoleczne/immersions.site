@@ -5,18 +5,9 @@ export const settings = defineType({
   title: 'Settings',
   type: 'document',
   groups: [
-    {
-      title: 'Header',
-      name: 'header',
-    },
-    {
-      title: 'Footer',
-      name: 'footer',
-    },
-    {
-      title: 'Social media',
-      name: 'socialMedia',
-    },
+    { title: 'Header', name: 'header', default: true },
+    { title: 'Footer', name: 'footer' },
+    { title: 'Social media', name: 'socialMedia' },
   ],
   fields: [
     defineField({
