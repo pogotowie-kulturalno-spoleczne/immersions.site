@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation'
-import PreviewProvider from '@/components/PreviewProvider'
-import Page from '@/components/templates/Page'
-import PagePreview from '@/components/templates/Page/Preview'
-import { sanityFetch, token } from '@/../studio/lib/fetch'
-import { createPageQuery, pageQuery } from '@/../studio/lib/queries'
+import PreviewProvider from '@/src/components/PreviewProvider'
+import Page from '@/src/components/templates/Page'
+import PagePreview from '@/src/components/templates/Page/Preview'
+import { sanityFetch, token } from '@/studio/lib/fetch'
+import { createPageQuery, pageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
-import { buildTitle, generateDefaultMetadata, notFoundMetadata } from '@/helpers'
+import { buildTitle, generateDefaultMetadata, notFoundMetadata } from '@/src/helpers'
 import { Metadata } from 'next'
 
 type Props = {

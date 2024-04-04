@@ -3,7 +3,7 @@
 import { useLiveQuery } from 'next-sanity/preview'
 import { useParams } from 'next/navigation'
 import SinglePartnerPageComponent from './index'
-import { createPageQuery, singlePartnerQuery } from '@/../studio/lib/queries'
+import { createPageQuery, singlePartnerQuery } from '@/studio/lib/queries'
 
 export default function SinglePartnerPagePreview ({
   data: serverData,

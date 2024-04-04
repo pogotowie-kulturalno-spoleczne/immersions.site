@@ -1,4 +1,4 @@
-import { defaultDescription, defaultTitle, titleDelimiter } from '@/constants'
+import { defaultDescription, defaultTitle, titleDelimiter } from '@/src/constants'
 import { Metadata } from 'next'
 
 export const buildTitle = (title: string): string => {

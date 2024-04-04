@@ -1,4 +1,4 @@
-import { frontPage, globalData, eventPage, recordingPage, singlePartnerPage, partnerPage, activityPage, eventItem, activityItem, recordingItem, partnerItem, page } from './fragments'
+import { frontPage, globalData, eventPageItem, recordingPageItem, singlePartnerPageItem, partnerPageItem, activityPageItem, eventItem, activityItem, recordingItem, partnerItem, page, navigationItems } from './fragments'
 import { groq } from 'next-sanity'
 
 export const frontPageQuery = groq`*[_type == 'frontPage'][0]{
@@ -9,37 +9,53 @@ export const pageQuery = groq`*[_type == 'page' && slug.current == $path][0]{
   ${page}
 }`
 
+const partnerPageBaseQuery = groq`*[_type == 'partnerPage'][0]`
+const eventPageBaseQuery = groq`*[_type == 'eventPage'][0]`
+const activityPageBaseQuery = groq`*[_type == 'activityPage'][0]`
+const recordingPageBaseQuery = groq`*[_type == 'recordingPage'][0]`
+
+const futureEventsQuery = groq`*[_type == 'event' && dateTime(date + 'T23:59:59Z') >= dateTime(now())]{ ${eventItem} }`
+const pastEventsQuery = groq`*[_type == 'event' && dateTime(date + 'T23:59:59Z') < dateTime(now())]{ ${eventItem} }`
+
 export const sitemapQuery = groq `{
   'pages': *[_type == 'page']{ ${page} },
-  'partners': *[_type == 'partner']{ ${singlePartnerPage} },
-  'activityPage': *[_type == 'activityPage'][0]{ ${activityPage} },
-  'eventPage': *[_type == 'eventPage'][0]{ ${eventPage} },
-  'partnerPage': *[_type == 'partnerPage'][0]{ ${partnerPage} },
-  'recordingPage': *[_type == 'recordingPage'][0]{ ${recordingPage} },
+  'partners': *[_type == 'partner']{ ${singlePartnerPageItem} },
+  'activityPage': ${activityPageBaseQuery} { ${activityPageItem} },
+  'eventPage': ${eventPageBaseQuery} { ${eventPageItem} },
+  'partnerPage': ${partnerPageBaseQuery} { ${partnerPageItem} },
+  'recordingPage': ${recordingPageBaseQuery} { ${recordingPageItem} },
   'frontPage': ${frontPageQuery},
 }`
 
+export const navigationQuery = groq `*[_type == 'settings'][0] {
+  'menuItems': ${navigationItems}
+  'activityPage': ${activityPageBaseQuery} { title },
+  'eventPage': ${eventPageBaseQuery} { title },
+  'partnerPage': ${partnerPageBaseQuery} { title },
+  'recordingPage': ${recordingPageBaseQuery} { title },
+}`
+
 export const recordingPageQuery = groq`{
-  'page': *[_type == 'recordingPage'][0]{ ${recordingPage} },
+  'page': ${recordingPageBaseQuery} { ${recordingPageItem} },
   'recordings': *[_type == 'recording']{ ${recordingItem} },
   ${globalData}
 }`
 
 export const eventPageQuery = groq`{
-  'page': *[_type == 'eventPage'][0]{ ${eventPage} },
-  'events': *[_type == 'event' && dateTime(date + 'T23:59:59Z') >= dateTime(now())]{ ${eventItem} },
-  'pastEvents': *[_type == 'event' && dateTime(date + 'T23:59:59Z') < dateTime(now())],
+  'page': ${eventPageBaseQuery} { ${eventPageItem} },
+  'events': ${futureEventsQuery},
+  'pastEvents': ${pastEventsQuery},
   ${globalData}
 }`
 
 export const partnerPageQuery = groq`{
-  'page': *[_type == 'partnerPage'][0]{ ${partnerPage} },
+  'page': ${partnerPageBaseQuery} { ${partnerPageItem} },
   'partners': *[_type == 'partner']{ ${partnerItem} },
   ${globalData}
 }`
 
 export const activityPageQuery = groq`{
-  'page': *[_type == 'activityPage'][0]{ ${activityPage} },
+  'page': ${activityPageBaseQuery} { ${activityPageItem} },
   'activities': *[_type == 'activity']{ ${activityItem} },
   ${globalData}
 }`
@@ -49,7 +65,7 @@ export const partnerQuery = groq`*[_type == 'page' && slug.current == $path][0]{
 }`
 
 export const singlePartnerQuery = groq`*[_type == 'partner' && slug.current == $slug][0]{
-  ${singlePartnerPage}
+  ${singlePartnerPageItem}
 }`
 
 export const createPageQuery = (query: string) => {

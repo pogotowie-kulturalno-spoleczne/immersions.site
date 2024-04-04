@@ -102,6 +102,10 @@ declare global {
 
   type Navigation = {
     menuItems: LinkWithTitle[]
+    activityPage: SingletonPage<'activityPage'>
+    eventPage: SingletonPage<'eventPage'>
+    partnerPage: SingletonPage<'partnerPage'>
+    recordingPage: SingletonPage<'recordingPage'>
   }
 
   type Settings = FooterData & Navgation

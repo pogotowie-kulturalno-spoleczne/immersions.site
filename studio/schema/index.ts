@@ -14,10 +14,12 @@ import { eventPage } from './singletons/eventPage'
 import { recordingPage } from './singletons/recordingPage'
 import { partnerPage } from './singletons/partnerPage'
 import seo from './objects/seo'
+import menuItem from './objects/menuItem'
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // Objects
   seo,
+  menuItem,
 
   // Types
   blockContent,

@@ -12,7 +12,7 @@ const maybeSkipValidation = (context: any): boolean|undefined => {
   }
 }
 
-const linkFields = (includeTitle: boolean = false) => [
+export const linkFields = (includeTitle: boolean = false) => [
   includeTitle ? defineField({
     title: 'Title',
     name: 'title',
@@ -93,7 +93,7 @@ const linkFields = (includeTitle: boolean = false) => [
   }),
 ].filter(Boolean) as FieldDefinition[]
 
-const resolveTitleByLinkType = ({ type, dynamicPage, listPage, url }: BaseLink): any|undefined => {
+export const resolveTitleByLinkType = ({ type, dynamicPage, listPage, url }: BaseLink): any|undefined => {
   switch (type) {
     case 'dynamicPage':
       return {
@@ -103,7 +103,7 @@ const resolveTitleByLinkType = ({ type, dynamicPage, listPage, url }: BaseLink):
     case 'listPage':
       return {
         title: listPage,
-        subtitle: 'Page',
+        subtitle: 'List Page',
       }
     case 'url':
       return {

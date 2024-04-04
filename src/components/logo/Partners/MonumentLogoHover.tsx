@@ -1,5 +1,5 @@
-import MonumentLogoOutline from '@/components/logo/Partners/MonumentLogoOutline';
-import MonumentLogo from '@/components/logo/Partners/MonumentLogo';
+import MonumentLogoOutline from '@/src/components/logo/Partners/MonumentLogoOutline';
+import MonumentLogo from '@/src/components/logo/Partners/MonumentLogo';
 import classNames from 'classnames';
 
 const MonumentLogoHover = (props: any) => {

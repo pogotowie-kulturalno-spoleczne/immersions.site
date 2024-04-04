@@ -26,8 +26,7 @@ export const settings = defineType({
       group: 'header',
       of: [
         defineArrayMember({
-          type: 'linkWithTitle',
-          title: 'Link',
+          type: 'menuItem',
         })
       ],
     }),

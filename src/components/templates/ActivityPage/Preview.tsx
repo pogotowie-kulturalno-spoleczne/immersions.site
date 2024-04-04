@@ -3,7 +3,7 @@
 import { useLiveQuery } from 'next-sanity/preview'
 import { useParams } from 'next/navigation'
 import ActivityPage from './index'
-import { activityPageQuery } from '@/../studio/lib/queries'
+import { activityPageQuery } from '@/studio/lib/queries'
 
 const ActivityPagePreview = ({
   data: serverData,

@@ -40,16 +40,17 @@ export const partnerItem = groq`
   links,
 `
 
-export const eventPage = singleTonPage
-export const activityPage = singleTonPage
-export const recordingPage = singleTonPage
-export const partnerPage = singleTonPage
-export const singlePartnerPage = groq`
+export const eventPageItem = singleTonPage
+export const activityPageItem = singleTonPage
+export const recordingPageItem = singleTonPage
+export const partnerPageItem = singleTonPage
+export const singlePartnerPageItem = groq`
   ${partnerItem}
   ${pageMeta}
 `
 
 export const link = groq`
+  type,
   dynamicPage->,
   listPage,
   url,
@@ -84,10 +85,14 @@ export const recordingItem = groq`
   linkWithTitle,
 `
 
-export const settings = groq`
-  'menuItems': menuItems[] {
+export const navigationItems = groq`
+  menuItems[] {
     ${linkWithTitle}
   },
+`
+
+export const settings = groq`
+  'menuItems': ${navigationItems}
   fundingNoteLink {
     ${linkWithTitle}
   },

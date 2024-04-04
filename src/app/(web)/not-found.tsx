@@ -1,4 +1,4 @@
-import { buildTitle, notFoundMetadata } from '@/helpers'
+import { notFoundMetadata } from '@/src/helpers'
 import { Metadata } from 'next'
 
 export const generateMetadata = (): Metadata => notFoundMetadata()

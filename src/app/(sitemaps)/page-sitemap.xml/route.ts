@@ -1,8 +1,8 @@
 import { getServerSideSitemap } from 'next-sitemap'
-import { getProductionUrl } from '@/../studio/lib/helpers'
-import { listPages } from '@/../studio/structure'
-import { sanityFetch } from '@/../studio/lib/fetch'
-import { sitemapQuery } from '@/../studio/lib/queries'
+import { getProductionUrl } from '@/studio/lib/helpers'
+import { listPages } from '@/studio/structure'
+import { sanityFetch } from '@/studio/lib/fetch'
+import { sitemapQuery } from '@/studio/lib/queries'
 
 type SitemapItem = {
   loc: string

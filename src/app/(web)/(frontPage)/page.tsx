@@ -1,11 +1,11 @@
-import PreviewProvider from '@/components/PreviewProvider'
-import FrontPage from '@/components/templates/FrontPage'
-import FrontPagePreview from '@/components/templates/FrontPage/Preview'
-import { sanityFetch, token } from '@/../studio/lib/fetch'
-import { createPageQuery, frontPageQuery } from '@/../studio/lib/queries'
+import PreviewProvider from '@/src/components/PreviewProvider'
+import FrontPage from '@/src/components/templates/FrontPage'
+import FrontPagePreview from '@/src/components/templates/FrontPage/Preview'
+import { sanityFetch, token } from '@/studio/lib/fetch'
+import { createPageQuery, frontPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import type { Metadata } from 'next'
-import { generateDefaultMetadata } from '@/helpers'
+import { generateDefaultMetadata } from '@/src/helpers'
 
 export const generateMetadata = (): Metadata => generateDefaultMetadata()
 

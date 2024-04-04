@@ -3,7 +3,7 @@
 import { useLiveQuery } from 'next-sanity/preview'
 import { useParams } from 'next/navigation'
 import Page from './index'
-import { createPageQuery, frontPageQuery } from '@/../studio/lib/queries'
+import { createPageQuery, frontPageQuery } from '@/studio/lib/queries'
 
 const PagePreview = ({
   data: serverData,

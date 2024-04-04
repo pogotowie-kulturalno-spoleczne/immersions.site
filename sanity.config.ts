@@ -6,7 +6,7 @@ import { media } from 'sanity-plugin-media'
 import { schemaTypes } from './studio/schema'
 import { structureConfig, singletonTypes, singletonActions } from './studio/structure'
 import LogoIcon from './studio/components/LogoIcon'
-import { defaultTitle } from '@/constants'
+import { defaultTitle } from '@/src/constants'
 
 const plugins = [
   structureTool(structureConfig),

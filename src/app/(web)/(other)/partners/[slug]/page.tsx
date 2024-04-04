@@ -1,12 +1,12 @@
 import { notFound } from 'next/navigation'
-import PreviewProvider from '@/components/PreviewProvider'
-import SinglePartnerPage from '@/components/templates/PartnerPage/Single'
-import SinglePartnerPagePreview from '@/components/templates/PartnerPage/Single/Preview'
-import { sanityFetch, token } from '@/../studio/lib/fetch'
-import { createPageQuery, singlePartnerQuery } from '@/../studio/lib/queries'
+import PreviewProvider from '@/src/components/PreviewProvider'
+import SinglePartnerPage from '@/src/components/templates/PartnerPage/Single'
+import SinglePartnerPagePreview from '@/src/components/templates/PartnerPage/Single/Preview'
+import { sanityFetch, token } from '@/studio/lib/fetch'
+import { createPageQuery, singlePartnerQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { Metadata } from 'next'
-import { buildTitle, notFoundMetadata } from '@/helpers'
+import { buildTitle, notFoundMetadata } from '@/src/helpers'
 
 type Props = {
   params: {

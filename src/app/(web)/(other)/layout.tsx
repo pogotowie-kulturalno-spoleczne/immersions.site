@@ -1,6 +1,6 @@
-import Footer from '@/components/layout/Footer';
-import Header from '@/components/layout/Header';
-import HeaderContainer from '@/components/layout/Header/HeaderContainer';
+import Footer from '@/src/components/layout/Footer';
+import Header from '@/src/components/layout/Header';
+import HeaderContainer from '@/src/components/layout/Header/HeaderContainer';
 
 export default function Layout({
   children, // will be a page or nested layout

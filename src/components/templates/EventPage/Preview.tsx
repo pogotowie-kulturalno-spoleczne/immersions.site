@@ -3,7 +3,7 @@
 import { useLiveQuery } from 'next-sanity/preview'
 import { useParams } from 'next/navigation'
 import EventPage from './index'
-import { eventPageQuery } from '@/../studio/lib/queries'
+import { eventPageQuery } from '@/studio/lib/queries'
 
 const EventPagePreview = ({
   data: serverData,
