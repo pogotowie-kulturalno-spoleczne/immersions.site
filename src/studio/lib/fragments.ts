@@ -91,11 +91,20 @@ export const navigationItems = groq`
   },
 `
 
+export const mailchimpConfig = groq`
+  mailchimpConfig {
+    apiKey,
+    listId,
+    dataCenter,
+  },
+`
+
 export const settings = groq`
   'menuItems': ${navigationItems}
   fundingNoteLink {
     ${linkWithTitle}
   },
+  ${mailchimpConfig}
   socialMediaLinks {
     soundcloudUrl,
     instagramUrl,

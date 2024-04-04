@@ -3,9 +3,13 @@
 import AnimatedDots from '@/components/Icons/AnimatedDots'
 import { scrollBelowFold } from '@/helpers'
 
-export default function ScrollBelowFold() {
+type Props = {
+  className?: string
+}
+
+export default function ScrollBelowFold({ className = '' }: Props) {
   return (
-    <button type='button' onClick={scrollBelowFold}>
+    <button type='button' className={`${className}`} onClick={scrollBelowFold}>
       <AnimatedDots />
     </button>
   )

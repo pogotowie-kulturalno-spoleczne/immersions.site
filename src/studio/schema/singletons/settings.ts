@@ -7,6 +7,7 @@ export const settings = defineType({
   groups: [
     { title: 'Header', name: 'header', default: true },
     { title: 'Footer', name: 'footer' },
+    { title: 'Mailchimp', name: 'mailchimp' },
     { title: 'Social media', name: 'socialMedia' },
   ],
   fields: [
@@ -20,6 +21,12 @@ export const settings = defineType({
           type: 'menuItem',
         })
       ],
+    }),
+    defineField({
+      name: 'mailchimpConfig',
+      title: 'Mailchimp config',
+      type: 'mailchimpConfig',
+      group: 'mailchimp',
     }),
     defineField({
       name: 'fundingNoteLink',

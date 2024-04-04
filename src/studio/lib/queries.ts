@@ -1,4 +1,4 @@
-import { frontPage, globalData, eventPageItem, recordingPageItem, singlePartnerPageItem, partnerPageItem, activityPageItem, eventItem, activityItem, recordingItem, partnerItem, page, navigationItems } from './fragments'
+import { frontPage, globalData, eventPageItem, recordingPageItem, singlePartnerPageItem, partnerPageItem, activityPageItem, eventItem, activityItem, recordingItem, partnerItem, page, navigationItems, mailchimpConfig } from './fragments'
 import { groq } from 'next-sanity'
 
 export const frontPageQuery = groq`*[_type == 'frontPage'][0]{
@@ -16,6 +16,10 @@ const recordingPageBaseQuery = groq`*[_type == 'recordingPage'][0]`
 
 const futureEventsQuery = groq`*[_type == 'event' && dateTime(date + 'T23:59:59Z') >= dateTime(now())]{ ${eventItem} }`
 const pastEventsQuery = groq`*[_type == 'event' && dateTime(date + 'T23:59:59Z') < dateTime(now())]{ ${eventItem} }`
+
+export const mailchimpConfigQuery = groq`*[_type == 'settings'][0]{
+  ${mailchimpConfig}
+}`
 
 export const sitemapQuery = groq `{
   'pages': *[_type == 'page']{ ${page} },

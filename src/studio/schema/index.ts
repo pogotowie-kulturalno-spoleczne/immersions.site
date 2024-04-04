@@ -15,11 +15,13 @@ import { recordingPage } from './singletons/recordingPage'
 import { partnerPage } from './singletons/partnerPage'
 import seo from './objects/seo'
 import menuItem from './objects/menuItem'
+import mailchimpConfig from './objects/mailchimpConfig'
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // Objects
   seo,
   menuItem,
+  mailchimpConfig,
 
   // Types
   blockContent,

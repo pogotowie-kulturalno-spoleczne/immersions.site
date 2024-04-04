@@ -83,6 +83,16 @@ declare global {
     socialMediaLinks: SocialMediaLinks
   }
 
+  type MailchimpConfigObject = {
+    mailchimpConfig: MailchimpConfig
+  }
+
+  type MailchimpConfig = {
+    listId: string
+    dataCenter: string
+    apiKey: string
+  }
+
   type Sitemap = {
     pages: Page[]
     partners: any
@@ -114,7 +124,7 @@ declare global {
     recordingPage: SingletonPage<'recordingPage'>
   }
 
-  type Settings = FooterData & Navgation
+  type Settings = FooterData & Navgation & MailchimpConfig
 
   type PageMeta<T> = {
     _type: T

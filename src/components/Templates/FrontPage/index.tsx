@@ -4,8 +4,9 @@ import Header from '@/components/Layout/Header'
 import HeaderTextWithSymbol from '@/components/Layout/Header/HeaderTextWithSymbol'
 import Main from '@/components/Layout/Section/Main'
 import Section from '@/components/Layout/Section'
+import NewsletterSignup from './NewsletterSignup'
 
-export default async function FrontPage ({
+export default async function FrontPage({
   data,
   navigation,
 }: {
@@ -21,8 +22,12 @@ export default async function FrontPage ({
         <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-32 gap-x-12 justify-center'>
           <HeaderTextWithSymbol data={data} />
         </div>
-        <div className='frontPageGrid-aboveTheFold flex items-center justify-center pt-4'>
-          <ScrollBelowFold />
+        <div className='frontPageGrid-aboveTheFold flex items-center justify-between pt-4'>
+          <div className='flex-1'></div>
+          <div className='flex-1 flex justify-center items-center'>
+            <ScrollBelowFold />
+          </div>
+          <NewsletterSignup className='flex-1 place-self-end pb-12' />
         </div>
       </FrontPageHeader>
 
