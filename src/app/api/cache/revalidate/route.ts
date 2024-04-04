@@ -6,7 +6,7 @@ import { parseBody } from 'next-sanity/webhook'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0;
-const tags = ['frontPage', 'sitemap', 'eventPage', 'partnerPage', 'recordingPage', 'activityPage', 'pages', 'partnerPages']
+const tags = ['frontPage', 'sitemap', 'eventPage', 'partnerPage', 'recordingPage', 'activityPage', 'pages', 'partnerPages', 'navigation']
 
 const revalidateAll = () => {
   tags.map(revalidateTag)
@@ -24,12 +24,13 @@ export async function POST(req: NextRequest) {
       return new Response(JSON.stringify({message, isValidSignature, body}), {status: 401})
     }
 
-    console.log('body', body)
-
     if (!body?._type) {
       return new Response(body, {status: 400})
     }
 
+    revalidateAll() // Revalidate everything on every change
+
+    /*
     revalidateTag('sitemap') // Always invalidate the sitemap since some content has changed
 
     switch (body._type) {
@@ -79,6 +80,7 @@ export async function POST(req: NextRequest) {
         console.log(`Revalidated ${body._type}`)
         break;
     }
+    */
 
     return NextResponse.json({
       status: 200,

@@ -5,16 +5,18 @@ import HeaderTextWithSymbol from '@/components/Layout/Header/HeaderTextWithSymbo
 import Main from '@/components/Layout/Section/Main'
 import Section from '@/components/Layout/Section'
 
-export default function FrontPage ({
+export default async function FrontPage ({
   data,
+  navigation,
 }: {
-  data: PageWithExtras<FrontPage>
+  data: PageWithExtras<FrontPage>,
+  navigation: NavigationItem[]
 }) {
   return (
     <>
       <FrontPageHeader>
         <div className='frontPageGrid-header pt-10'>
-          <Header />
+          <Header navigation={navigation} />
         </div>
         <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-32 gap-x-12 justify-center'>
           <HeaderTextWithSymbol data={data} />

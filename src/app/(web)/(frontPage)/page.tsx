@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { generateDefaultMetadata } from '@/helpers'
 import FrontPage from '@/components/Templates/FrontPage'
 import FrontPagePreview from '@/components/Templates/FrontPage/Preview'
+import { getNavigation } from '@/data/navigation'
 
 export const generateMetadata = (): Metadata => generateDefaultMetadata()
 
@@ -14,15 +15,16 @@ export default async function Home() {
     query: createPageQuery(frontPageQuery),
     tags: ['frontPage'],
   })
+  const navigation = await getNavigation()
 
   const isDraftMode = draftMode().isEnabled
 
   if (isDraftMode && token) {
     return (
       <PreviewProvider token={token}>
-        <FrontPagePreview data={data} />
+        <FrontPagePreview data={data} navigation={navigation} />
       </PreviewProvider>
     )
   }
-  return <FrontPage data={data} />
+  return <FrontPage data={data} navigation={navigation} />
 }

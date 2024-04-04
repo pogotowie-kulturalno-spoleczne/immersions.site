@@ -4,15 +4,16 @@ import Navigation from '../Navigation'
 
 type Props = {
   className?: string
+  navigation: NavigationItem[]
 }
 
-export default function Header({ className = '' }: Props) {
+export default async function Header({ className = '', navigation }: Props) {
   return (
     <div className={`${className} flex justify-between items-center`}>
       <Link href='/'>
         <ImmersionsLogo className='w-32 xs:w-52 sm:w-64 lg:w-72 fill-offwhite hover:fill-white transition-fill' />
       </Link>
-      <Navigation />
+      <Navigation navigation={navigation} />
     </div>
   )
 }

@@ -100,6 +100,12 @@ declare global {
     facebookUrl: string
   }
 
+  type NavigationItem = {
+    title: string
+    href: string
+    target: string
+  }
+
   type Navigation = {
     menuItems: LinkWithTitle[]
     activityPage: SingletonPage<'activityPage'>

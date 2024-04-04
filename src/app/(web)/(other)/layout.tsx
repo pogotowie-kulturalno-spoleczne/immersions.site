@@ -1,25 +1,20 @@
 import Footer from '@/components/Layout/Footer';
 import Header from '@/components/Layout/Header';
 import HeaderContainer from '@/components/Layout/Header/HeaderContainer';
+import { getNavigation } from '@/data/navigation';
 
-export default function Layout({
+export default async function Layout({
   children, // will be a page or nested layout
 }: {
   children: React.ReactNode
 }) {
+  const navigation = await getNavigation()
   return (
     <>
       <HeaderContainer>
-        <Header />
+        <Header navigation={navigation} />
       </HeaderContainer>
-      <main>
-        {children}
-        {/*
-        <div className='z-10 relative pointer-events-none'>
-          {children}
-        </div>
-        */}
-      </main>
+      {children}
       <Footer />
     </>
   )
