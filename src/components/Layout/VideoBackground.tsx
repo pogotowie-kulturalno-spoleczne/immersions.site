@@ -1,6 +1,6 @@
 export default function VideoBackground() {
   return (
-    <div className='fixed h-svh top-0 right-0 left-0 z-0' aria-hidden={true}>
+    <div className='fixed top-0 right-0 left-0 bottom-0 z-0' aria-hidden={true}>
       <video
         itemType="http://schema.org/VideoObject"
         poster="/video/poster.jpg" 

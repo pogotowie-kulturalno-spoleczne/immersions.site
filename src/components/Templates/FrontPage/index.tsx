@@ -19,15 +19,15 @@ export default async function FrontPage({
         <div className='frontPageGrid-header pt-10'>
           <Header navigation={navigation} />
         </div>
-        <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-32 gap-x-12 justify-center'>
+        <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-16 sm:gap-y-32 gap-x-12 justify-center'>
           <HeaderTextWithSymbol data={data} />
         </div>
-        <div className='frontPageGrid-aboveTheFold flex items-center justify-between pt-4'>
-          <div className='flex-1'></div>
+        <div className='frontPageGrid-aboveTheFold flex flex-col lg:flex-row items-center justify-between'>
+          <div className='flex-1 hidden lg:flex'></div>
           <div className='flex-1 flex justify-center items-center'>
             <ScrollBelowFold />
           </div>
-          <NewsletterSignup className='flex-1 place-self-end pb-12' />
+          <NewsletterSignup className='flex-1 w-full xs:w-auto place-self-end py-6 lg:pt-0 lg:pb-12' />
         </div>
       </FrontPageHeader>
 

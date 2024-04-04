@@ -82,22 +82,22 @@ export default function NewsletterSignup ({ className }: Props) {
             id='email' 
             name='email' 
             required
-            className={`${hasFocus ? 'pr-44' : 'cursor-pointer'} bg-transparent w-full rounded-full border-2 ${success ? 'border-green-300' : 'border-offwhite'} placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite font-bold pl-4 py-1`}
+            className={`${hasFocus ? 'pr-2.5 xxs:pr-4 xs:pr-44' : 'cursor-pointer'} text-sm xxs:text-base bg-transparent w-full rounded-full border-2 ${success ? 'border-green-300' : 'border-offwhite'} xs:min-w-72 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite font-bold pl-2.5 xxs:pl-4 py-1`}
             placeholder={success ? '' : hasFocus ? 'Email' : 'Sign up for news'}
           />
           {success && (
             <div className='absolute top-0 right-1 bottom-0 left-1 flex items-center'>
-              <div className='bg-transparent w-full text-center font-euro-technic-extended uppercase text-green-300 font-bold px-2'>
+              <div className='bg-transparent w-full text-sm xxs:text-base text-center font-euro-technic-extended uppercase text-green-300 font-bold px-2'>
                 Success
               </div>
             </div>
           )}
           {!success && (
-          <div className={`${hasFocus ? 'opacity-100' : 'opacity-0'} transition-opacity absolute top-0 right-1 bottom-0 flex items-center`}>
+          <div className={`${hasFocus ? 'opacity-100' : 'opacity-0 pointer-events-none'} transition-opacity w-full pt-2 xs:pt-0 xs:w-auto xs:absolute top-0 right-1 bottom-0 flex items-center`}>
             <button 
               type='submit' 
               disabled={!hasValue} 
-              className='bg-transparent cursor-pointer disabled:opacity-50 rounded-full border-2 border-offwhite font-euro-technic-extended uppercase text-offwhite font-bold px-2'>
+              className={`bg-transparent w-full cursor-pointer text-sm xxs:text-base disabled:opacity-50 rounded-full border-2 border-offwhite font-euro-technic-extended uppercase text-offwhite font-bold py-1 xs:py-0 px-2`}>
                 Subscribe
             </button>
           </div>

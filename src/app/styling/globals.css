@@ -15,11 +15,23 @@ body:has(#menu-container) {
 .frontPageGrid {
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: repeat(10, 1fr);
+  grid-template-rows: repeat(20, 1fr);
   grid-column-gap: 0px;
   grid-row-gap: 0px;
 }
-  
-.frontPageGrid-header { grid-area: 1 / 1 / 3 / 2; }
-.frontPageGrid-content { grid-area: 4 / 1 / 8 / 2; }
-.frontPageGrid-aboveTheFold { grid-area: 8 / 1 / 11 / 2; }
+
+.frontPageGrid-header { grid-area: 1 / 1 / 4 / 2; }
+.frontPageGrid-content { grid-area: 4 / 1 / 14 / 2; }
+.frontPageGrid-aboveTheFold { grid-area: 14 / 1 / 21 / 2; }
+
+@screen xs {
+  .frontPageGrid-header { grid-area: 1 / 1 / 5 / 2; }
+  .frontPageGrid-content { grid-area: 5 / 1 / 14 / 2; }
+  .frontPageGrid-aboveTheFold { grid-area: 14 / 1 / 21 / 2; }
+}
+
+@screen lg {
+  .frontPageGrid-header { grid-area: 1 / 1 / 7 / 2; }
+  .frontPageGrid-content { grid-area: 7 / 1 / 15 / 2; }
+  .frontPageGrid-aboveTheFold { grid-area: 15 / 1 / 21 / 2; }
+}

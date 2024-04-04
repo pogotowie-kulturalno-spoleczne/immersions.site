@@ -32,6 +32,9 @@ const config: Config = {
         '11xl': '10rem',
         '12xl': '11rem',
       },
+      spacing: {
+        '38': '9.5rem',
+      },
       maxWidth: {
         '8xl': '96rem',
       },
