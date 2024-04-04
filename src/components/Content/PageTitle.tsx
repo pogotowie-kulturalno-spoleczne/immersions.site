@@ -1,5 +1,3 @@
-import { ionify } from './helpers'
-
 const PageTitle = ({
   title,
   size = 1,

@@ -47,6 +47,7 @@ export const blockContent = (args: any = {}) => defineField({
 export const seoFields = (args: any = {}) => defineField({
   name: 'seo',
   title: 'SEO',
+  description: 'Search Engine Optimization - use these fields to improve your page\'s visibility in search engines.',
   type: 'seo',
   ...args,
 });
