@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import ImmersionsLogo from '../logo/ImmersionsLogo'
-import Navigation from './Navigation'
+import ImmersionsLogo from '../../logo/ImmersionsLogo'
+import Navigation from '../Navigation'
 
 type Props = {
   className?: string
