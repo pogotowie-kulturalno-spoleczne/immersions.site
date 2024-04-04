@@ -1,0 +1,1 @@
+export const defaultGutterClass = 'px-4 xs:px-6 sm:px-14'

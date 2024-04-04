@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import PreviewProvider from '@/src/components/PreviewProvider'
-import Page from '@/src/components/templates/Page'
-import PagePreview from '@/src/components/templates/Page/Preview'
+import Page from '@/src/components/Templates/Page'
+import PagePreview from '@/src/components/Templates/Page/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { createPageQuery, pageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
@@ -18,7 +18,7 @@ const getData = async (path: string) => {
   return await sanityFetch<PageWithExtras<Page>>({
     query: createPageQuery(pageQuery),
     params: { path },
-    tags: [`page-${path}`],
+    tags: [`page-${path}`, 'pages'],
   })
 }
 

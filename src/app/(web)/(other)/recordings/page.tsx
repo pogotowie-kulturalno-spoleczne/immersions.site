@@ -1,6 +1,6 @@
 import PreviewProvider from '@/src/components/PreviewProvider'
-import RecordingPageComponent from '@/src/components/templates/RecordingPage'
-import RecordingPagePreview from '@/src/components/templates/RecordingPage/Preview'
+import RecordingPageComponent from '@/src/components/Templates/RecordingPage'
+import RecordingPagePreview from '@/src/components/Templates/RecordingPage/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { recordingPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'

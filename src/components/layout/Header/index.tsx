@@ -1,12 +1,12 @@
 import Link from 'next/link'
-import ImmersionsLogo from '../../logo/ImmersionsLogo'
+import ImmersionsLogo from '../../Logo/ImmersionsLogo'
 import Navigation from '../Navigation'
 
 type Props = {
   className?: string
 }
 
-export default function Header({ className }: Props) {
+export default function Header({ className = '' }: Props) {
   return (
     <div className={`${className} flex justify-between items-center`}>
       <Link href='/'>

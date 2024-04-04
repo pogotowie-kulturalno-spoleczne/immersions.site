@@ -1,4 +1,4 @@
-import DotsIcon from '@/src/components/icons/DotsIcon'
+import DotsIcon from '@/src/components/Icons/DotsIcon'
 
 export default function HeaderTextWithSymbol({
   data,
@@ -12,7 +12,7 @@ export default function HeaderTextWithSymbol({
           {data.page.title}
         </div>
       )}
-      <DotsIcon className='w-24 sm:w-32 fill-offwhite' />
+      <DotsIcon className='w-24 min-h-12 sm:w-32 fill-offwhite' />
     </>
   )
 }

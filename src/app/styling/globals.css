@@ -7,6 +7,9 @@ html, body {
   padding: 0;
 }
 
+body:has(#menu-container) {
+  overflow: hidden;
+}
 
 /* Generated using https://cssgrid-generator.netlify.app/ */
 .frontPageGrid {

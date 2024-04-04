@@ -1,6 +1,6 @@
 import PreviewProvider from '@/src/components/PreviewProvider'
-import EventPageComponent from '@/src/components/templates/EventPage'
-import EventPagePreview from '@/src/components/templates/EventPage/Preview'
+import EventPageComponent from '@/src/components/Templates/EventPage'
+import EventPagePreview from '@/src/components/Templates/EventPage/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { eventPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'

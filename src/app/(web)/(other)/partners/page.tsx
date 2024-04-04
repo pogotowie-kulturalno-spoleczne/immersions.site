@@ -1,6 +1,6 @@
 import PreviewProvider from '@/src/components/PreviewProvider'
-import PartnerPageComponent from '@/src/components/templates/PartnerPage'
-import PartnerpagePreview from '@/src/components/templates/PartnerPage/Preview'
+import PartnerPageComponent from '@/src/components/Templates/PartnerPage'
+import PartnerpagePreview from '@/src/components/Templates/PartnerPage/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { partnerPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'

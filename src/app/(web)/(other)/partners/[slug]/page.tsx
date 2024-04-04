@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import PreviewProvider from '@/src/components/PreviewProvider'
-import SinglePartnerPage from '@/src/components/templates/PartnerPage/Single'
-import SinglePartnerPagePreview from '@/src/components/templates/PartnerPage/Single/Preview'
+import SinglePartnerPage from '@/src/components/Templates/PartnerPage/Single'
+import SinglePartnerPagePreview from '@/src/components/Templates/PartnerPage/Single/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { createPageQuery, singlePartnerQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
@@ -18,7 +18,7 @@ const getData = async (slug: string) => {
   return await sanityFetch<SinglePartnerPage>({
     query: createPageQuery(singlePartnerQuery),
     params: { slug: slug },
-    tags: [`partnerPage-${slug}`],
+    tags: [`partnerPage-${slug}`, 'partnerPages'],
   })
 }
 

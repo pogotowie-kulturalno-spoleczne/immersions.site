@@ -1,9 +1,9 @@
 import ScrollBelowFold from '@/src/components/ScrollBelowFold'
-import FrontPageHeader from '@/src/components/layout/Header/FrontPageHeader'
-import Header from '@/src/components/layout/Header'
-import HeaderTextWithSymbol from '@/src/components/layout/Header/HeaderTextWithSymbol'
-import Main from '@/src/components/layout/Section/Main'
-import Section from '@/src/components/layout/Section'
+import FrontPageHeader from '@/src/components/Layout/Header/FrontPageHeader'
+import Header from '@/src/components/Layout/Header'
+import HeaderTextWithSymbol from '@/src/components/Layout/Header/HeaderTextWithSymbol'
+import Main from '@/src/components/Layout/Section/Main'
+import Section from '@/src/components/Layout/Section'
 
 export default function FrontPage ({
   data,

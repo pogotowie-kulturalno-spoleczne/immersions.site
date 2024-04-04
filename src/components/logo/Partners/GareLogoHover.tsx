@@ -1,9 +1,9 @@
-import GareLogoOutline from '@/src/components/logo/Partners/GareLogoOutline';
-import GareLogo from '@/src/components/logo/Partners/GareLogo';
+import GareLogoOutline from '@/src/components/Logo/Partners/GareLogoOutline';
+import GareLogo from '@/src/components/Logo/Partners/GareLogo';
 import classNames from 'classnames';
 
 const GareLogoHover = (props: any) => {
-  const { hover = 'solid', className } = props;
+  const { hover = 'solid', className = '' } = props;
   const a = 'group-hover:opacity-0 w-full';
   const b = 'absolute group-hover:opacity-100 opacity-0 top-0 right-0 bottom-0 left-0';
   return (

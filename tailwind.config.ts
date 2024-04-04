@@ -1,4 +1,5 @@
-import type { Config } from "tailwindcss";
+import defaultTheme from 'tailwindcss/defaultTheme'
+import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: [
@@ -7,6 +8,11 @@ const config: Config = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    screens: {
+      'xxs': '375px',
+      'xs': '475px',
+      ...defaultTheme.screens,
+    },
     extend: {
       colors: {
         offwhite: '#eed7c6',

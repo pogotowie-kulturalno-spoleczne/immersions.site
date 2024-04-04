@@ -1,6 +1,6 @@
 import PreviewProvider from '@/src/components/PreviewProvider'
-import ActivityPage from '@/src/components/templates/ActivityPage'
-import ActivityPagePreview from '@/src/components/templates/ActivityPage/Preview'
+import ActivityPage from '@/src/components/Templates/ActivityPage'
+import ActivityPagePreview from '@/src/components/Templates/ActivityPage/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { activityPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
