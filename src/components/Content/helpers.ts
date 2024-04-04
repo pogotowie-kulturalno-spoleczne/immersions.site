@@ -1,0 +1,1 @@
+export const ionify = (string: string) => `${string ?? ''}`.replaceAll(/(ions)( |$)/gi, '<strong>$1</strong>$2')
