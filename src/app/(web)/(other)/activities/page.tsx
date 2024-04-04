@@ -5,7 +5,7 @@ import { sanityFetch, token } from '@/studio/lib/fetch'
 import { activityPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { buildTitle, generateDefaultMetadata, notFoundMetadata } from '@/helpers'
+import { generatePageMetadata, generateNotFoundMetadata } from '@/helpers'
 import { Metadata } from 'next'
 
 const getData = async () => {
@@ -18,11 +18,9 @@ const getData = async () => {
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getData()
   if (!data || !data.page) {
-    return notFoundMetadata()
+    return generateNotFoundMetadata()
   }
-  return {
-    title: buildTitle(data.page?.title ?? 'Activities'),
-  }
+  return generatePageMetadata(data, 'Activities')
 }
 
 export default async function Page() {

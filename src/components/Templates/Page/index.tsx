@@ -1,8 +1,8 @@
 
 import PageTitle from '@/components/Content/PageTitle';
-import TextSection from '../../Content/TextSection';
-import Section from '../../Layout/Section';
-import Main from '../../Layout/Section/Main';
+import TextSection from '../../Content/TextSection'
+import Section from '../../Layout/Section'
+import Main from '../../Layout/Section/Main'
 
 const Page = ({
   data,

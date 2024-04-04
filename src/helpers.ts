@@ -1,5 +1,6 @@
 import { defaultDescription, defaultTitle, titleDelimiter } from '@/constants'
 import { Metadata } from 'next'
+import { OpenGraph } from 'next/dist/lib/metadata/types/opengraph-types'
 
 export const buildTitle = (title: string): string => {
   if (title) {
@@ -15,14 +16,33 @@ export const scrollBelowFold = (e: React.MouseEvent<HTMLElement>) => {
   }
 }
 
-export const generateDefaultMetadata = (): Metadata => {
+export const generateFrontPageMetadata = (data: PageWithExtras<FrontPage>): Metadata => {
   return {
-    title: `${defaultTitle} ${titleDelimiter} ${defaultDescription}`
+    title: `${defaultTitle} ${titleDelimiter} ${defaultDescription}`,
+    description: defaultDescription,
+    openGraph: generateOpenGraphMetadata(data.page.seo, defaultTitle)
   }
 }
 
-export const notFoundMetadata = (subjectName?: string): Metadata => {
+export const generateNotFoundMetadata = (subjectName?: string): Metadata => {
   return {
     title: buildTitle(`Could not find ${subjectName ?? 'page'}`)
+  }
+}
+
+export const generateOpenGraphMetadata = (seo: Seo, title?: string): OpenGraph => {
+  return {
+    title: seo?.metaTitle ?? title,
+    description: seo?.metaDescription,
+    images: [],
+  }
+}
+
+export const generatePageMetadata = (data: AllPageTypes, fallbackTitle?: string) => {
+  const title = buildTitle(data.page.title ?? fallbackTitle ?? '')  
+  return {
+    title,
+    description: '',
+    openGraph: generateOpenGraphMetadata(data.page.seo),
   }
 }

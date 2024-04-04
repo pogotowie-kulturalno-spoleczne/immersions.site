@@ -5,7 +5,7 @@ import PagePreview from '@/components/Templates/Page/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { createPageQuery, pageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
-import { buildTitle, generateDefaultMetadata, notFoundMetadata } from '@/helpers'
+import { generatePageMetadata, generateNotFoundMetadata } from '@/helpers'
 import { Metadata } from 'next'
 
 type Props = {
@@ -24,15 +24,13 @@ const getData = async (path: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!params?.slug) {
-    return generateDefaultMetadata()
+    return generateNotFoundMetadata()
   }
   const data = await getData(params.slug.join('/'))
   if (!data || !data.page) {
-    return notFoundMetadata()
+    return generateNotFoundMetadata()
   }
-  return {
-    title: buildTitle(data.page?.title ?? 'Events'),
-  }
+  return generatePageMetadata(data)
 }
 
 export default async function Subpage({ params }: Props) {
@@ -53,5 +51,6 @@ export default async function Subpage({ params }: Props) {
       </PreviewProvider>
     )
   }
+  
   return <Page data={data} />
 }

@@ -55,6 +55,10 @@ declare global {
     partners: Partner[]
   } & PageWithExtras<SingletonPage<'partnerPage'>>
 
+  type DynamicPage = PageWithExtras<Page>
+
+  type AllPageTypes = DynamicPage | ActivityPage | RecordingPage | EventPage | PartnerPage | SinglePartnerPage
+
   type ActivityPage = {
     activities: Activity[]
   } & PageWithExtras<SingletonPage<'activityPage'>>

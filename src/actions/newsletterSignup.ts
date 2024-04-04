@@ -1,22 +1,12 @@
 'use server'
-import { sanityFetch } from '@/studio/lib/fetch'
-import { mailchimpConfigQuery } from '@/studio/lib/queries'
+import { getClient } from '@/lib/mailchimp'
 import { z } from 'zod'
 
 const schema = z.object({
   email: z.string().email(),
 })
 
-const mailchimpApiConfig = async (): Promise<MailchimpConfig> => {
-  const config = await sanityFetch<MailchimpConfigObject>({
-    query: mailchimpConfigQuery,
-    tags: ['settings'],
-  })
-  if (!config || !config?.mailchimpConfig) {
-    throw new Error('Mailchimp config not found')
-  }
-  return config.mailchimpConfig
-}
+
 
 export const newsletterSignup = async (prevState: any, formData: FormData) => {  
   const email = formData.get('email')
@@ -24,7 +14,7 @@ export const newsletterSignup = async (prevState: any, formData: FormData) => {
   const validatedFields = schema.safeParse({
     email,
   })
- 
+
   if (!validatedFields.success) {
     return {
       message: 'Invalid email',
@@ -33,22 +23,19 @@ export const newsletterSignup = async (prevState: any, formData: FormData) => {
   }
 
   try {
-    const { listId, dataCenter, apiKey } = await mailchimpApiConfig()
+    const { mailchimp, config } = await getClient()
 
-    // https://mailchimp.com/developer/marketing/api/list-members/add-member-to-list/
-    const result = await fetch(`https://${dataCenter}.api.mailchimp.com/3.0/lists/${listId}/members`, {
-      method: 'POST',
-      headers: {
-        Authorization: `apikey ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        email_address: email,
-        status: 'pending',
-      }),
+    let response = await mailchimp.searchMembers.search(email);
+    if (response?.exact_matches?.total_items > 0) {
+      throw new Error('Email already signed up')
+    }
+
+    response = await mailchimp.lists.addListMember(config.listId, {
+      email_address: email,
+      status: 'pending',
     })
-
-    if (!result.ok) {
+    
+    if (!response) {
       throw new Error('Could not add email to list')
     }
 
@@ -57,6 +44,12 @@ export const newsletterSignup = async (prevState: any, formData: FormData) => {
       success: true
     }
   } catch (error: any) {
+    if (error?.response?.body.title === 'Member Exists') {
+      return {
+        message: 'Email already signed up',
+        success: false,
+      }
+    }
     return {
       message: error.message ?? 'Mailchimp Error',
       success: false,

@@ -6,13 +6,13 @@ export default defineType({
   type: 'object',
   fields: [
     defineField({
-      name: 'apiKey',
-      title: 'API Key',
+      name: 'listId',
+      title: 'List ID',
       type: 'string',
     }),
     defineField({
-      name: 'listId',
-      title: 'List ID',
+      name: 'apiKey',
+      title: 'API Key',
       type: 'string',
     }),
     defineField({

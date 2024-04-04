@@ -6,7 +6,7 @@ import { recordingPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
-import { buildTitle, notFoundMetadata } from '@/helpers'
+import { generatePageMetadata, generateNotFoundMetadata } from '@/helpers'
 
 const getData = async () => {
   return await sanityFetch<RecordingPage>({
@@ -18,11 +18,9 @@ const getData = async () => {
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getData()
   if (!data || !data.page) {
-    return notFoundMetadata()
+    return generateNotFoundMetadata()
   }
-  return {
-    title: buildTitle(data.page?.title ?? 'Recordings'),
-  }
+  return generatePageMetadata(data, 'Recordings')
 }
 
 export default async function Page() {

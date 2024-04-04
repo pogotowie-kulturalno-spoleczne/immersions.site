@@ -2,11 +2,9 @@
 
 import { newsletterSignup } from '@/actions/newsletterSignup'
 import { useDebounce } from '@/lib/useDebounce'
-import { clear } from 'console'
 import Link from 'next/link'
-import { createRef, useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useFormState } from 'react-dom'
-import { set } from 'sanity'
 
 type Props = {
   className?: string
@@ -40,6 +38,7 @@ export default function NewsletterSignup ({ className }: Props) {
   }, [state])
 
   const { debouncedCallback: reset } = useDebounce(() => {
+    setHasFocus(false)
     setSuccess(false)
     setError('')
   }, 5000)
@@ -103,6 +102,13 @@ export default function NewsletterSignup ({ className }: Props) {
           </div>
           )}
         </div>
+        {success && (
+          <div className={`transition-all ease-in-out pt-2 w-full`}>
+            <div className='border-green-300 border-2 px-4 py-1 text-green-300 text-center rounded-full'>
+              Check your email to confirm your subscription
+            </div>
+          </div>
+        )}
         <div className={`${error ? 'h-9' : 'h-0'} transition-all ease-in-out overflow-hidden flex items-end`}>
           <div className='bg-red-500 uppercase px-4 text-white rounded-full'>
             {error}

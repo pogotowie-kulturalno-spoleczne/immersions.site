@@ -3,10 +3,10 @@ import './styling/globals.css'
 import { defaultDescription, defaultTitle } from '@/constants';
 
 const language = 'en'
-export const metadata: Metadata = {
+/*export const metadata: Metadata = {
   title: defaultTitle,
   description: defaultDescription,
-}
+}*/
 
 export default function RootLayout({
   children,
