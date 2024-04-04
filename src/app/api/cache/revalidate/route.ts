@@ -6,6 +6,11 @@ import { parseBody } from 'next-sanity/webhook'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0;
+const tags = ['frontPage', 'sitemap', 'eventPage', 'partnerPage', 'recordingPage', 'activityPage', 'pages', 'partnerPages']
+
+const revalidateAll = () => {
+  tags.map(revalidateTag)
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -19,7 +24,7 @@ export async function POST(req: NextRequest) {
       return new Response(JSON.stringify({message, isValidSignature, body}), {status: 401})
     }
 
-    console.log('body', body);
+    console.log('body', body)
 
     if (!body?._type) {
       return new Response(body, {status: 400})
@@ -28,6 +33,24 @@ export async function POST(req: NextRequest) {
     revalidateTag('sitemap') // Always invalidate the sitemap since some content has changed
 
     switch (body._type) {
+      case 'settings':
+        revalidateAll()
+        break
+      case 'activity':
+      case 'activityPage':
+        revalidateTag('activityPage')
+        console.log(`Revalidated activity page`)
+        break
+      case 'event':
+      case 'eventPage':
+        revalidateTag('eventPage')
+        console.log(`Revalidated event page`)
+        break
+      case 'recording':
+      case 'recordingPage':
+        revalidateTag('recordingPage')
+        console.log(`Revalidated recording page`)
+        break
       case 'frontPage':
         revalidateTag('frontPage')
         //revalidatePath('/')
@@ -36,6 +59,7 @@ export async function POST(req: NextRequest) {
       case 'partner':
         if (body.slug?.current) {
           revalidateTag(`partner-${body.slug.current}`)
+          revalidateTag('partnerPage')
           //revalidatePath(body.slug.current)
           console.log(`Revalidated partner page with path ${body.slug.current}`)
         } else {
@@ -51,8 +75,7 @@ export async function POST(req: NextRequest) {
         }
         break;
       default:
-        // All `client.fetch` calls with `{next: {tags: [_type]}}` will be revalidated
-        revalidateTag(body._type) // partnerPage, eventPage, recordingPage, activityPage
+        revalidateTag(body._type)
         console.log(`Revalidated ${body._type}`)
         break;
     }

@@ -3,7 +3,7 @@ import { seoFields, title } from '../defaults'
 
 export const eventPage = defineType({
   name: 'eventPage',
-  title: 'Enent Page',
+  title: 'Event Page',
   type: 'document',
   groups: [
     { title: 'Content', name: 'content', default: true },
