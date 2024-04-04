@@ -1,5 +1,5 @@
 
-import TextSection from '../../Content/TextSection';
+
 import Section from '../../Layout/Section';
 import Main from '../../Layout/Section/Main';
 

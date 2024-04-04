@@ -101,8 +101,9 @@ export const resolveTitleByLinkType = ({ type, dynamicPage, listPage, url }: Bas
         subtitle: 'Page',
       }
     case 'listPage':
+      const title = listPages.find((page) => page.value === listPage)?.title
       return {
-        title: listPage,
+        title,
         subtitle: 'List Page',
       }
     case 'url':
