@@ -5,6 +5,7 @@ import { useDebounce } from '@/lib/useDebounce'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useFormState } from 'react-dom'
+import SubmitButton from './SubmitButton'
 
 type Props = {
   className?: string
@@ -93,12 +94,7 @@ export default function NewsletterSignup ({ className }: Props) {
           )}
           {!success && (
           <div className={`${hasFocus ? 'opacity-100' : 'opacity-0 pointer-events-none'} transition-opacity w-full pt-2 xs:pt-0 xs:w-auto xs:absolute top-0 right-1 bottom-0 flex items-center`}>
-            <button 
-              type='submit' 
-              disabled={!hasValue} 
-              className={`bg-transparent w-full cursor-pointer text-sm xxs:text-base disabled:opacity-50 rounded-full border-2 border-offwhite font-euro-technic-extended uppercase text-offwhite font-bold py-1 xs:py-0 px-2`}>
-                Subscribe
-            </button>
+            <SubmitButton disabled={!hasValue} />
           </div>
           )}
         </div>
