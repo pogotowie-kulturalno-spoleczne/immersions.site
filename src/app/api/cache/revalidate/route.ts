@@ -19,6 +19,8 @@ export async function POST(req: NextRequest) {
       return new Response(JSON.stringify({message, isValidSignature, body}), {status: 401})
     }
 
+    console.log('body', body);
+
     if (!body?._type) {
       return new Response(body, {status: 400})
     }
