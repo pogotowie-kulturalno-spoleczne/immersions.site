@@ -1,5 +1,5 @@
-import UabNovistaLogoOutline from '@/src/components/Logo/Partners/UabNovistaLogoOutline';
-import UabNovistaLogo from '@/src/components/Logo/Partners/UabNovistaLogo';
+import UabNovistaLogoOutline from '@/components/Logo/Partners/UabNovistaLogoOutline';
+import UabNovistaLogo from '@/components/Logo/Partners/UabNovistaLogo';
 import classNames from 'classnames';
 
 const UabNovistaLogoHover = (props: any) => {

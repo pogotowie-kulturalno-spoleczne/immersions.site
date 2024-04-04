@@ -1,12 +1,12 @@
 import { visionTool } from '@sanity/vision'
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
-import { apiVersion, dataset, projectId } from './studio/env'
+import { apiVersion, dataset, projectId } from './src/studio/env'
 import { media } from 'sanity-plugin-media'
-import { schemaTypes } from './studio/schema'
-import { structureConfig, singletonTypes, singletonActions } from './studio/structure'
-import LogoIcon from './studio/components/LogoIcon'
-import { defaultTitle } from '@/src/constants'
+import { schemaTypes } from './src/studio/schema'
+import { structureConfig, singletonTypes, singletonActions } from './src/studio/structure'
+import LogoIcon from './src/studio/components/LogoIcon'
+import { defaultTitle } from '@/constants'
 
 const plugins = [
   structureTool(structureConfig),

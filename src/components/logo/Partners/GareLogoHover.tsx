@@ -1,5 +1,5 @@
-import GareLogoOutline from '@/src/components/Logo/Partners/GareLogoOutline';
-import GareLogo from '@/src/components/Logo/Partners/GareLogo';
+import GareLogoOutline from '@/components/Logo/Partners/GareLogoOutline';
+import GareLogo from '@/components/Logo/Partners/GareLogo';
 import classNames from 'classnames';
 
 const GareLogoHover = (props: any) => {

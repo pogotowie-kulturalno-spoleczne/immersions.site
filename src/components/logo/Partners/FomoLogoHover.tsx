@@ -1,5 +1,5 @@
-import FomoLogoOutline from '@/src/components/Logo/Partners/FomoLogoOutline';
-import FomoLogo from '@/src/components/Logo/Partners/FomoLogo';
+import FomoLogoOutline from '@/components/Logo/Partners/FomoLogoOutline';
+import FomoLogo from '@/components/Logo/Partners/FomoLogo';
 import classNames from 'classnames';
 
 const FomoLogoHover = (props: any) => {

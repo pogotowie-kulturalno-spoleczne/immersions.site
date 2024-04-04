@@ -1,12 +1,12 @@
-import PreviewProvider from '@/src/components/PreviewProvider'
-import RecordingPageComponent from '@/src/components/Templates/RecordingPage'
-import RecordingPagePreview from '@/src/components/Templates/RecordingPage/Preview'
+import PreviewProvider from '@/components/PreviewProvider'
+import RecordingPageComponent from '@/components/Templates/RecordingPage'
+import RecordingPagePreview from '@/components/Templates/RecordingPage/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { recordingPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
-import { buildTitle, notFoundMetadata } from '@/src/helpers'
+import { buildTitle, notFoundMetadata } from '@/helpers'
 
 const getData = async () => {
   return await sanityFetch<RecordingPage>({

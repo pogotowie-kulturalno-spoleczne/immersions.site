@@ -1,11 +1,11 @@
-import PreviewProvider from '@/src/components/PreviewProvider'
-import PartnerPageComponent from '@/src/components/Templates/PartnerPage'
-import PartnerpagePreview from '@/src/components/Templates/PartnerPage/Preview'
+import PreviewProvider from '@/components/PreviewProvider'
+import PartnerPageComponent from '@/components/Templates/PartnerPage'
+import PartnerpagePreview from '@/components/Templates/PartnerPage/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { partnerPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { buildTitle, notFoundMetadata } from '@/src/helpers'
+import { buildTitle, notFoundMetadata } from '@/helpers'
 import { Metadata } from 'next'
 
 const getData = async () => {

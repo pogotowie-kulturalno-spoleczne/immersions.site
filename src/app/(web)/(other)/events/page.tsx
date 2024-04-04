@@ -1,12 +1,12 @@
-import PreviewProvider from '@/src/components/PreviewProvider'
-import EventPageComponent from '@/src/components/Templates/EventPage'
-import EventPagePreview from '@/src/components/Templates/EventPage/Preview'
+import PreviewProvider from '@/components/PreviewProvider'
+import EventPageComponent from '@/components/Templates/EventPage'
+import EventPagePreview from '@/components/Templates/EventPage/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { eventPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
-import { buildTitle, notFoundMetadata } from '@/src/helpers'
+import { buildTitle, notFoundMetadata } from '@/helpers'
 
 const getData = async () => {
   return await sanityFetch<EventPage>({

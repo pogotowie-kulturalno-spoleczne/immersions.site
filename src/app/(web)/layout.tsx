@@ -1,6 +1,6 @@
-import EuroTechnicExtended from '@/src/fonts/EuroTechnicExtended';
-import Eina from '@/src/fonts/Eina';
-import VideoBackground from '@/src/components/Layout/VideoBackground';
+import EuroTechnicExtended from '@/fonts/EuroTechnicExtended';
+import Eina from '@/fonts/Eina';
+import VideoBackground from '@/components/Layout/VideoBackground';
 
 
 export default function Layout({

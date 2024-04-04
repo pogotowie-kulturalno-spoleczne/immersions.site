@@ -17,7 +17,7 @@ export default function PreviewProvider({
   token: string
 }) {
   const { client } = suspend(
-    () => import('../../studio/lib/client'),
+    () => import('../studio/lib/client'),
     [UniqueKey],
   )
   if (!token) {

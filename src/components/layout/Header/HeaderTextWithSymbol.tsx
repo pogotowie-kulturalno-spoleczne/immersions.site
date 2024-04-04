@@ -1,4 +1,4 @@
-import DotsIcon from '@/src/components/Icons/DotsIcon'
+import DotsIcon from '@/components/Icons/DotsIcon'
 
 export default function HeaderTextWithSymbol({
   data,

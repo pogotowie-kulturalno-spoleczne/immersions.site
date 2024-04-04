@@ -1,6 +1,6 @@
 'use client'
 
-import tt from '@/src/app/styling/TransparentText.module.scss'
+import tt from '@/app/styling/TransparentText.module.scss'
 import { useEffect, useState } from 'react'
 import { client } from '@/studio/lib/client'
 import { navigationQuery } from '@/studio/lib/queries'

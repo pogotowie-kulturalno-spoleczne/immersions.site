@@ -1,11 +1,11 @@
-import PreviewProvider from '@/src/components/PreviewProvider'
-import ActivityPage from '@/src/components/Templates/ActivityPage'
-import ActivityPagePreview from '@/src/components/Templates/ActivityPage/Preview'
+import PreviewProvider from '@/components/PreviewProvider'
+import ActivityPage from '@/components/Templates/ActivityPage'
+import ActivityPagePreview from '@/components/Templates/ActivityPage/Preview'
 import { sanityFetch, token } from '@/studio/lib/fetch'
 import { activityPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { buildTitle, generateDefaultMetadata, notFoundMetadata } from '@/src/helpers'
+import { buildTitle, generateDefaultMetadata, notFoundMetadata } from '@/helpers'
 import { Metadata } from 'next'
 
 const getData = async () => {

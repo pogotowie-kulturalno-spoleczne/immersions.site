@@ -1,5 +1,5 @@
-import ElectrumLogoOutline from '@/src/components/Logo/Partners/ElectrumLogoOutline';
-import ElectrumLogo from '@/src/components/Logo/Partners/ElectrumLogo';
+import ElectrumLogoOutline from '@/components/Logo/Partners/ElectrumLogoOutline';
+import ElectrumLogo from '@/components/Logo/Partners/ElectrumLogo';
 import classNames from 'classnames';
 
 const ElectrumLogoHover = (props: any) => {

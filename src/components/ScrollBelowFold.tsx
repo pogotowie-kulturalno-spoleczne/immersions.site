@@ -1,7 +1,7 @@
 'use client'
 
-import AnimatedDots from '@/src/components/Icons/AnimatedDots'
-import { scrollBelowFold } from '@/src/helpers'
+import AnimatedDots from '@/components/Icons/AnimatedDots'
+import { scrollBelowFold } from '@/helpers'
 
 export default function ScrollBelowFold() {
   return (
