@@ -12,14 +12,12 @@ type SitemapItem = {
 }
 
 export async function GET(request: Request) {
-
-  const productionUrl = getProductionUrl()
-
   const data = await sanityFetch<Sitemap>({
     query: sitemapQuery,
     tags: ['sitemap'],
   })
 
+  const productionUrl = getProductionUrl()
   const pages: SitemapItem[] = [];
 
   // Front page
