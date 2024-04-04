@@ -1,3 +1,7 @@
+import PageTitle from '@/components/Content/PageTitle';
+import TextSection from '@/components/Content/TextSection';
+import Section from '@/components/Layout/Section';
+import Main from '@/components/Layout/Section/Main';
 import { PortableText } from '@portabletext/react';
 
 export default function RecordingPage ({
@@ -6,12 +10,10 @@ export default function RecordingPage ({
   data: RecordingPage
 }) {
   return (
-    <main>
-      <div className="flex flex-col gap-section">
-        {data.page?.title && (
-          <h1>{data.page.title}</h1>
-        )}
-        {data.page?.content && <PortableText value={data.page.content} />}
+    <Main className='mt-12'>
+      <Section className='flex flex-col gap-y-4'>
+        {data.page.title && <PageTitle title={data.page.title} />}
+        {data.page.content && <TextSection content={data.page.content} />}
 
         {data.recordings && (
           <>
@@ -23,7 +25,7 @@ export default function RecordingPage ({
             ))}
           </>
         )}
-      </div>
-    </main>
+      </Section>
+    </Main>
   )
 }

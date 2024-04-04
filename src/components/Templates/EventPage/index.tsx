@@ -1,3 +1,6 @@
+import PageTitle from '@/components/Content/PageTitle';
+import Section from '@/components/Layout/Section';
+import Main from '@/components/Layout/Section/Main';
 import { PortableText } from '@portabletext/react';
 
 const EventPage = ({
@@ -6,11 +9,9 @@ const EventPage = ({
   data: EventPage
 }) => {
   return (
-    <main>
-      <div className="flex flex-col gap-section">
-        {data.page?.title && (
-          <h1>{data.page.title}</h1>
-        )}
+    <Main className='mt-12'>
+      <Section className='flex flex-col gap-y-4'>
+        {data.page?.title && <PageTitle title={data.page?.title} />}
         {data.page?.content && <PortableText value={data.page.content} />}
 
         {data.events && (
@@ -34,8 +35,8 @@ const EventPage = ({
             ))}
           </>
         )}
-      </div>
-    </main>
+      </Section>
+    </Main>
   )
 }
 
