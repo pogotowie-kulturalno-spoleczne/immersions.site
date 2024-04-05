@@ -106,8 +106,8 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
             </div>
           </div>
         )}
-        <div className={`${error ? 'h-8' : 'h-0'} transition-all ease-in-out overflow-hidden flex items-end`}>
-          <div className='bg-red-500 uppercase px-4 py-1 text-white rounded-full w-full xs:w-auto'>
+        <div className={`${error ? 'h-8' : 'h-0'} transition-all ease-in-out xs:mt-2 overflow-hidden flex items-end`}>
+          <div className='bg-red-500 uppercase px-4 py-1 text-white rounded-full w-full text-center xs:text-left xs:w-auto'>
             {error}
           </div>
         </div>
