@@ -4,11 +4,11 @@ type Props = {
 
 export default function VideoBackground({ children }: Props) {
   return (
-    <div aria-hidden={true}>
+    <div className='bg-red-400' aria-hidden={true}>
       <video
         itemType="http://schema.org/VideoObject"
         poster="/video/poster.jpg" 
-        className="object-fill w-full min-h-full h-full"
+        className="object-fill w-full min-h-full h-full bg-blue-400"
         autoPlay muted loop playsInline
       >
         <source src="/video/background.mp4" type="video/mp4" />
