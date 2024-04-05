@@ -6,7 +6,6 @@ import type { Metadata } from 'next'
 import { generateFrontPageMetadata, generateNotFoundMetadata } from '@/helpers'
 import FrontPage from '@/components/Templates/FrontPage'
 import FrontPagePreview from '@/components/Templates/FrontPage/Preview'
-import { getNavigation } from '@/data/navigation'
 import { notFound } from 'next/navigation'
 
 const getData = async () => {
@@ -26,7 +25,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const data = await getData()
-  const navigation = await getNavigation()
 
   if (!data || !data.page) {
     return notFound()

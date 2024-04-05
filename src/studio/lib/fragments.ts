@@ -101,7 +101,9 @@ export const mailchimpConfig = groq`
 
 export const newsletterSettings = groq`
   newsletterSignupActive,
-  newsletterSignupPrivacyPolicyLink->,
+  newsletterSignupPrivacyPolicyLink {
+    ${link}
+  },
 `
 
 export const settings = groq`
