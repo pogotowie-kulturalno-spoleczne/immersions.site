@@ -1,14 +1,19 @@
+'use client'
+
 import PageTitle from '@/components/Content/PageTitle';
 import TextSection from '@/components/Content/TextSection';
 import Section from '@/components/Layout/Section';
 import Main from '@/components/Layout/Section/Main';
-import { PortableText } from '@portabletext/react';
+import { usePageStore } from '@/data/store';
+import { useEffect } from 'react';
 
 export default function RecordingPage ({
   data,
 }: {
   data: RecordingPage
 }) {
+  const setPageTitle = usePageStore((state) => state.setPageTitle)
+  useEffect(() => setPageTitle(data.page.title ?? 'Recordings'), [])
   return (
     <Main className='mt-12'>
       <Section className='flex flex-col gap-y-4'>

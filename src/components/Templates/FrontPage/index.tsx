@@ -1,3 +1,5 @@
+'use client'
+
 import ScrollBelowFold from '@/components/ScrollBelowFold'
 import FrontPageHeader from '@/components/Layout/Header/FrontPageHeader'
 import Header from '@/components/Layout/Header'
@@ -6,6 +8,8 @@ import Main from '@/components/Layout/Section/Main'
 import Section from '@/components/Layout/Section'
 import NewsletterSignup from './NewsletterSignup'
 import { resolveNavigationItems } from '@/components/Content/helpers'
+import { usePageStore } from '@/data/store'
+import { useEffect } from 'react'
 
 export default async function FrontPage({
   data,
@@ -13,6 +17,8 @@ export default async function FrontPage({
   data: PageWithExtras<FrontPage>,
 }) {
   const navigation = resolveNavigationItems(data.settings)
+  const setPageTitle = usePageStore((state) => state.setPageTitle)
+  useEffect(() => setPageTitle(''), [])
   return (
     <>
       <FrontPageHeader>

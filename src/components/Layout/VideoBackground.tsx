@@ -6,6 +6,7 @@ export default function VideoBackground({ children }: Props) {
   return (
     <div aria-hidden={true}>
       <video
+        id='video'
         itemType="http://schema.org/VideoObject"
         poster="/video/poster.jpg" 
         className="object-cover w-full min-h-full h-full"

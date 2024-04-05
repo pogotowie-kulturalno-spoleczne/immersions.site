@@ -1,5 +1,24 @@
-.transparent-text {
+.transparent-text-plain {
   color: transparent;
+  opacity: 80%;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: rgba($color: #fff, $alpha: .8);
+  transform: scale(1, 0.95);
+  transition: color .15s ease-out, font-size .2s;
+}
+
+.transparent-text-plain-inverse {
+  color: #fff;
+  opacity: 80%;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: rgba($color: #fff, $alpha: .8);
+  transform: scale(1, 0.95);
+  transition: color .15s ease-out, font-size .2s;
+}
+
+.transparent-text {
+  color: #fff;
+  opacity: 80%;
   -webkit-text-stroke-width: 1px;
   -webkit-text-stroke-color: rgba($color: #fff, $alpha: .8);
   transform: scale(1, 0.95);
@@ -7,8 +26,30 @@
 
   &.active,
   &:hover {
+    color: transparent;
+    opacity: 100%; 
+  }
+  
+  &.open, &.open:hover {
+    opacity: 0%;
+  }
+
+  &-cross {
+    transform: scale(1, 1.2);
+  }
+}
+
+.transparent-text-inverse {
+  color: transparent;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: rgba($color: #fff, $alpha: .8);
+  transform: scale(1, 0.95);
+  transition: color .15s ease-out, font-size .2s;
+
+  &.active-inverse,
+  &:hover {
     color: #fff;
-    opacity: 80%;
+  opacity: 80%;
   }
   
   &.open, &.open:hover {

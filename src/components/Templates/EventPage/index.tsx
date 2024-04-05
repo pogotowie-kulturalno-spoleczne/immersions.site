@@ -1,13 +1,19 @@
+'use client'
+
 import PageTitle from '@/components/Content/PageTitle';
 import Section from '@/components/Layout/Section';
 import Main from '@/components/Layout/Section/Main';
+import { usePageStore } from '@/data/store';
 import { PortableText } from '@portabletext/react';
+import { useEffect } from 'react';
 
 const EventPage = ({
   data,
 }: {
   data: EventPage
 }) => {
+  const setPageTitle = usePageStore((state) => state.setPageTitle)
+  useEffect(() => setPageTitle(data.page?.title ?? 'Events'), [])
   return (
     <Main className='mt-12'>
       <Section className='flex flex-col gap-y-4'>

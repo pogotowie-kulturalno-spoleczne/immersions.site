@@ -7,7 +7,7 @@ const TextSection = ({
   content: TypedObject
 }) => {
   return (
-    <div className='text-offwhite'>
+    <div className='text-offwhite leading-8'>
       <PortableText value={content} />
     </div>
   )

@@ -1,34 +1,93 @@
 'use client'
 
 import tt from '@/app/styling/TransparentText.module.scss'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import CrossIcon from '../Icons/CrossIcon'
 import { defaultGutterClass } from '../constants'
 import { usePathname } from 'next/navigation'
+import PlayIcon from '../Icons/PlayIcon'
+import PauseIcon from '../Icons/PauseIcon'
 
 type Props = {
   navigation: NavigationItem[]
+  pageTitle: string
 }
 
-export default function Navigation({ navigation }: Props) {
+export default function Navigation({ navigation, pageTitle }: Props) {
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
   const pathname = usePathname()
+  
+  const [isPlaying, setIsPlaying] = useState<boolean>(false)
+
+  useEffect(() => {
+    const video = document.querySelector('video')
+    if (video) {
+      video.addEventListener('play', () => setIsPlaying(true))
+      video.addEventListener('pause', () => setIsPlaying(false))
+      setIsPlaying(!video.paused)
+    }
+  }, [])
+
   useEffect(() => {
     setMenuOpen(false) // Close menu on navigation
   }, [pathname])
+
+  const toggleVideo = useCallback(() => {
+    const video = document.querySelector('video')
+    if (video) {
+      if (video.paused) {
+        video.play()
+      } else {
+        video.pause()
+      }
+    }
+  }, [])
   return (
     <>
-      <button onClick={() => setMenuOpen(!menuOpen)} aria-label='Open menu' aria-expanded={menuOpen} className={`${tt['transparent-text']} font-euro-technic-extended uppercase font-bold text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl`}>
-        Menu
-      </button>
+      <div>
+        <button 
+          onClick={() => setMenuOpen(!menuOpen)} 
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen} 
+          className={`${tt['transparent-text']} font-euro-technic-extended uppercase font-bold text-2xl xs:text-3xl sm:text-6xl lg:text-7xl`}
+        >
+          Menu
+        </button>
+        <div className={`${pageTitle ? 'max-h-64': 'max-h-0'} overflow-hidden transition-all duration-1000 ease-in-out`}>
+          <h1 className={`${tt['transparent-text-plain-inverse']} font-euro-technic-extended uppercase font-bold text-xl xs:text-2xl sm:text-3xl lg:text-4xl`}>
+            {pageTitle}
+          </h1>
+        </div>
+      </div>
+      
       {menuOpen && (
         <div className='fixed z-20 top-0 right-0 bottom-0 overflow-y-auto left-0 backdrop-blur-2xl'>
           <div className='flex flex-col gap-y-10 pt-10'>
             <div className={`max-w-8xl ${defaultGutterClass} w-full mx-auto flex flex-col`}>
-              <button onClick={() => setMenuOpen(false)} aria-controls='menu-container' aria-label='Close menu' className={`${tt['transparent-text']} font-euro-technic-extended uppercase font-bold text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl ml-auto`}>
-                <CrossIcon />
-              </button>
+            
+              <div className='flex flex-row justify-between items-center'>
+                <div>
+                  <button 
+                    onClick={() => toggleVideo()} 
+                    aria-controls='video' 
+                    aria-label={`${isPlaying ? 'Pause video' : 'Play video'}`}
+                    className={`flex flex-col items-center gap-y-4 ${tt['transparent-text-plain-inverse']} font-euro-technic-extended uppercase font-bold`}
+                  >
+                    <p>Video control</p>
+                    {isPlaying ? (
+                      <PauseIcon className='text-offwhite w-16 h-16 mr-4' />
+                    ) : (
+                      <PlayIcon className='text-offwhite w-16 h-16' /> 
+                    )}
+                  </button>
+                </div>
+                <div className='flex flex-1 grow'>
+                  <button onClick={() => setMenuOpen(false)} aria-controls='menu-container' aria-label='Close menu' className={`${tt['transparent-text']} font-euro-technic-extended uppercase font-bold text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl ml-auto`}>
+                    <CrossIcon />
+                  </button>
+                </div>
+              </div>
             </div>
             {navigation && (
               <nav id='menu-container'>
@@ -36,7 +95,7 @@ export default function Navigation({ navigation }: Props) {
                   {navigation.map((menuItem, number) => (
                     <li key={number} className='border-t pt-4'>
                       <div className={`max-w-8xl ${defaultGutterClass} mx-auto`}>
-                        <Link href={menuItem.href} target={menuItem.target} className={`${tt['transparent-text']} ${pathname === menuItem.relativeUrl ? tt['active'] : ''} hyphens-auto break-words font-euro-technic-extended uppercase font-bold text-3xl xs:text-4xl sm:text-5xl xl:text-6xl 2xl:text-7xl`}>
+                        <Link href={menuItem.href} target={menuItem.target} className={`${tt['transparent-text-inverse']} ${pathname === menuItem.relativeUrl ? tt['active-inverse'] : ''} hyphens-auto break-words font-euro-technic-extended uppercase font-bold text-3xl xs:text-4xl sm:text-5xl xl:text-6xl 2xl:text-7xl`}>
                           {menuItem.title}
                         </Link>
                       </div>

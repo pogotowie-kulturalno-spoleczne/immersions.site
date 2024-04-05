@@ -25,7 +25,8 @@
     "sass": "^1.72.0",
     "slugify": "^1.6.6",
     "styled-components": "^6.1.8",
-    "zod": "^3.22.4"
+    "zod": "^3.22.4",
+    "zustand": "^4.5.2"
   },
   "devDependencies": {
     "@types/mailchimp__mailchimp_marketing": "^3.0.19",
