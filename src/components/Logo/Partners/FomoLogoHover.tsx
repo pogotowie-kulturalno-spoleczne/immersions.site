@@ -3,7 +3,7 @@ import FomoLogo from '@/components/Logo/Partners/FomoLogo';
 import classNames from 'classnames';
 
 const FomoLogoHover = (props: any) => {
-  const { hover = 'solid', className = '' } = props;
+  const { hover = 'solid', className } = props;
   const a = 'group-hover:opacity-0 w-full';
   const b = 'absolute group-hover:opacity-100 opacity-0 top-0 right-0 bottom-0 left-0';
   return (

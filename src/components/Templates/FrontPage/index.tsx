@@ -10,6 +10,7 @@ import NewsletterSignup from './NewsletterSignup'
 import { resolveNavigationItems } from '@/components/Content/helpers'
 import { usePageStore } from '@/data/store'
 import { useEffect } from 'react'
+import Footer from '@/components/Layout/Footer'
 
 export default async function FrontPage({
   data,
@@ -59,6 +60,7 @@ export default async function FrontPage({
           <p>Donec vitae risus id mauris posuere iaculis. Sed in risus sed orci dignissim pulvinar eu non orci. Morbi vitae est at diam semper commodo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Suspendisse sed libero ante. Proin interdum tortor vel massa interdum rhoncus sit amet eu massa. Vivamus in neque et quam venenatis malesuada suscipit in purus. Ut condimentum ullamcorper nibh, eget laoreet eros tristique eget. Suspendisse porta ultricies dui at sollicitudin. Suspendisse suscipit nulla a egestas pellentesque. Interdum et malesuada fames ac ante ipsum primis in faucibus.</p>
         </Section>
       </Main>
+      <Footer />
     </>
   )
 }
