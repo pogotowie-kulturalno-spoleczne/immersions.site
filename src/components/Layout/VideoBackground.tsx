@@ -8,7 +8,7 @@ export default function VideoBackground({ children }: Props) {
       <video
         itemType="http://schema.org/VideoObject"
         poster="/video/poster.jpg" 
-        className="object-fill w-full h-full"
+        className="object-fill w-full min-h-full h-full"
         autoPlay muted loop playsInline
       >
         <source src="/video/background.mp4" type="video/mp4" />
