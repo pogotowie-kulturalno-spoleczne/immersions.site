@@ -9,7 +9,7 @@ export default function Layout({
   children: React.ReactNode
 }) {
   return (
-    <body className={`${EuroTechnicExtended.variable} ${Eina.variable} bg-pink-300 no-transition`}>
+    <body className={`${EuroTechnicExtended.variable} ${Eina.variable} no-transition`}>
       <VideoBackground>
         {children}
       </VideoBackground>
