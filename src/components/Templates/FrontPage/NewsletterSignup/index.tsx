@@ -2,13 +2,14 @@
 
 import { newsletterSignup } from '@/actions/newsletterSignup'
 import { useDebounce } from '@/lib/useDebounce'
-import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useFormState } from 'react-dom'
 import SubmitButton from './SubmitButton'
+import ImmersionsLink from '@/components/Content/Link'
 
 type Props = {
   className?: string
+  privacyPolicyLink: Link
 }
 
 const initialState = {
@@ -16,7 +17,7 @@ const initialState = {
   success: false,
 }
 
-export default function NewsletterSignup ({ className }: Props) {
+export default function NewsletterSignup ({ className, privacyPolicyLink }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [state, formAction] = useFormState(newsletterSignup, initialState)
   const [success, setSuccess] = useState<boolean>(false)
@@ -111,9 +112,9 @@ export default function NewsletterSignup ({ className }: Props) {
           </div>
         </div>
         <div className={`${hasFocus && !success ? 'h-8' : 'h-0'} transition-all ease-in-out overflow-hidden flex items-end`}>
-          <Link className={`underline hover:no-underline text-offwhite`} href='/'>
+          <ImmersionsLink link={privacyPolicyLink} className={`underline hover:no-underline text-offwhite`}>
             Read our privacy policy
-          </Link>
+          </ImmersionsLink>
         </div>
         
       </div>

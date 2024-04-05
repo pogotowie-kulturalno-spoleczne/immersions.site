@@ -37,9 +37,9 @@ export default async function Home() {
   if (isDraftMode && token) {
     return (
       <PreviewProvider token={token}>
-        <FrontPagePreview data={data} navigation={navigation} />
+        <FrontPagePreview data={data} />
       </PreviewProvider>
     )
   }
-  return <FrontPage data={data} navigation={navigation} />
+  return <FrontPage data={data} />
 }

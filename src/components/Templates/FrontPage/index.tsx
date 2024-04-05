@@ -5,14 +5,14 @@ import HeaderTextWithSymbol from '@/components/Layout/Header/HeaderTextWithSymbo
 import Main from '@/components/Layout/Section/Main'
 import Section from '@/components/Layout/Section'
 import NewsletterSignup from './NewsletterSignup'
+import { resolveNavigationItems } from '@/components/Content/helpers'
 
 export default async function FrontPage({
   data,
-  navigation,
 }: {
   data: PageWithExtras<FrontPage>,
-  navigation: NavigationItem[]
 }) {
+  const navigation = resolveNavigationItems(data.settings)
   return (
     <>
       <FrontPageHeader>
@@ -22,12 +22,18 @@ export default async function FrontPage({
         <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-16 sm:gap-y-32 gap-x-12 justify-center'>
           <HeaderTextWithSymbol data={data} />
         </div>
-        <div className='frontPageGrid-aboveTheFold flex flex-col lg:flex-row items-center justify-between'>
-          <div className='flex-1 hidden lg:flex'></div>
-          <div className='flex-1 flex justify-center items-center'>
+        <div className={`frontPageGrid-aboveTheFold flex flex-col lg:flex-row items-center ${data.settings.newsletterSignupActive ? 'justify-between' : 'justify-center'}`}>
+          {data.settings.newsletterSignupActive ? (
+            <>
+              <div className='flex-1 hidden lg:flex'></div>
+              <div className='flex-1 flex justify-center items-center'>
+                <ScrollBelowFold />
+              </div>
+              <NewsletterSignup privacyPolicyLink={data.settings.newsletterSignupPrivacyPolicyLink} className='flex-1 w-full xs:w-auto place-self-end py-6 lg:pt-0 lg:pb-12' />
+            </>
+          ) : (
             <ScrollBelowFold />
-          </div>
-          <NewsletterSignup className='flex-1 w-full xs:w-auto place-self-end py-6 lg:pt-0 lg:pb-12' />
+          )}
         </div>
       </FrontPageHeader>
 

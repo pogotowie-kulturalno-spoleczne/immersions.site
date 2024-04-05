@@ -32,7 +32,7 @@ export async function sanityFetch<QueryResponse>({
       perspective: 'previewDrafts',
     }),
     next: {
-      revalidate: isDraftMode ? 0 : false,
+      revalidate: isDraftMode || process.env.NODE_ENV === 'development' ? 0 : false,
       tags,
     },
   })

@@ -7,7 +7,7 @@ export const settings = defineType({
   groups: [
     { title: 'Header', name: 'header', default: true },
     { title: 'Footer', name: 'footer' },
-    { title: 'Mailchimp', name: 'mailchimp' },
+    { title: 'Mailchimp Settings', name: 'mailchimpSettings' },
     { title: 'Social media', name: 'socialMedia' },
   ],
   fields: [
@@ -23,10 +23,22 @@ export const settings = defineType({
       ],
     }),
     defineField({
+      name: 'newsletterSignupActive',
+      title: 'Newsletter signup active?',
+      type: 'boolean',
+      group: 'header',
+    }),
+    defineField({
+      'name': 'newsletterSignupPrivacyPolicyLink',
+      'title': 'Newsletter Signup Privacy Policy Link',
+      'type': 'link',
+      'group': 'header',
+    }),
+    defineField({
       name: 'mailchimpConfig',
       title: 'Mailchimp config',
       type: 'mailchimpConfig',
-      group: 'mailchimp',
+      group: 'mailchimpSettings',
     }),
     defineField({
       name: 'fundingNoteLink',

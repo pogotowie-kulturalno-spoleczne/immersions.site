@@ -26,11 +26,11 @@ declare global {
 
   type Link = {
     _type: 'link'
-  } & LinkWith & TargetBlank
+  } & BaseLink & TargetBlank
 
   type PageWithExtras<T> = {
     page: T
-    settings: Settings
+    settings: SiteSettings
   }
 
   type Partner = {
@@ -99,7 +99,7 @@ declare global {
 
   type Sitemap = {
     pages: Page[]
-    partners: any
+    partners: SinglePartner[]
     activityPage: SingletonPage<'activityPage'>
     eventPage: SingletonPage<'eventPage'>
     partnerPage: SingletonPage<'partnerPage'>
@@ -117,6 +117,7 @@ declare global {
   type NavigationItem = {
     title: string
     href: string
+    relativeUrl: string
     target: string
   }
 
@@ -128,7 +129,12 @@ declare global {
     recordingPage: SingletonPage<'recordingPage'>
   }
 
-  type Settings = FooterData & Navgation & MailchimpConfig
+  type NewsletterSettings = {
+    newsletterSignupActive: boolean,
+    newsletterSignupPrivacyPolicyLink: Link,
+  }
+
+  type SiteSettings = FooterData & Navgation & MailchimpConfig & NewsletterSettings
 
   type PageMeta<T> = {
     _type: T

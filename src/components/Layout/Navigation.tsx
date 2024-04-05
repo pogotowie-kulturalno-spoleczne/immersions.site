@@ -5,6 +5,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import CrossIcon from '../Icons/CrossIcon'
 import { defaultGutterClass } from '../constants'
+import { usePathname } from 'next/navigation'
 
 type Props = {
   navigation: NavigationItem[]
@@ -12,6 +13,7 @@ type Props = {
 
 export default function Navigation({ navigation }: Props) {
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
+  const pathname = usePathname()
   return (
     <>
       <button onClick={() => setMenuOpen(!menuOpen)} aria-label='Open menu' aria-expanded={menuOpen} className={`${tt['transparent-text']} font-euro-technic-extended uppercase font-bold text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl`}>
@@ -31,7 +33,7 @@ export default function Navigation({ navigation }: Props) {
                   {navigation.map((menuItem, number) => (
                     <li key={number} className='border-t pt-4'>
                       <div className={`max-w-8xl ${defaultGutterClass} mx-auto`}>
-                        <Link onClick={() => setMenuOpen(false)} href={menuItem.href} target={menuItem.target} className={`${tt['transparent-text']} hyphens-auto break-words font-euro-technic-extended uppercase font-bold text-3xl xs:text-4xl sm:text-5xl xl:text-6xl 2xl:text-7xl`}>
+                        <Link onClick={() => setMenuOpen(false)} href={menuItem.href} target={menuItem.target} className={`${tt['transparent-text']} ${pathname === menuItem.relativeUrl ? tt['active'] : ''} hyphens-auto break-words font-euro-technic-extended uppercase font-bold text-3xl xs:text-4xl sm:text-5xl xl:text-6xl 2xl:text-7xl`}>
                           {menuItem.title}
                         </Link>
                       </div>

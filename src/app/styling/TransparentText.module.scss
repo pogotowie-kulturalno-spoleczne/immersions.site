@@ -5,6 +5,7 @@
   transform: scale(1, 0.95);
   transition: color .15s ease-out, font-size .2s;
 
+  &.active,
   &:hover {
     color: #fff;
     opacity: 80%;

@@ -7,10 +7,8 @@ import { createPageQuery, frontPageQuery } from '@/studio/lib/queries'
 
 const FrontPagePreview = ({
   data: serverData,
-  navigation,
 }: {
   data: PageWithExtras<FrontPage>
-  navigation: NavigationItem[]
 }) => {
   const params = useParams()
   const [data] = useLiveQuery(
@@ -19,7 +17,7 @@ const FrontPagePreview = ({
     params,
   )
 
-  return <FrontPage data={data} navigation={navigation} />
+  return <FrontPage data={data} />
 }
 
 export default FrontPagePreview

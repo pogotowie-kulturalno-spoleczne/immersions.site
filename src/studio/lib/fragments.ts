@@ -99,11 +99,17 @@ export const mailchimpConfig = groq`
   },
 `
 
+export const newsletterSettings = groq`
+  newsletterSignupActive,
+  newsletterSignupPrivacyPolicyLink->,
+`
+
 export const settings = groq`
   'menuItems': ${navigationItems}
   fundingNoteLink {
     ${linkWithTitle}
   },
+  ${newsletterSettings}
   ${mailchimpConfig}
   socialMediaLinks {
     soundcloudUrl,
