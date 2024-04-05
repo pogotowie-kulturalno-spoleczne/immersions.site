@@ -10,9 +10,7 @@ export default function Layout({
 }) {
   return (
     <body className={`${EuroTechnicExtended.variable} ${Eina.variable} no-transition`}>
-      <div className='relative z-10'>
-        {children}
-      </div>
+      {children}
       <VideoBackground />
       <script dangerouslySetInnerHTML={{__html: `window.addEventListener('load', function() { document.body.classList.remove('no-transition'); });`}}></script>
       <script defer data-domain="immersions.site" src="https://plausible.ichiva.no/js/script.js"></script>

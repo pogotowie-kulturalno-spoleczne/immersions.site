@@ -11,11 +11,13 @@ export default async function Layout({
   const navigation = await getNavigation()
   return (
     <>
-      <HeaderContainer>
-        <Header navigation={navigation} />
-      </HeaderContainer>
-      {children}
-      <Footer />
+      <div className='relative z-10'>
+        <HeaderContainer>
+          <Header navigation={navigation} />
+        </HeaderContainer>
+        {children}
+        <Footer />
+      </div>
     </>
   )
 }

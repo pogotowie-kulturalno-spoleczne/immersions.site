@@ -16,7 +16,7 @@ export default async function FrontPage({
   return (
     <>
       <FrontPageHeader>
-        <div className='frontPageGrid-header pt-10'>
+        <div className='frontPageGrid-header pt-10 pointer-events-auto'>
           <Header navigation={navigation} />
         </div>
         <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-16 sm:gap-y-32 gap-x-12 justify-center'>
@@ -27,9 +27,9 @@ export default async function FrontPage({
             <>
               <div className='flex-1 hidden lg:flex'></div>
               <div className='flex-1 flex justify-center items-center'>
-                <ScrollBelowFold />
+                <ScrollBelowFold className='px-8 pointer-events-auto' />
               </div>
-              <NewsletterSignup privacyPolicyLink={data.settings.newsletterSignupPrivacyPolicyLink} className='lg:flex-1 w-full xs:w-auto place-self-end py-6 xs:pb-12 lg:pt-0 lg:pb-12' />
+              <NewsletterSignup privacyPolicyLink={data.settings.newsletterSignupPrivacyPolicyLink} className='pointer-events-auto lg:flex-1 w-full xs:w-auto place-self-end py-6 sm:pb-12 lg:pt-0 lg:pb-12' />
             </>
           ) : (
             <ScrollBelowFold />
@@ -37,7 +37,7 @@ export default async function FrontPage({
         </div>
       </FrontPageHeader>
 
-      <Main>
+      <Main className='pointer-events-auto'>
         <Section>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam eros quam, malesuada sit amet finibus ullamcorper, fringilla non elit. Cras volutpat eget ante in viverra. Maecenas luctus viverra tortor eu dapibus. Integer nec justo mollis enim suscipit ornare eu ut dui. Sed nec purus ultricies, bibendum leo finibus, tristique nulla. In nisl purus, gravida sit amet ex vitae, sagittis commodo lectus. Donec finibus lacus sed lectus dignissim, eu sagittis ante lacinia. Praesent vestibulum nisl ut sem pretium, sed sodales risus eleifend. Donec dictum pulvinar posuere. Morbi fermentum vulputate dapibus.</p>
           <p>Nullam quis aliquam turpis. Integer mollis dui sed massa luctus varius. Integer vulputate risus a nulla feugiat mollis. Nam sit amet ante purus. Vestibulum a tortor hendrerit, commodo odio id, efficitur tellus. Nulla sodales, quam vitae tincidunt mattis, mauris risus sodales nibh, tempor rhoncus arcu lorem et quam. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi at commodo urna. Donec elit lectus, interdum eu sollicitudin id, pharetra sit amet neque. Sed euismod sollicitudin nibh sit amet varius. Nulla non odio vehicula, accumsan dui in, consectetur nibh. Fusce fringilla vel lorem a consequat.</p>
