@@ -111,12 +111,13 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
             {error}
           </div>
         </div>
-        <div className={`${hasFocus && !success ? 'h-8' : 'h-0'} transition-all ease-in-out overflow-hidden flex items-end`}>
-          <ImmersionsLink link={privacyPolicyLink} className={`underline hover:no-underline text-offwhite`}>
-            Read our privacy policy
-          </ImmersionsLink>
-        </div>
-        
+        {privacyPolicyLink && (
+          <div className={`${hasFocus && !success ? 'h-8' : 'h-0'} transition-all ease-in-out overflow-hidden flex items-end`}>
+            <ImmersionsLink link={privacyPolicyLink} className={`underline hover:no-underline text-offwhite`}>
+              Read our privacy policy
+            </ImmersionsLink>
+          </div>
+        )}
       </div>
     </form>
   )
