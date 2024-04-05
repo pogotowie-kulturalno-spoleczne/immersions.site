@@ -15,8 +15,8 @@ export default async function NotFound() {
         <Section className='font-euro-technic-extended uppercase flex flex-col gap-y-4'>
           <h1 className='text-offwhite font-bold text-xl xs:text-2xl sm:text-4xl mb-4'>404 Not Found</h1>
           <div className='flex flex-col gap-y-2'>
-            <h2 className='text-offwhite font-bold text-lg xs:text-xl sm:text-3xl'>We're sorry,</h2>
-            <p className='text-offwhite text-sm xs:text-base sm:text-xl'>but what you're looking for does not exist.</p>
+            <h2 className='text-offwhite font-bold text-lg xs:text-xl sm:text-3xl'>We&apos;re sorry,</h2>
+            <p className='text-offwhite text-sm xs:text-base sm:text-xl'>but what you&apos;re looking for does not exist.</p>
           </div>
         </Section>
       </Main>
