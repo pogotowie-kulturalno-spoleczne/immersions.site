@@ -5,7 +5,7 @@ export default async function Layout({
 }) {
   return (
     <>
-      <div className='relative bg-yellow-400 z-10 pointer-events-none'>
+      <div className='relative z-10 pointer-events-none'>
         {children}
       </div>
     </>
