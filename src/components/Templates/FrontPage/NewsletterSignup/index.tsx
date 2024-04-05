@@ -94,9 +94,9 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
             </div>
           )}
           {!success && (
-          <div className={`${hasFocus ? 'opacity-100' : 'opacity-0 pointer-events-none'} transition-opacity w-full pt-2 xs:pt-0 xs:w-auto xs:absolute top-0 right-1 bottom-0 flex items-center`}>
-            <SubmitButton disabled={!hasValue} />
-          </div>
+            <div className={`${hasFocus ? 'h-12 xs:opacity-100' : 'h-0 xs:opacity-0 pointer-events-none'} xs:h-auto overflow-hidden transition-all w-full xs:pt-0 xs:w-auto xs:absolute top-0 right-1 bottom-0 flex items-center`}>
+              <SubmitButton disabled={!hasValue} />
+            </div>
           )}
         </div>
         {success && (
@@ -106,8 +106,8 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
             </div>
           </div>
         )}
-        <div className={`${error ? 'h-9' : 'h-0'} transition-all ease-in-out overflow-hidden flex items-end`}>
-          <div className='bg-red-500 uppercase px-4 text-white rounded-full'>
+        <div className={`${error ? 'h-8' : 'h-0'} transition-all ease-in-out overflow-hidden flex items-end`}>
+          <div className='bg-red-500 uppercase px-4 py-1 text-white rounded-full w-full xs:w-auto'>
             {error}
           </div>
         </div>

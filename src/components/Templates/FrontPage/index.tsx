@@ -29,7 +29,7 @@ export default async function FrontPage({
               <div className='flex-1 flex justify-center items-center'>
                 <ScrollBelowFold />
               </div>
-              <NewsletterSignup privacyPolicyLink={data.settings.newsletterSignupPrivacyPolicyLink} className='flex-1 w-full xs:w-auto place-self-end py-6 lg:pt-0 lg:pb-12' />
+              <NewsletterSignup privacyPolicyLink={data.settings.newsletterSignupPrivacyPolicyLink} className='lg:flex-1 w-full xs:w-auto place-self-end py-6 xs:pb-12 lg:pt-0 lg:pb-12' />
             </>
           ) : (
             <ScrollBelowFold />
