@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ProjectPartners, StrategicPartners, resolvePartnerComponent } from '@/data/Partners';
 import { createElement, FC } from 'react';
 import EuFundLogo from '@/components/Logo/EuFundLogo';
+import EuFundLogoHover from '@/components/Logo/EuFundLogo/Hover';
 
 type Props = {
   displayPartners?: boolean;
@@ -22,7 +23,7 @@ export default function Footer(props: Props) {
       <div className='flex flex-col lg:flex-row justify-between gap-y-12'>
         <div className='flex flex-col gap-y-3'>
           <Link href='https://culture.ec.europa.eu/creative-europe' className='-ml-[1px]' target='_blank'>
-            <EuFundLogo className='h-14 xl:h-14 mx-auto sm:mx-0 max-w-full' />
+            <EuFundLogoHover className='h-14 xl:h-14 mx-auto sm:mx-0 max-w-full' />
           </Link>
           {displayFundingNoteLink && (
             <Link href="/eu-funding" className='block text-sm text-center sm:text-left text-lg sm:text- font-eina text-offwhite underline hover:no-underline -ml-[1px]'>Funding note</Link>
