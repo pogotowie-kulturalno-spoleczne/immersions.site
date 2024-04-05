@@ -11,6 +11,23 @@ body:has(#menu-container) {
   overflow: hidden;
 }
 
+.no-transition * {
+  -webkit-transition: none !important;
+  -moz-transition: none !important;
+  -ms-transition: none !important;
+  -o-transition: none !important;
+  transition: none !important;
+}
+
+video {
+  transition: transform 5s ease-in-out;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
 /* Generated using https://cssgrid-generator.netlify.app/ */
 .frontPageGrid {
   display: grid;
