@@ -1,15 +1,22 @@
+'use client'
+import { usePageStore } from '@/data/store'
 import Navigation from '../Navigation'
-import HeaderInner from './HeaderInner'
+import Link from 'next/link'
+import ImmersionsLogo from '@/components/Logo/ImmersionsLogo'
 
 type Props = {
   className?: string
   navigation: NavigationItem[]
 }
 
-export default async function Header({ className = '', navigation }: Props) {
+export default function Header({ className = '', navigation }: Props) {
+  const pageTitle = usePageStore((state) => state.pageTitle)
   return (
     <div className={`${className} flex justify-between items-center`}>
-      <HeaderInner navigation={navigation} />
+      <Link href='/'>
+        <ImmersionsLogo className={`${pageTitle ? 'mb-8' : ''} w-28 xxs:w-32 xs:w-52 sm:w-64 lg:w-72 fill-offwhite hover:fill-white transition-fill`} />
+      </Link>
+      <Navigation pageTitle={pageTitle} navigation={navigation} />
     </div>
   )
 }

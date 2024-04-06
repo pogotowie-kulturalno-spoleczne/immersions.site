@@ -193,6 +193,11 @@ declare global {
     type: 'eventPage' | 'activityPage' | 'partnerPage' | 'recordingPage'
   }
 
+  type SocialMediaItem = {
+    title: string
+    href: string
+  }
+
   type ImageReference = {
     _type: 'image'
     asset: {

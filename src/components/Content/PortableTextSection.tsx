@@ -1,7 +1,7 @@
 import { PortableText } from '@portabletext/react';
 import { TypedObject } from '@portabletext/types';
 
-const TextSection = ({
+const PortableTextSection = ({
   content
 }: {
   content: TypedObject
@@ -13,4 +13,4 @@ const TextSection = ({
   )
 }
 
-export default TextSection
+export default PortableTextSection

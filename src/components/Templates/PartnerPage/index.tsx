@@ -1,7 +1,7 @@
 'use client'
 
 import PageTitle from '@/components/Content/PageTitle'
-import TextSection from '@/components/Content/TextSection'
+import PortableTextSection from '@/components/Content/PortableTextSection'
 import Section from '@/components/Layout/Section'
 import Main from '@/components/Layout/Section/Main'
 import { usePageStore } from '@/data/store'
@@ -17,11 +17,11 @@ export default function PartnerPage ({
   return (
     <Main className='mt-12'>
       <Section className='flex flex-col gap-y-4'>
-        {data.page.content && <TextSection content={data.page.content} />}
+        {data.page.content && <PortableTextSection content={data.page.content} />}
         {data.partners && data.partners.map((partner, index) => (
           <div key={index} className='flex flex-col gap-y-4'>
             <PageTitle title={partner.title} />
-            {partner.content && <TextSection content={partner.content} />}
+            {partner.content && <PortableTextSection content={partner.content} />}
           </div>
         ))}
         

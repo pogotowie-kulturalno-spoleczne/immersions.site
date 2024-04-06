@@ -1,7 +1,6 @@
 'use client'
 
-import PageTitle from '@/components/Content/PageTitle';
-import TextSection from '@/components/Content/TextSection';
+import PortableTextSection from '@/components/Content/PortableTextSection';
 import Section from '@/components/Layout/Section';
 import Main from '@/components/Layout/Section/Main';
 import { usePageStore } from '@/data/store';
@@ -17,8 +16,7 @@ export default function RecordingPage ({
   return (
     <Main className='mt-12'>
       <Section className='flex flex-col gap-y-4'>
-        {data.page.title && <PageTitle title={data.page.title} />}
-        {data.page.content && <TextSection content={data.page.content} />}
+        {data.page.content && <PortableTextSection content={data.page.content} />}
 
         {data.recordings && (
           <>

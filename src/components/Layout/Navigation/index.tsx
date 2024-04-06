@@ -1,13 +1,14 @@
 'use client'
 
+import styles from './Navigation.module.scss'
 import tt from '@/app/styling/TransparentText.module.scss'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import CrossIcon from '../Icons/CrossIcon'
-import { defaultGutterClass } from '../constants'
+import CrossIcon from '../../Icons/CrossIcon'
+import { defaultGutterClass } from '../../constants'
 import { usePathname } from 'next/navigation'
-import PlayIcon from '../Icons/PlayIcon'
-import PauseIcon from '../Icons/PauseIcon'
+import PlayIcon from '../../Icons/PlayIcon'
+import PauseIcon from '../../Icons/PauseIcon'
 
 type Props = {
   navigation: NavigationItem[]
@@ -17,7 +18,7 @@ type Props = {
 export default function Navigation({ navigation, pageTitle }: Props) {
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
   const pathname = usePathname()
-  
+  const [allOtherDisabled, setAllOtherDisabled] = useState<boolean>(false)
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
 
   useEffect(() => {
@@ -30,6 +31,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
   }, [])
 
   useEffect(() => {
+    setAllOtherDisabled(false)
     setMenuOpen(false) // Close menu on navigation
   }, [pathname])
 
@@ -54,7 +56,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
         >
           Menu
         </button>
-        <div className={`${pageTitle ? 'max-h-64': 'max-h-0'} overflow-hidden transition-all duration-1000 ease-in-out`}>
+        <div className={`${pageTitle ? 'max-h-12 opacity-100': 'max-h-0 opacity-0'} ${styles.pageTitleContainer}`}>
           <h1 className={`${tt['transparent-text-plain-inverse']} font-euro-technic-extended uppercase font-bold text-xl xs:text-2xl sm:text-3xl lg:text-4xl`}>
             {pageTitle}
           </h1>
@@ -95,9 +97,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
                   {navigation.map((menuItem, number) => (
                     <li key={number} className='border-t pt-4'>
                       <div className={`max-w-8xl ${defaultGutterClass} mx-auto`}>
-                        <Link href={menuItem.href} target={menuItem.target} className={`${tt['transparent-text-inverse']} ${pathname === menuItem.relativeUrl ? tt['active-inverse'] : ''} hyphens-auto break-words font-euro-technic-extended uppercase font-bold text-3xl xs:text-4xl sm:text-5xl xl:text-6xl 2xl:text-7xl`}>
-                          {menuItem.title}
-                        </Link>
+                        <NavigationItem menuItem={menuItem} setAllOtherDisabled={setAllOtherDisabled} allOtherDisabled={allOtherDisabled} pathname={pathname} />
                       </div>
                     </li>
                   ))}
@@ -107,6 +107,29 @@ export default function Navigation({ navigation, pageTitle }: Props) {
           </div>
         </div>
       )}
+    </>
+  )
+}
+
+type NavigationItemProps = {
+  menuItem: NavigationItem,
+  setAllOtherDisabled: (value: boolean) => void,
+  allOtherDisabled: boolean,
+  pathname: string
+}
+
+const NavigationItem = ({ menuItem, setAllOtherDisabled, allOtherDisabled, pathname }: NavigationItemProps) => {
+  const [clicked, setClicked] = useState<boolean>(false)
+  const click = useCallback(() => {
+    setClicked(true)
+    setAllOtherDisabled(true)
+  }, [])
+  const isDisabled = allOtherDisabled && !clicked
+  return (
+    <>
+      <Link href={menuItem.href} onClick={() => click()} target={menuItem.target} className={`${tt['transparent-text-inverse']} ${((pathname === menuItem.relativeUrl || clicked) && !isDisabled) ? tt['active-inverse'] : ''} hyphens-auto break-words font-euro-technic-extended uppercase font-bold text-3xl xs:text-4xl sm:text-5xl xl:text-6xl 2xl:text-7xl`}>
+        {menuItem.title}
+      </Link>
     </>
   )
 }

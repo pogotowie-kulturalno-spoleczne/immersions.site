@@ -17,7 +17,6 @@ const EventPage = ({
   return (
     <Main className='mt-12'>
       <Section className='flex flex-col gap-y-4'>
-        {data.page?.title && <PageTitle title={data.page?.title} />}
         {data.page?.content && <PortableText value={data.page.content} />}
 
         {data.events && (
