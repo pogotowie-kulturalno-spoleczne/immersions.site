@@ -16,9 +16,25 @@ export const page = groq`
   ${pageMeta}
 `
 
+export const link = groq`
+  type,
+  dynamicPage->,
+  listPage,
+  url,
+  targetBlank,
+`
+
+export const newsletterSettings = groq`
+  newsletterSignupActive,
+  newsletterSignupPrivacyPolicyLink {
+    ${link}
+  },
+`
+
 export const frontPage = groq`
   title,
   seo,
+  ${newsletterSettings}
   ${pageMeta}
 `
 
@@ -47,14 +63,6 @@ export const partnerPageItem = singleTonPage
 export const singlePartnerPageItem = groq`
   ${partnerItem}
   ${pageMeta}
-`
-
-export const link = groq`
-  type,
-  dynamicPage->,
-  listPage,
-  url,
-  targetBlank,
 `
 
 export const linkWithTitle = groq`
@@ -99,19 +107,11 @@ export const mailchimpConfig = groq`
   },
 `
 
-export const newsletterSettings = groq`
-  newsletterSignupActive,
-  newsletterSignupPrivacyPolicyLink {
-    ${link}
-  },
-`
-
 export const settings = groq`
   'menuItems': ${navigationItems}
   fundingNoteLink {
     ${linkWithTitle}
   },
-  ${newsletterSettings}
   ${mailchimpConfig}
   socialMediaLinks {
     soundcloudUrl,

@@ -146,7 +146,7 @@ export const linkWithTitle = defineType({
   type: 'object',
   options: {
     collapsible: true,
-    collapsed: true,
+    //collapsed: true,
   },
   fields: linkFields(true),
   preview: {

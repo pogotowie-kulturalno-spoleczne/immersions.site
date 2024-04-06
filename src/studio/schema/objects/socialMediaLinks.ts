@@ -4,10 +4,10 @@ export default defineType({
   title: 'Social media links',
   name: 'socialMediaLinks',
   type: 'object',
-  options: {
+  /*options: {
     collapsible: true,
     collapsed: true,
-  },
+  },*/
   fields: [
     defineField({
       name: 'soundcloudUrl',

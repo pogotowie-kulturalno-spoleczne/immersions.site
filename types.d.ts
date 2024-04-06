@@ -96,12 +96,7 @@ declare global {
     apiKey: string
   }
 
-  type NewsletterSettings = {
-    newsletterSignupActive: boolean,
-    newsletterSignupPrivacyPolicyLink: Link,
-  }
-
-  type SiteSettings = FooterData & SanityNavigation & MailchimpConfig & NewsletterSettings
+  type SiteSettings = FooterData & SanityNavigation & MailchimpConfig
 
 
   // PAGE METADATA TYPES
@@ -118,10 +113,15 @@ declare global {
   }
 
   // FRONT PAGE
+  type NewsletterSettings = {
+    newsletterSignupActive: boolean,
+    newsletterSignupPrivacyPolicyLink: Link,
+  }
+
   type FrontPageDocument = {
     title: string
     seo: Seo
-  } & DocumentMeta<'frontPage'>
+  } & NewsletterSettings & DocumentMeta<'frontPage'>
 
   type FrontPage = {
     page: FrontPageDocument

@@ -5,17 +5,18 @@ export const settings = defineType({
   title: 'Settings',
   type: 'document',
   groups: [
-    { title: 'Header', name: 'header', default: true },
+    { title: 'Menu', name: 'menu', default: true },
     { title: 'Footer', name: 'footer' },
-    { title: 'Mailchimp Settings', name: 'mailchimpSettings' },
     { title: 'Social media', name: 'socialMedia' },
+    { title: 'SEO', name: 'seo' },
+    { title: 'Mailchimp Settings', name: 'mailchimpSettings' },
   ],
   fields: [
     defineField({
       name: 'menuItems',
       title: 'Menu items',
       type: 'array',
-      group: 'header',
+      group: 'menu',
       of: [
         defineArrayMember({
           type: 'menuItem',
@@ -23,20 +24,9 @@ export const settings = defineType({
       ],
     }),
     defineField({
-      name: 'newsletterSignupActive',
-      title: 'Newsletter signup active?',
-      type: 'boolean',
-      group: 'header',
-    }),
-    defineField({
-      'name': 'newsletterSignupPrivacyPolicyLink',
-      'title': 'Newsletter Signup Privacy Policy Link',
-      'type': 'link',
-      'group': 'header',
-    }),
-    defineField({
       name: 'mailchimpConfig',
       title: 'Mailchimp config',
+      description: 'Mailchimp configuration used for the newsletter signup.',
       type: 'mailchimpConfig',
       group: 'mailchimpSettings',
     }),
@@ -46,6 +36,13 @@ export const settings = defineType({
       description: 'Link to a page with information about EU-funding.',
       type: 'linkWithTitle',
       group: 'footer',
+    }),
+    defineField({
+      name: 'seo',
+      title: 'SEO',
+      type: 'seo',
+      description: 'Fallback SEO settings. This information will be used if no other SEO-data is specified for a page.',
+      group: 'seo',
     }),
     defineField({
       name: 'socialMediaLinks',

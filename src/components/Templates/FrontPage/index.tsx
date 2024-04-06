@@ -31,14 +31,14 @@ export default function FrontPage({
         <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-16 sm:gap-y-32 gap-x-12 justify-center'>
           <HeaderTextWithSymbol data={data} />
         </div>
-        <div className={`frontPageGrid-aboveTheFold flex flex-col lg:flex-row items-center ${data.settings.newsletterSignupActive ? 'justify-between' : 'justify-center'}`}>
-          {data.settings.newsletterSignupActive ? (
+        <div className={`frontPageGrid-aboveTheFold flex flex-col lg:flex-row items-center ${data.page.newsletterSignupActive ? 'justify-between' : 'justify-center'}`}>
+          {data.page.newsletterSignupActive ? (
             <>
               <div className='flex-1 hidden lg:flex'></div>
               <div className='flex-1 flex justify-center items-center'>
                 <ScrollBelowFold className='px-8 pointer-events-auto' />
               </div>
-              <NewsletterSignup privacyPolicyLink={data.settings.newsletterSignupPrivacyPolicyLink} className='pointer-events-auto lg:flex-1 w-full xs:w-auto place-self-end py-6 sm:pb-12 lg:pt-0 lg:pb-12' />
+              <NewsletterSignup privacyPolicyLink={data.page.newsletterSignupPrivacyPolicyLink} className='pointer-events-auto lg:flex-1 w-full xs:w-auto place-self-end py-6 sm:pb-12 lg:pt-0 lg:pb-12' />
             </>
           ) : (
             <ScrollBelowFold />
