@@ -2,13 +2,14 @@
 
 import styles from './Navigation.module.scss'
 import tt from '@/app/styling/TransparentText.module.scss'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import CrossIcon from '../../Icons/CrossIcon'
 import { defaultGutterClass } from '../../constants'
 import { usePathname } from 'next/navigation'
 import PlayIcon from '../../Icons/PlayIcon'
 import PauseIcon from '../../Icons/PauseIcon'
+import Cookies from 'js-cookie'
 
 type Props = {
   navigation: NavigationItem[]
@@ -16,8 +17,8 @@ type Props = {
 }
 
 export default function Navigation({ navigation, pageTitle }: Props) {
-  const [menuOpen, setMenuOpen] = useState<boolean>(false)
   const pathname = usePathname()
+  const [menuOpen, setMenuOpen] = useState<boolean>(false)
   const [allOtherDisabled, setAllOtherDisabled] = useState<boolean>(false)
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
 
@@ -40,8 +41,10 @@ export default function Navigation({ navigation, pageTitle }: Props) {
     if (video) {
       if (video.paused) {
         video.play()
+        Cookies.set('shouldAutoPlay', 'true')
       } else {
         video.pause()
+        Cookies.set('shouldAutoPlay', 'false')
       }
     }
   }, [])

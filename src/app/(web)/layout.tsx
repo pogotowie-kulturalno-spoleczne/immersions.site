@@ -10,9 +10,8 @@ export default function Layout({
   return (
     <body className={`${EuroTechnicExtended.variable} ${Eina.variable}`}>
       <script dangerouslySetInnerHTML={{__html: `document.body.classList.add('no-transition');`}}></script>
-      <VideoBackground>
-        {children}
-      </VideoBackground>
+      <VideoBackground />
+      {children}
       <script dangerouslySetInnerHTML={{__html: `window.addEventListener('load', function() { document.body.classList.remove('no-transition'); });`}}></script>
       <script defer data-domain="immersions.site" src="https://plausible.ichiva.no/js/script.js"></script>
     </body>
