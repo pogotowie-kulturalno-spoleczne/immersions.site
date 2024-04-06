@@ -1,20 +1,30 @@
 import NextLink from 'next/link'
-import { resolveLinkHref } from './helpers'
+import { resolveLinkHref, resolveLinkTitle } from './helpers'
 
 type Props = {
   link: Link | LinkWithTitle,
   title?: string | false
   className?: string
-  children: React.ReactNode
+  children?: React.ReactNode | false
 }
 
-export default function Link({ children, link, className = '', title = false }: Props) {
-  const { relative, absolute } = resolveLinkHref(link)
+const resolveTitle = (children: React.ReactNode | false, title: string | false, link: Link | LinkWithTitle): React.ReactNode | string => {
+  if (children) {
+    return children
+  }
+  if (title) {
+    return title
+  }
+  return resolveLinkTitle(link)
+}
+
+export default function Link({ children = false, link, className = '', title = false }: Props) {
+  const { absolute } = resolveLinkHref(link)
   return (
     <>
       {link && (
         <NextLink className={className} href={absolute} target={link?.targetBlank ? '_blank' : '_self'}>
-          {children ?? title ?? (link as LinkWithTitle)?.title}
+          {resolveTitle(children, title, link)}
         </NextLink>
       )}
     </>

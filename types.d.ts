@@ -120,6 +120,8 @@ declare global {
 
   type FrontPageDocument = {
     title: string
+    content: TypedObject
+    ctaLink: LinkWithTitle
     seo: Seo
   } & NewsletterSettings & DocumentMeta<'frontPage'>
 

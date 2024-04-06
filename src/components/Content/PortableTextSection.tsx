@@ -1,13 +1,14 @@
 import { PortableText } from '@portabletext/react';
 import { TypedObject } from '@portabletext/types';
 
-const PortableTextSection = ({
-  content
-}: {
+type Props = {
   content: TypedObject
-}) => {
+  className?: string
+}
+
+const PortableTextSection = ({ content, className = '' }: Props) => {
   return (
-    <div className='text-offwhite leading-8'>
+    <div className={`${className} text-offwhite leading-8`}>
       <PortableText value={content} />
     </div>
   )

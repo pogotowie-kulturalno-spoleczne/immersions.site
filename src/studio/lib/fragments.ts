@@ -18,6 +18,7 @@ export const page = groq`
 
 export const link = groq`
   type,
+  title,
   dynamicPage->,
   listPage,
   url,
@@ -33,6 +34,10 @@ export const newsletterSettings = groq`
 
 export const frontPage = groq`
   title,
+  content,
+  ctaLink {
+    ${link}
+  },
   seo,
   ${newsletterSettings}
   ${pageMeta}
