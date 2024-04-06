@@ -3,16 +3,16 @@
 import styles from './Navigation.module.scss'
 import tt from '@/app/styling/TransparentText.module.scss'
 import { useCallback, useEffect, useState } from 'react'
-import Link from 'next/link'
 import CrossIcon from '../../Icons/CrossIcon'
 import { defaultGutterClass } from '../../constants'
 import { usePathname } from 'next/navigation'
 import PlayIcon from '../../Icons/PlayIcon'
 import PauseIcon from '../../Icons/PauseIcon'
 import Cookies from 'js-cookie'
+import NavigationItem from './NavigationItem'
 
 type Props = {
-  navigation: NavigationItem[]
+  navigation: SanityNavigationItem[]
   pageTitle: string
 }
 
@@ -71,7 +71,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
           <div className='flex flex-col gap-y-10 pt-10'>
             <div className={`max-w-8xl ${defaultGutterClass} w-full mx-auto flex flex-col`}>
             
-              <div className='flex flex-row justify-between items-center'>
+              <div className='flex flex-row gap-x-4 justify-between items-center'>
                 <div>
                   <button 
                     onClick={() => toggleVideo()} 
@@ -88,7 +88,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
                   </button>
                 </div>
                 <div className='flex flex-1 grow'>
-                  <button onClick={() => setMenuOpen(false)} aria-controls='menu-container' aria-label='Close menu' className={`${tt['transparent-text']} font-euro-technic-extended uppercase font-bold text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl ml-auto`}>
+                  <button onClick={() => setMenuOpen(false)} aria-controls='menu-container' aria-label='Close menu' className={`${tt['transparent-text']} font-euro-technic-extended uppercase font-bold pr-4 xs:pr-6 sm:pr-8 text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl ml-auto`}>
                     <CrossIcon />
                   </button>
                 </div>
@@ -114,25 +114,3 @@ export default function Navigation({ navigation, pageTitle }: Props) {
   )
 }
 
-type NavigationItemProps = {
-  menuItem: NavigationItem,
-  setAllOtherDisabled: (value: boolean) => void,
-  allOtherDisabled: boolean,
-  pathname: string
-}
-
-const NavigationItem = ({ menuItem, setAllOtherDisabled, allOtherDisabled, pathname }: NavigationItemProps) => {
-  const [clicked, setClicked] = useState<boolean>(false)
-  const click = useCallback(() => {
-    setClicked(true)
-    setAllOtherDisabled(true)
-  }, [setAllOtherDisabled])
-  const isDisabled = allOtherDisabled && !clicked
-  return (
-    <>
-      <Link href={menuItem.href} onClick={() => click()} target={menuItem.target} className={`${tt['transparent-text-inverse']} ${((pathname === menuItem.relativeUrl || clicked) && !isDisabled) ? tt['active-inverse'] : ''} hyphens-auto break-words font-euro-technic-extended uppercase font-bold text-3xl xs:text-4xl sm:text-5xl xl:text-6xl 2xl:text-7xl`}>
-        {menuItem.title}
-      </Link>
-    </>
-  )
-}

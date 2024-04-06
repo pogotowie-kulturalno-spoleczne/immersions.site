@@ -2,200 +2,16 @@ import { TypedObject } from '@portabletext/types';
 
 declare global {
 
+  // GENERIC
+  type GenericLink = {
+    title: string
+    url: string
+  }
+
+  // DOCUMENT FIELD TYPES
   type Slug = {
     current: string
     _type: 'slug'
-  }
-
-  type BaseLink = {
-    type: 'dynamicPage' | 'listPage' | 'url'
-    dynamicPage?: Page
-    listPage?: string
-    url?: string
-    targetBlank?: boolean
-  }
-
-  type TargetBlank = {
-    targetBlank?: boolean
-  }
-
-  type LinkWithTitle = {
-    _type: 'linkWithTitle'
-    title: string
-  } & BaseLink & TargetBlank
-
-  type Link = {
-    _type: 'link'
-  } & BaseLink & TargetBlank
-
-  type PageWithExtras<T> = {
-    page: T
-    settings: SiteSettings
-  }
-
-  type Partner = {
-    title: string
-    longTitle?: string
-    slug: Slug
-    logo: ImageReference
-    introText: string
-    content: TypedObject
-    url: string
-    links?: {
-      title: string
-      url: string
-    }[]
-  }
-
-  type SinglePartnerPage = {
-    page: Partner
-  } & PageWithExtras<Page>
-  
-  type PartnerPage = {
-    partners: Partner[]
-  } & PageWithExtras<SingletonPage<'partnerPage'>>
-
-  type DynamicPage = PageWithExtras<Page>
-
-  type AllPageTypes = DynamicPage | ActivityPage | RecordingPage | EventPage | PartnerPage | SinglePartnerPage
-
-  type ActivityPage = {
-    activities: Activity[]
-  } & PageWithExtras<SingletonPage<'activityPage'>>
-
-  type RecordingPage = {
-    recordings: Recording[]
-  } & PageWithExtras<SingletonPage<'recordingPage'>>
-
-  type Recording = {
-    title: string
-    date: string
-    activity: Activity
-    type: 'imageWithLink' | 'embedHtml'
-    embedHtml?: string
-    image?: ImageReference
-    link?: Link
-  }
-
-  type EventPage = {
-    events: Event[]
-    pastEvents: Event[]
-  } & PageWithExtras<SingletonPage<'eventPage'>>
-
-  type FooterData = {
-    fundingNoteLink: LinkWithTitle
-    socialMediaLinks: SocialMediaLinks
-  }
-
-  type MailchimpConfigObject = {
-    mailchimpConfig: MailchimpConfig
-  }
-
-  type MailchimpConfig = {
-    listId: string
-    dataCenter: string
-    apiKey: string
-  }
-
-  type Sitemap = {
-    pages: Page[]
-    partners: SinglePartner[]
-    activityPage: SingletonPage<'activityPage'>
-    eventPage: SingletonPage<'eventPage'>
-    partnerPage: SingletonPage<'partnerPage'>
-    recordingPage: SingletonPage<'recordingPage'>
-    frontPage: FrontPage
-  }
-
-  type SocialMediaLinks = {
-    soundcloudUrl: string
-    instagramUrl: string
-    youtubeUrl: string
-    facebookUrl: string
-  }
-
-  type NavigationItem = {
-    title: string
-    href: string
-    relativeUrl: string
-    target: string
-  }
-
-  type Navigation = {
-    menuItems: LinkWithTitle[]
-    activityPage: SingletonPage<'activityPage'>
-    eventPage: SingletonPage<'eventPage'>
-    partnerPage: SingletonPage<'partnerPage'>
-    recordingPage: SingletonPage<'recordingPage'>
-  }
-
-  type NewsletterSettings = {
-    newsletterSignupActive: boolean,
-    newsletterSignupPrivacyPolicyLink: Link,
-  }
-
-  type SiteSettings = FooterData & Navgation & MailchimpConfig & NewsletterSettings
-
-  type PageMeta<T> = {
-    _type: T
-    _rev: string
-    _id: string
-    _updatedAt: string
-    _createdAt: string
-  }
-
-  type Seo = {
-    metaTitle: string
-    metaDescription: string
-    openGraphImage: ImageReference
-  }
-
-  type Page = {
-    title: string
-    slug: Slug
-    content: TypedObject
-    seo: Seo
-  } & PageMeta<'page'>
-
-  type SinglePartner = Partner & PageMeta<'page'>
-
-  type Activity = {
-    title: string
-    content?: string
-  }
-
-  type Event = {
-    title: string
-    content?: string
-    date?: string
-    activity?: Activity
-    linkTitle?: string
-    links?: {
-      title: string
-      url: string
-    }[]
-  }
-
-  type SingletonPage<Type> = {
-    title: string,
-    content: TypedObject
-    seo: Seo
-  } & PageMeta<Type>
-
-  type FrontPage = {
-    title: string
-    seo: Seo
-  } & PageMeta<'frontPage'>
-
-  type StaticPage = {
-    title: string
-    value: string
-    type: 'eventPage' | 'activityPage' | 'partnerPage' | 'recordingPage'
-  }
-
-  type SocialMediaItem = {
-    title: string
-    href: string
   }
 
   type ImageReference = {
@@ -221,5 +37,226 @@ declare global {
       y: number
     }
     */
+  }
+
+  type Seo = {
+    metaTitle: string
+    metaDescription: string
+    openGraphImage: ImageReference
+  }
+
+
+  // LINK TYPES
+  type BaseLink = {
+    type: 'dynamicPage' | 'listPage' | 'url'
+    dynamicPage?: Page
+    listPage?: string
+    url?: string
+    targetBlank?: boolean
+  }
+
+  type LinkTargetBlank = {
+    targetBlank?: boolean
+  }
+
+  type LinkWithTitle = {
+    _type: 'linkWithTitle'
+    title: string
+  } & BaseLink & LinkTargetBlank
+
+  type Link = {
+    _type: 'link'
+  } & BaseLink & LinkTargetBlank
+
+
+  // SETTINGS
+  type FooterData = {
+    fundingNoteLink: LinkWithTitle
+    socialMediaLinks: SocialMediaLinks
+  }
+
+  type SanityNavigation = {
+    menuItems: LinkWithTitle[]
+    activityPage: ActivityPageDocument
+    eventPage: EventPageDocument
+    partnerPage: PartnerPageDocument
+    recordingPage: RecordingPageDocument
+  }
+
+  type SanityNavigationItem = {
+    title: string
+    href: string
+    relativeUrl: string
+    target: string
+  }
+
+  type MailchimpConfig = {
+    listId: string
+    dataCenter: string
+    apiKey: string
+  }
+
+  type NewsletterSettings = {
+    newsletterSignupActive: boolean,
+    newsletterSignupPrivacyPolicyLink: Link,
+  }
+
+  type SiteSettings = FooterData & SanityNavigation & MailchimpConfig & NewsletterSettings
+
+
+  // PAGE METADATA TYPES
+  type GlobalData = {
+    settings: SiteSettings
+  }
+
+  type DocumentMeta<T> = {
+    _type: T
+    _rev: string
+    _id: string
+    _updatedAt: string
+    _createdAt: string
+  }
+
+  // FRONT PAGE
+  type FrontPageDocument = {
+    title: string
+    seo: Seo
+  } & DocumentMeta<'frontPage'>
+
+  type FrontPage = {
+    page: FrontPageDocument
+    upcomingEvent: EventDocument
+  } & GlobalData
+  
+  // PARTNER PAGE - SINGLE
+  type SinglePartnerDocument = {
+    title: string
+    longTitle?: string
+    slug: Slug
+    logo: ImageReference
+    introText: string
+    content: TypedObject
+    url: string
+    links?: GenericLink[]
+  } & DocumentMeta<'partner'>
+
+  type SinglePartnerPage = {
+    page: PartnerDocument
+  } & GlobalData
+
+  // PARTNER PAGE - LIST
+  type PartnerPageDocument = {
+    title: string
+    content: TypedObject
+    seo: Seo
+  } & DocumentMeta<'partnerPage'>
+
+  type PartnerPage = {
+    page: PartnerPageDocument
+    partners: SinglePartnerDocument[]
+  } & GlobalData
+
+  // ACTIVITY PAGE
+  type ActivityDocument = {
+    title: string
+    content?: string
+  } & DocumentMeta<'activity'>
+
+  type ActivityPageDocument = {
+    title: string
+    content: TypedObject
+    seo: Seo
+  } & DocumentMeta<'activityPage'>
+
+  type ActivityPage = {
+    page: ActivityPageDocument
+    activities: ActivityDocument[]
+  } & GlobalData
+
+  // EVENT PAGE
+  type EventDocument = {
+    title: string
+    content?: string
+    date?: string
+    activity?: Activity
+    linkTitle?: string
+    links?: GenericLink[]
+  } & DocumentMeta<'event'>
+
+  type EventPageDocument = {
+    title: string
+    content: TypedObject
+    seo: Seo
+  } & DocumentMeta<'eventPage'>
+
+  type EventPage = {
+    page: EventPageDocument
+    events: EventDocument[]
+    pastEvents: EventDocument[]
+  } & GlobalData
+
+  // RECORDING PAGE
+  type RecordingDocument = {
+    title: string
+    date: string
+    activity: Activity
+    type: 'imageWithLink' | 'embedHtml'
+    embedHtml?: string
+    image?: ImageReference
+    link?: Link
+  }
+
+  type RecordingPageDocument = {
+    title: string
+    content: TypedObject
+    seo: Seo
+  } & DocumentMeta<'recordingPage'>
+
+  type RecordingPage = {
+    page: RecordingPageDocument
+    recordings: RecordingDocument[]
+  } & GlobalData
+
+  // DYNAMIC PAGE
+  type PageDocument = {
+    title: string
+    content: TypedObject
+    seo: Seo
+    slug: Slug
+  } & DocumentMeta<'page'>
+
+  type DynamicPage = {
+    page: PageDocument
+  } & GlobalData
+
+  // STATIC PAGE LIST TYPES
+  type StaticPage = {
+    title: string
+    value: string
+    type: 'eventPage' | 'activityPage' | 'partnerPage' | 'recordingPage'
+  }
+
+  type AllPageTypes = FrontPage | SinglePartnerPage | PartnerPage | EventPage | ActivityPage | RecordingPage | DynamicPage
+  
+  type Sitemap = {
+    pages: PageDocument[]
+    partners: SinglePartnerDocument[]
+    activityPage: ActivityPageDocument
+    eventPage: EventPageDocument
+    partnerPage: PartnerPageDocument
+    recordingPage: RecordingPageDocument
+    frontPage: FrontPageDocument
+  }
+
+  type SocialMediaLinks = {
+    soundcloudUrl: string
+    instagramUrl: string
+    youtubeUrl: string
+    facebookUrl: string
+  }
+  
+  type SocialMediaItem = {
+    title: string
+    href: string
   }
 }

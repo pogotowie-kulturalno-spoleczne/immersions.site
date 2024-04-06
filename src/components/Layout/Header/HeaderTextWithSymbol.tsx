@@ -3,7 +3,7 @@ import DotsIcon from '@/components/Icons/DotsIcon'
 export default function HeaderTextWithSymbol({
   data,
 }: {
-  data: PageWithExtras<FrontPage>
+  data: FrontPage
 }) {
   return (
     <>

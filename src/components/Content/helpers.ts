@@ -38,8 +38,8 @@ export const resolveLinkHref = (link: Link|LinkWithTitle): any => {
   return ''
 }
 
-export const resolveNavigationItems = (navigation: Navigation): NavigationItem[] => {
-  const items: NavigationItem[] = []
+export const resolveNavigationItems = (navigation: SanityNavigation): SanityNavigationItem[] => {
+  const items: SanityNavigationItem[] = []
   for (const item of navigation.menuItems) {
     const target = item.targetBlank ? '_blank' : '_self'
     switch (item.type) {

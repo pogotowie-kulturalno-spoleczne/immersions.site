@@ -1,6 +1,6 @@
 import PreviewProvider from '@/components/PreviewProvider'
 import { sanityFetch, token } from '@/studio/lib/fetch'
-import { createPageQuery, frontPageQuery } from '@/studio/lib/queries'
+import { frontPageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import type { Metadata } from 'next'
 import { generateFrontPageMetadata, generateNotFoundMetadata } from '@/helpers'
@@ -9,8 +9,8 @@ import FrontPagePreview from '@/components/Templates/FrontPage/Preview'
 import { notFound } from 'next/navigation'
 
 const getData = async () => {
-  return await sanityFetch<PageWithExtras<FrontPage>>({
-    query: createPageQuery(frontPageQuery),
+  return await sanityFetch<FrontPage>({
+    query: frontPageQuery,
     tags: ['frontPage'],
   })
 }

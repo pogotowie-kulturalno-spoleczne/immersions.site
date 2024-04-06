@@ -6,7 +6,7 @@ import ImmersionsLogo from '@/components/Logo/ImmersionsLogo'
 
 type Props = {
   className?: string
-  navigation: NavigationItem[]
+  navigation: SanityNavigationItem[]
 }
 
 export default function Header({ className = '', navigation }: Props) {

@@ -32,7 +32,7 @@ export async function GET(request: Request) {
 
   // Static pages
   listPages.forEach(({ value, type }: StaticPage) => {
-    const page = data[type] as SingletonPage<typeof type> | undefined;
+    const page = data[type] as DocumentMeta<typeof type> | undefined;
     if (page) {
       pages.push({
         loc: `${productionUrl}/${value}`,
@@ -46,7 +46,7 @@ export async function GET(request: Request) {
   // Partners
   const partnerStaticPage = listPages.find(({ type }) => type === 'partnerPage');
   const partnerPrefix = partnerStaticPage ? partnerStaticPage.value : 'partners';
-  data.partners.forEach((partner: SinglePartner) => {
+  data.partners.forEach((partner: SinglePartnerDocument) => {
     pages.push({
       loc: `${productionUrl}/${partnerPrefix}/${partner.slug.current}`,
       priority: 0.6,
@@ -56,7 +56,7 @@ export async function GET(request: Request) {
   })
 
   // Dynamic pages
-  data.pages.forEach((page: Page) => {
+  data.pages.forEach((page: PageDocument) => {
     pages.push({
       loc: `${productionUrl}/${page.slug.current}`,
       priority: 0.8,

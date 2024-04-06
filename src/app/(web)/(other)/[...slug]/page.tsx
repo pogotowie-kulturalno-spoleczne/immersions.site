@@ -15,7 +15,7 @@ type Props = {
 };
 
 const getData = async (path: string) => {
-  return await sanityFetch<PageWithExtras<Page>>({
+  return await sanityFetch<DynamicPage>({
     query: createPageQuery(pageQuery),
     params: { path },
     tags: [`page-${path}`, 'pages'],

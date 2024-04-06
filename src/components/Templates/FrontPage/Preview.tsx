@@ -8,7 +8,7 @@ import { createPageQuery, frontPageQuery } from '@/studio/lib/queries'
 const FrontPagePreview = ({
   data: serverData,
 }: {
-  data: PageWithExtras<FrontPage>
+  data: FrontPage
 }) => {
   const params = useParams()
   const [data] = useLiveQuery(

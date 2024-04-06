@@ -10,10 +10,7 @@ export const frontPage = defineType({
     { title: 'SEO', name: 'seo' },
   ],
   fields: [
-    title({
-      description: 'The title in the header of the front page.',
-      group: 'content',
-    }),
+    title({ description: 'The title in the header of the front page.', group: 'content' }),
     seoFields({ group: 'seo' }),
   ],
 })

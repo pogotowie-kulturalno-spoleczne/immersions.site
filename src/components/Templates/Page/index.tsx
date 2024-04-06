@@ -10,7 +10,7 @@ import { useEffect } from 'react'
 const Page = ({
   data,
 }: {
-  data: PageWithExtras<Page>
+  data: DynamicPage
 }) => {
   const setPageTitle = usePageStore((state) => state.setPageTitle)
   useEffect(() => setPageTitle(data.page?.title ?? ''), [data.page?.title, setPageTitle])

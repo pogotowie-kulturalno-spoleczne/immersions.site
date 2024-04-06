@@ -1,6 +1,5 @@
 import { SocialMediaItems } from '@/data/SocialMediaItems';
 import Link from 'next/link';
-import classNames from 'classnames';
 
 type Props = {
   socialMediaLinks: SocialMediaLinks

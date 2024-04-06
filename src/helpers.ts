@@ -16,7 +16,7 @@ export const scrollBelowFold = (e: React.MouseEvent<HTMLElement>) => {
   }
 }
 
-export const generateFrontPageMetadata = (data: PageWithExtras<FrontPage>): Metadata => {
+export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
   return {
     title: `${defaultTitle} ${titleDelimiter} ${defaultDescription}`,
     description: defaultDescription,

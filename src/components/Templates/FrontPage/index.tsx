@@ -12,11 +12,12 @@ import { useEffect } from 'react'
 import Footer from '@/components/Layout/Footer'
 import SocialMediaList from './SocialMediaList'
 import Header from '@/components/Layout/Header'
+import UpcomingEvent from './UpcomingEvent'
 
 export default function FrontPage({
   data,
 }: {
-  data: PageWithExtras<FrontPage>,
+  data: FrontPage
 }) {
   const navigation = resolveNavigationItems(data.settings)
   const setPageTitle = usePageStore((state) => state.setPageTitle)
@@ -60,6 +61,8 @@ export default function FrontPage({
           <p>Ut aliquet nisl vehicula lacus vestibulum tristique. Maecenas feugiat augue eget nibh lacinia, in egestas ligula facilisis. Nunc convallis enim dolor, ut viverra lorem mattis vel. Etiam venenatis lacinia sem et commodo. Ut fringilla ultricies ante, non aliquet eros facilisis a. Praesent ultricies lectus at accumsan accumsan. Integer maximus augue quis velit ornare tempor. Nam tincidunt dolor eros, in aliquet massa vulputate quis. Vivamus at tortor in erat rutrum pellentesque id maximus elit. In sed metus convallis, interdum lectus ac, fermentum metus. Morbi viverra imperdiet vehicula. Nulla elementum efficitur nibh, eu gravida sem convallis sit amet.</p>
           <p>Donec vitae risus id mauris posuere iaculis. Sed in risus sed orci dignissim pulvinar eu non orci. Morbi vitae est at diam semper commodo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Suspendisse sed libero ante. Proin interdum tortor vel massa interdum rhoncus sit amet eu massa. Vivamus in neque et quam venenatis malesuada suscipit in purus. Ut condimentum ullamcorper nibh, eget laoreet eros tristique eget. Suspendisse porta ultricies dui at sollicitudin. Suspendisse suscipit nulla a egestas pellentesque. Interdum et malesuada fames ac ante ipsum primis in faucibus.</p>
         </Section>
+
+        <UpcomingEvent event={data.upcomingEvent} />
 
         <SocialMediaList socialMediaLinks={data.settings.socialMediaLinks} />
 
