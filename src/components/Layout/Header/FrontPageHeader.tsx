@@ -7,7 +7,7 @@ type Props = {
 
 export default function FrontPageHeader({ children, className = '' }: Props) {
   return (
-    <header className={`${className} h-svh min-h-96 max-w-8xl mx-auto ${defaultGutterClass} flex flex-col frontPageGrid`}>
+    <header className={`${className} h-svh min-h-[28rem] max-w-8xl mx-auto ${defaultGutterClass} flex flex-col frontPageGrid`}>
       {children}
     </header>
   )
