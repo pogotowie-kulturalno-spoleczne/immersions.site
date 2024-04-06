@@ -20,7 +20,7 @@ export default function FrontPage({
 }) {
   const navigation = resolveNavigationItems(data.settings)
   const setPageTitle = usePageStore((state) => state.setPageTitle)
-  useEffect(() => setPageTitle(''), [])
+  useEffect(() => setPageTitle(''), [setPageTitle])
   return (
     <>
       <FrontPageHeader>

@@ -13,7 +13,7 @@ export default function ActivityPage ({
   data: ActivityPage
 }) {
   const setPageTitle = usePageStore((state) => state.setPageTitle)
-  useEffect(() => setPageTitle(data.page?.title ?? 'Activities'), [])
+  useEffect(() => setPageTitle(data.page?.title ?? 'Activities'), [data.page?.title, setPageTitle])
   return (
     <Main className='mt-12'>
       <Section className='flex flex-col gap-y-4'>

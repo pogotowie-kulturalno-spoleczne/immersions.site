@@ -123,7 +123,7 @@ const NavigationItem = ({ menuItem, setAllOtherDisabled, allOtherDisabled, pathn
   const click = useCallback(() => {
     setClicked(true)
     setAllOtherDisabled(true)
-  }, [])
+  }, [setAllOtherDisabled])
   const isDisabled = allOtherDisabled && !clicked
   return (
     <>

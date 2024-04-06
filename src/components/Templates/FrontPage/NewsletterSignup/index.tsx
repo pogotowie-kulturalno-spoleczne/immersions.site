@@ -26,7 +26,20 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
   const [hasValue, setHasValue] = useState<boolean>(false)
   const [value, setValue] = useState<string>('')
   const isDirty = useRef<boolean>(false)
-  
+
+  const { debouncedCallback: reset } = useDebounce(() => {
+    setHasFocus(false)
+    setSuccess(false)
+    setError('')
+  }, 5000)
+
+  const { debouncedCallback: maybeBlurDebounce, clear } = useDebounce(() => {
+    if (value.length === 0) {
+      setHasFocus(false)
+      setError('')
+    }
+  }, 750)
+
   useEffect(() => {
     setSuccess(state.success)
     if (state.success) {
@@ -37,13 +50,7 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
     } else {
       setError(state.message)
     }
-  }, [state])
-
-  const { debouncedCallback: reset } = useDebounce(() => {
-    setHasFocus(false)
-    setSuccess(false)
-    setError('')
-  }, 5000)
+  }, [state, reset])
 
   useEffect(() => {
     setHasValue(value.length > 0)
@@ -55,18 +62,12 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
     if (value.length > 0) {
       isDirty.current = true
     }
-  }, [value])
-  
-  const { debouncedCallback: maybeBlurDebounce, clear } = useDebounce(() => {
-    if (value.length === 0) {
-      setHasFocus(false)
-      setError('')
-    }
-  }, 750)
+  }, [value, clear])
+
 
   const maybeBlur = useCallback(() => {
     maybeBlurDebounce()
-  }, [value])
+  }, [maybeBlurDebounce])
 
   return (
     <form className={`${className}`} autoComplete="off" action={formAction}>
