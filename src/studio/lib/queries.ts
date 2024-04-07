@@ -84,6 +84,7 @@ export const partnerQuery = groq`*[_type == 'page' && slug.current == $path][0] 
 }`
 
 export const singlePartnerQuery = groq`*[_type == 'partner' && slug.current == $slug][0] {
+  'parentPageTitle': ${partnerPageBaseQuery}.title,
   ${singlePartnerPageItem}
 }`
 

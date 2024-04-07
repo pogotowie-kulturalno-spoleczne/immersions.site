@@ -165,6 +165,7 @@ declare global {
   // PARTNER PAGE - SINGLE
   type SinglePartnerDocument = {
     title: string
+    parentPageTitle?: string
     longTitle?: string
     slug: Slug
     logo: ImageReference
@@ -176,7 +177,7 @@ declare global {
   } & DocumentMeta<'partner'>
 
   type SinglePartnerPage = {
-    page: PartnerDocument
+    page: SinglePartnerDocument
   } & GlobalData
 
   // PARTNER PAGE - LIST
