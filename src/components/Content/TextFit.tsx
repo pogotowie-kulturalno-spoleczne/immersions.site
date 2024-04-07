@@ -34,20 +34,20 @@ const TextFit = ({
     if (textContainerRef.current) {
       textContainerRef.current.style.fontSize = (getCurrentFontSize() - fontStepSize) + 'px';
     }
-  }, [])
+  }, [fontStepSize, getCurrentFontSize])
   
   const increaseFontSize = useCallback((): void => {
     if (textContainerRef.current) {
       textContainerRef.current.style.fontSize = (getCurrentFontSize() + fontStepSize) + 'px';
     }
-  }, [])
+  }, [fontStepSize, getCurrentFontSize])
 
   const getContainerWidth = useCallback((): number => {
     if (containerRef.current) {
       return containerRef.current.offsetWidth - containerWidthMargin
     }
     return 0
-  }, [])
+  }, [containerWidthMargin])
 
   const getContainerHeight = useCallback((): number => {
     if (containerRef.current) {
@@ -71,12 +71,12 @@ const TextFit = ({
 
   const getDiff = useCallback((): number => {
     return getContainerWidth() - getTextWidth()
-  }, [])
+  }, [getContainerWidth, getTextWidth])
 
   const isTooHigh = useCallback((): boolean => {
     if (!maxHeight) return false
     return typeof maxHeight === 'number' && getTextHeight() > maxHeight
-  }, [])
+  }, [getTextHeight, maxHeight])
   
   const adjustFontSize = useCallback(() => {
     if (containerRef.current && textContainerRef.current) {
@@ -98,13 +98,13 @@ const TextFit = ({
       }
       setIsHidden(false)
     }
-  }, [])
+  }, [decreaseFontSize, getCurrentFontSize, getDiff, increaseFontSize, isTooHigh, maxSize, minSize])
 
   useEffect(() => {
     adjustFontSize()
     window.addEventListener('resize', adjustFontSize)
     return () => window.removeEventListener('resize', adjustFontSize)
-  }, [text])
+  }, [text, adjustFontSize])
 
   return (
     <>
