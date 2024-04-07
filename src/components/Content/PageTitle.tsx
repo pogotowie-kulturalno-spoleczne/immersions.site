@@ -5,7 +5,7 @@ const PageTitle = ({
   className = ''
 }: {
   title?: string,
-  children: React.ReactNode,
+  children?: React.ReactNode,
   size?: 1 | 2 | 3 | 4 | 5 | 6,
   className?: string
 }) => {
