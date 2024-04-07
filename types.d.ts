@@ -173,6 +173,7 @@ declare global {
     introText: string
     content: TypedObject
     url: string
+    seo: Seo
     links?: GenericLink[]
   } & DocumentMeta<'partner'>
 
