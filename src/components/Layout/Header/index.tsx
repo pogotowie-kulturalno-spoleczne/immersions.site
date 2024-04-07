@@ -13,8 +13,8 @@ export default function Header({ className = '', navigation }: Props) {
   const pageTitle = usePageStore((state) => state.pageTitle)
   return (
     <div className={`${className} flex justify-between items-center`}>
-      <Link href='/'>
-        <ImmersionsLogo className={`${pageTitle ? 'mb-8' : ''} w-28 xxs:w-32 xs:w-52 sm:w-64 lg:w-72 fill-offwhite hover:fill-white transition-fill`} />
+      <Link href='/' className={`${pageTitle ? 'mb-8' : ''}`}>
+        <ImmersionsLogo className={`w-28 xxs:w-32 xs:w-52 sm:w-64 lg:w-72 fill-offwhite hover:fill-white transition-fill`} />
       </Link>
       <Navigation pageTitle={pageTitle} navigation={navigation} />
     </div>

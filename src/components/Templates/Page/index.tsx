@@ -15,11 +15,13 @@ const Page = ({
   const setPageTitle = usePageStore((state) => state.setPageTitle)
   useEffect(() => setPageTitle(data.page?.title ?? ''), [data.page?.title, setPageTitle])
   return (
-    <Main className='mt-12'>
+    <Main className='mt-14 mb-20'>
       <Section className='flex flex-col gap-y-4'>
-        {data.page.content && (
-          <PortableTextSection content={data.page.content} />
-        )}
+        <div className='mx-auto max-w-5xl'>
+          {data.page.content && (
+            <PortableTextSection content={data.page.content} />
+          )}
+        </div>
       </Section>
     </Main>
   )
