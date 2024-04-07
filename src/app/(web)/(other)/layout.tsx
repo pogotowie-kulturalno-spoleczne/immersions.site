@@ -1,7 +1,7 @@
 import Footer from '@/components/Layout/Footer'
 import Header from '@/components/Layout/Header'
 import HeaderContainer from '@/components/Layout/Header/HeaderContainer'
-import { getLayoutData } from '@/data/navigation'
+import { getLayoutData } from '@/data/layoutData'
 
 export default async function Layout({
   children, // will be a page or nested layout

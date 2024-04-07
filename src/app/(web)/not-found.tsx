@@ -2,7 +2,7 @@ import Header from '@/components/Layout/Header'
 import HeaderContainer from '@/components/Layout/Header/HeaderContainer'
 import Section from '@/components/Layout/Section';
 import Main from '@/components/Layout/Section/Main';
-import { getNavigation } from '@/data/navigation';
+import { getNavigation } from '@/data/layoutData';
 
 export default async function NotFound() {
   const navigation = await getNavigation()
