@@ -49,9 +49,9 @@ export default function FrontPage({
       <Main className='pointer-events-auto mt-64 mb-64 scroll-mt-64'>
         <TextSection page={data.page} />
         <UpcomingEvent event={data.upcomingEvent} />
-        <SocialMediaList socialMediaLinks={data.settings.socialMediaLinks} />
+        <SocialMediaList socialMediaLinks={data.page.socialMediaLinks} />
       </Main>
-      <Footer />
+      <Footer data={data.settings} />
     </>
   )
 }

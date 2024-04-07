@@ -14,11 +14,23 @@ declare global {
     _type: 'slug'
   }
 
+  type FileReference = {
+    _type: 'file'
+    asset: {
+      _id: string
+      url: string
+    }
+  }
+
+  type ImageAsset = {
+    _ref: string
+    _id: string
+    url: string
+  }
+
   type ImageReference = {
     _type: 'image'
-    asset: {
-      _ref: string
-    }
+    asset: ImageAsset
     /*
     aspectRatio?: AspectRatio
     alt: string
@@ -72,7 +84,9 @@ declare global {
   // SETTINGS
   type FooterData = {
     fundingNoteLink: LinkWithTitle
-    socialMediaLinks: SocialMediaLinks
+    partners: SinglePartnerDocument[]
+    strategicPartners: SinglePartnerDocument[]
+    strategicPartnersLink: Link
   }
 
   type SanityNavigation = {
@@ -81,6 +95,16 @@ declare global {
     eventPage: EventPageDocument
     partnerPage: PartnerPageDocument
     recordingPage: RecordingPageDocument
+  }
+
+  type LayoutData = {
+    footer: FooterData
+    navigation: SanityNavigation
+  }
+
+  type ResolvedLayoutData = {
+    footer: FooterData
+    navigation: SanityNavigationItem[]
   }
 
   type SanityNavigationItem = {
@@ -123,6 +147,7 @@ declare global {
     content: TypedObject
     ctaLink: LinkWithTitle
     seo: Seo
+    socialMediaLinks: SocialMediaLinks
   } & NewsletterSettings & DocumentMeta<'frontPage'>
 
   type FrontPage = {
@@ -136,6 +161,7 @@ declare global {
     longTitle?: string
     slug: Slug
     logo: ImageReference
+    logoHover: ImageReference
     introText: string
     content: TypedObject
     url: string
@@ -157,6 +183,13 @@ declare global {
     page: PartnerPageDocument
     partners: SinglePartnerDocument[]
   } & GlobalData
+
+  type StrategicPartner = {
+    title: string
+    logo: ImageReference
+    logoHover: ImageReference
+    url: string
+  }
 
   // ACTIVITY PAGE
   type ActivityDocument = {

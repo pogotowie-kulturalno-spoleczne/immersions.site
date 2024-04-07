@@ -9,6 +9,7 @@ export const partner = defineType({
   icon: DocumentsIcon,
   groups: [
     { title: 'Content', name: 'content', default: true },
+    { title: 'Logo', name: 'logo' },
     { title: 'SEO', name: 'seo' },
   ],
   fields: [
@@ -20,12 +21,6 @@ export const partner = defineType({
       description: 'This is the title that will be displayed on the partner page. If left empty, the title will be used.',
     }),
     slug({ group: 'content' }),
-    defineField({
-      name: 'logo',
-      title: 'Partner logo',
-      type: 'image',
-      group: 'content',
-    }),
     textContent({ 
       name: 'introText',
       title: 'Intro Text',
@@ -70,17 +65,32 @@ export const partner = defineType({
       ],
       group: 'content',
     }),
+    defineField({
+      name: 'logo',
+      title: 'Partner logo',
+      type: 'image',
+      group: 'logo',
+    }),
+    defineField({
+      name: 'logoHover',
+      title: 'Partner logo (hover state)',
+      description: 'Used when hovering over the logo.',
+      type: 'image',
+      group: 'logo',
+    }),
     seoFields({ group: 'seo' }),
   ],
   preview: {
     select: {
       title: 'title',
       slug: 'slug.current',
+      media: 'logo',
     },
-    prepare({ title, slug }) {
+    prepare({ title, slug, media }) {
       return {
         title,
-        subtitle: `/partners/${slug}`
+        subtitle: `/partners/${slug}`,
+        media
       }
     }
   }

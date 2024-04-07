@@ -1,65 +1,57 @@
-import Link from 'next/link';
-import { ProjectPartners, StrategicPartners, resolvePartnerComponent } from '@/data/Partners';
-import { createElement, FC } from 'react';
+import NextLink from 'next/link';
+import Link from '@/components/Content/Link';
 import EuFundLogoHover from '@/components/Logo/EuFundLogo/Hover';
+import LogoHover from './LogoHover';
+import { listPages } from '@/studio/structure';
 
 type Props = {
-  displayPartners?: boolean;
-  displayFundingNoteLink?: boolean;
+  data: FooterData
 }
 
-type Partner = {
-  slug: string;
-  title: string;
-  href: string;
-  target?: string;
-}
-
-export default function Footer(props: Props) {
-  const { displayPartners = true, displayFundingNoteLink = true } = props;
+export default function Footer({ data }: Props) {
   return (
     <footer className='max-w-7xl mx-auto px-6 xs:px-8 sm:px-14 pt-10 pb-14 pointer-events-auto'>
       <div className='flex flex-col lg:flex-row justify-between gap-y-12'>
         <div className='flex flex-col gap-y-3'>
-          <Link href='https://culture.ec.europa.eu/creative-europe' className='-ml-[1px]' target='_blank'>
+          <NextLink href='https://culture.ec.europa.eu/creative-europe' className='-ml-[1px]' target='_blank'>
             <EuFundLogoHover className='h-14 xl:h-14 mx-auto sm:mx-0 max-w-full' />
-          </Link>
-          {displayFundingNoteLink && (
-            <Link href="/eu-funding" className='block text-center sm:text-left text-lg sm:text-sm font-eina text-offwhite underline hover:no-underline -ml-[1px]'>Funding note</Link>
+          </NextLink>
+          {data.fundingNoteLink && (
+            <Link link={data.fundingNoteLink} className='block text-center sm:text-left text-lg sm:text-sm font-eina text-offwhite underline hover:no-underline -ml-[1px]' />
           )}
         </div>
-        {displayPartners && (
+        {(data.partners || data.strategicPartners) && (
           <div className='flex flex-col md:flex-row gap-y-10 gap-x-16 gap-y-12'>
-            <div className='flex flex-col-reverse sm:flex-col gap-y-5'>
-              <div className='flex flex-col sm:flex-row items-center sm:gap-x-12 gap-y-12 lg:gap-x-10 justify-between md:justify-normal'>
-                {ProjectPartners.map((partner: Partner, i: number) => {
-                  const component = resolvePartnerComponent(partner.slug);
-                  if (component) {
-                    return (
-                      <Link key={`key-${i}`} href={partner.href} target={partner?.target || '_blank'} title={partner.title} className='w-full xs:w-1/2 sm:w-auto'>
-                        { createElement<React.HTMLAttributes<HTMLElement>>((component?.c || component) as FC<React.HTMLAttributes<HTMLElement>>, { className: 'h-14 mx-auto' }) }
-                      </Link>
-                    );
-                  }
-                })}
+            {data.partners && (
+              <div className='flex flex-col-reverse sm:flex-col gap-y-5'>
+                <div className='flex flex-col sm:flex-row items-center sm:gap-x-12 gap-y-12 lg:gap-x-10 justify-between md:justify-normal'>
+                  {data.partners.map((partner: SinglePartnerDocument, i: number) => (
+                    <NextLink key={`key-${i}`} href={partner.url} target='_blank' className='w-full xs:w-1/2 sm:w-auto'>
+                      <LogoHover image={partner.logo.asset} hoverImage={partner.logoHover.asset} alt={`${partner.title} logo`} className='h-14 w-auto' />
+                    </NextLink>
+                  ))}
+                </div>
+                <a href={`/${listPages.find(page => page.title === 'Partners')?.value}`} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
+                  Project partner{ data.partners.length > 1 ? 's' : '' }
+                </a>
               </div>
-              <span className='text-center sm:text-left text-xl sm:text-sm text-offwhite font-eina text-offwhite'>Project partner{ ProjectPartners.length > 1 ? 's' : '' }</span>
-            </div>
-            <div className='flex flex-col-reverse sm:flex-col gap-y-5'>
-              <div className='flex flex-col sm:flex-row items-center sm:gap-x-12 flex-wrap gap-y-12 lg:gap-x-10 md:justify-normal'>
-                {StrategicPartners.map((partner: Partner, i: number) => {
-                  const component = resolvePartnerComponent(partner.slug);
-                  if (component) {
-                    return (
-                      <Link key={`key-${i}`} href={partner.href} target={partner?.target || '_blank'} title={partner.title} className='w-full xs:w-1/2 sm:w-auto'>
-                        { createElement<React.HTMLAttributes<HTMLElement>>((component?.c || component) as FC<React.HTMLAttributes<HTMLElement>>, { className: 'h-14 mx-auto' }) }
-                      </Link>
-                    );
-                  }
-                })}
+            )}
+            {data.strategicPartners && (
+              <div className='flex flex-col-reverse sm:flex-col gap-y-5'>
+                <div className='flex flex-col sm:flex-row items-center sm:gap-x-12 flex-wrap gap-y-12 lg:gap-x-10 md:justify-normal'>
+                  {data.strategicPartners.map((partner: StrategicPartner, i: number) => (
+                    <NextLink key={`key-${i}`} href={partner.url} target='_blank' className='w-full xs:w-1/2 sm:w-auto'>
+                      <LogoHover image={partner.logo.asset} hoverImage={partner.logoHover.asset} alt={`${partner.title} logo`} className='h-14 w-auto' />
+                    </NextLink>
+                  ))}
+                </div>
+                {data.strategicPartnersLink && (
+                  <Link link={data.strategicPartnersLink} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
+                    Strategic partner{ data.strategicPartners.length > 1 ? 's' : '' }
+                  </Link>
+                )}
               </div>
-              <a href='/strategic-partner-electrum' className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina text-offwhite'>Strategic partner{ StrategicPartners.length > 1 ? 's' : '' }</a>
-            </div>
+            )}
           </div>
         )}
       </div>

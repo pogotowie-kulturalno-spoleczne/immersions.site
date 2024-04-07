@@ -25,6 +25,15 @@ export const link = groq`
   targetBlank,
 `
 
+export const socialMediaLinks = groq`
+  socialMediaLinks {
+    soundcloudUrl,
+    instagramUrl,
+    youtubeUrl,
+    facebookUrl,
+  },
+`
+
 export const newsletterSettings = groq`
   newsletterSignupActive,
   newsletterSignupPrivacyPolicyLink {
@@ -41,6 +50,7 @@ export const frontPage = groq`
   seo,
   ${newsletterSettings}
   ${pageMeta}
+  ${socialMediaLinks}
 `
 
 export const singleTonPage = groq`
@@ -54,11 +64,27 @@ export const partnerItem = groq`
   title,
   longTitle,
   slug,
-  logo->,
+  logo {
+    asset->,
+  },
+  logoHover {
+    asset->,
+  },
   introText,
   content,
   url,
   links,
+`
+
+export const strategicPartnerItem = groq`
+  title,
+  logo {
+    asset->,
+  },
+  logoHover {
+    asset->,
+  },
+  url,
 `
 
 export const eventPageItem = singleTonPage
@@ -99,6 +125,21 @@ export const recordingItem = groq`
   linkWithTitle,
 `
 
+export const footerItems = groq`
+  fundingNoteLink {
+    ${linkWithTitle}
+  },
+  partners[]->{
+    ${partnerItem}
+  },
+  strategicPartners[] {
+    ${strategicPartnerItem}
+  },
+  strategicPartnersLink {
+    ${link}
+  },
+`
+
 export const navigationItems = groq`
   menuItems[] {
     ${linkWithTitle}
@@ -113,18 +154,15 @@ export const mailchimpConfig = groq`
   },
 `
 
+export const layoutData = groq`
+  'menuItems': ${navigationItems}
+  ${footerItems}
+`
+
 export const settings = groq`
   'menuItems': ${navigationItems}
-  fundingNoteLink {
-    ${linkWithTitle}
-  },
+  ${footerItems}
   ${mailchimpConfig}
-  socialMediaLinks {
-    soundcloudUrl,
-    instagramUrl,
-    youtubeUrl,
-    facebookUrl,
-  },
 `
 
 export const globalData = groq`

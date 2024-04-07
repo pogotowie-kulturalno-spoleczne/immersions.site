@@ -20,6 +20,12 @@ export const frontPage = defineType({
       group: 'content',
     }),
     defineField({
+      name: 'socialMediaLinks',
+      title: 'Social media links',
+      type: 'socialMediaLinks',
+      group: 'content',
+    }),
+    defineField({
       name: 'newsletterSignupActive',
       title: 'Newsletter signup active?',
       type: 'boolean',

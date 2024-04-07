@@ -1,4 +1,4 @@
-import { frontPage, globalData, eventPageItem, recordingPageItem, singlePartnerPageItem, partnerPageItem, activityPageItem, eventItem, activityItem, recordingItem, partnerItem, page, navigationItems, mailchimpConfig } from './fragments'
+import { frontPage, globalData, eventPageItem, recordingPageItem, singlePartnerPageItem, partnerPageItem, activityPageItem, eventItem, activityItem, recordingItem, partnerItem, page, navigationItems, mailchimpConfig, footerItems, socialMediaLinks } from './fragments'
 import { groq } from 'next-sanity'
 
 export const frontPageQuery = groq`
@@ -33,6 +33,17 @@ export const sitemapQuery = groq `{
   'partnerPage': ${partnerPageBaseQuery} { ${partnerPageItem} },
   'recordingPage': ${recordingPageBaseQuery} { ${recordingPageItem} },
   'frontPage': ${frontPageQuery},
+}`
+
+export const layoutDataQuery = groq `*[_type == 'settings'][0] {
+  'footer': { ${footerItems} },
+  'navigation': {
+    'menuItems': ${navigationItems}
+    'activityPage': ${activityPageBaseQuery} { title },
+    'eventPage': ${eventPageBaseQuery} { title },
+    'partnerPage': ${partnerPageBaseQuery} { title },
+    'recordingPage': ${recordingPageBaseQuery} { title },
+  }
 }`
 
 export const navigationQuery = groq `*[_type == 'settings'][0] {

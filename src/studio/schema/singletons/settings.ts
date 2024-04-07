@@ -7,7 +7,6 @@ export const settings = defineType({
   groups: [
     { title: 'Menu', name: 'menu', default: true },
     { title: 'Footer', name: 'footer' },
-    { title: 'Social media', name: 'socialMedia' },
     { title: 'SEO', name: 'seo' },
     { title: 'Mailchimp Settings', name: 'mailchimpSettings' },
   ],
@@ -38,17 +37,45 @@ export const settings = defineType({
       group: 'footer',
     }),
     defineField({
+      name: 'partners',
+      title: 'Partners',
+      description: 'List of partners to be displayed in the footer.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'reference',
+          to: [{ type: 'partner' }],
+        })
+      ],
+      group: 'footer',
+    }),
+    defineField({
+      name: 'strategicPartners',
+      title: 'Strategic partners',
+      description: 'List of strategic partners to be displayed in the footer.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          name: 'strategicPartner',
+          title: 'Strategic partner',
+          type: 'strategicPartner',
+        })
+      ],
+      group: 'footer',
+    }),
+    defineField({
+      name: 'strategicPartnersLink',
+      title: 'Strategic Partners link',
+      description: 'Link to a page with information about the strategi partners.',
+      type: 'link',
+      group: 'footer',
+    }),
+    defineField({
       name: 'seo',
       title: 'SEO',
       type: 'seo',
       description: 'Fallback SEO settings. This information will be used if no other SEO-data is specified for a page.',
       group: 'seo',
-    }),
-    defineField({
-      name: 'socialMediaLinks',
-      title: 'Social media links',
-      type: 'socialMediaLinks',
-      group: 'socialMedia',
     }),
   ],
 })
