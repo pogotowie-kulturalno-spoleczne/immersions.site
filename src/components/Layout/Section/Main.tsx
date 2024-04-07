@@ -5,7 +5,7 @@ type Props = {
 
 export default function Main({ className = '', children }: Props) {
   return (
-    <main className={`${className} flex flex-col gap-y-48`}>
+    <main className={`${className} flex flex-col gap-y-64`}>
       {children}
     </main>
   )

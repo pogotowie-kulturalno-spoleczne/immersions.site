@@ -78,6 +78,7 @@ export const linkWithTitle = groq`
 export const eventItem = groq`
   title,
   content,
+  date,
   activity->,
   linkTitle,
   links,

@@ -180,7 +180,7 @@ declare global {
     title: string
     content?: string
     date?: string
-    activity?: Activity
+    activity?: ActivityDocument
     linkTitle?: string
     links?: GenericLink[]
   } & DocumentMeta<'event'>
@@ -201,7 +201,7 @@ declare global {
   type RecordingDocument = {
     title: string
     date: string
-    activity: Activity
+    activity: ActivityDocument
     type: 'imageWithLink' | 'embedHtml'
     embedHtml?: string
     image?: ImageReference
