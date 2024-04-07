@@ -38,6 +38,10 @@ const config: Config = {
       maxWidth: {
         '8xl': '96rem',
       },
+      lineHeight: {
+        '11': '2.75rem',
+        '12': '3rem',
+      },
     },
   },
   plugins: [],

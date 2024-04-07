@@ -4,6 +4,7 @@ type Props = {
   text: string
   maxSize?: number
   minSize?: number
+  maxHeight?: number
   fontStepSize?: number
   containerWidthMargin?: number
   initialHidden?: boolean
@@ -13,6 +14,7 @@ const TextFit = ({
   text, 
   maxSize = 100, 
   minSize = 1, 
+  maxHeight,
   fontStepSize = .1, 
   containerWidthMargin = 1,
   initialHidden = true
@@ -47,9 +49,22 @@ const TextFit = ({
     return 0
   }, [])
 
+  const getContainerHeight = useCallback((): number => {
+    if (containerRef.current) {
+      return containerRef.current.offsetHeight
+    }
+    return 0
+  }, [])
+
   const getTextWidth = useCallback((): number => {
     if (textContainerRef.current) {
       return textContainerRef.current.offsetWidth
+    }
+    return 0
+  }, [])
+  const getTextHeight = useCallback((): number => {
+    if (textContainerRef.current) {
+      return textContainerRef.current.offsetHeight
     }
     return 0
   }, [])
@@ -57,17 +72,28 @@ const TextFit = ({
   const getDiff = useCallback((): number => {
     return getContainerWidth() - getTextWidth()
   }, [])
+
+  const isTooHigh = useCallback((): boolean => {
+    if (!maxHeight) return false
+    return typeof maxHeight === 'number' && getTextHeight() > maxHeight
+  }, [])
   
   const adjustFontSize = useCallback(() => {
     if (containerRef.current && textContainerRef.current) {
-      const diff = getDiff()
-      if (diff > 0) {
-        while (getDiff() > 0 && getCurrentFontSize() < maxSize) {
-          increaseFontSize()
-        }
-      } else if (diff < 0) {
-        while (getDiff() < 0 && getCurrentFontSize() > minSize) {
+      if (isTooHigh()) {
+        while (isTooHigh() && getCurrentFontSize() > minSize) {
           decreaseFontSize()
+        }
+      } else {
+        const xDiff = getDiff()
+        if (xDiff > 0) {
+          while (getDiff() > 0 && getCurrentFontSize() < maxSize && !isTooHigh()) {
+            increaseFontSize()
+          }
+        } else if (xDiff < 0) {
+          while (getDiff() < 0 && getCurrentFontSize() > minSize) {
+            decreaseFontSize()
+          }
         }
       }
       setIsHidden(false)

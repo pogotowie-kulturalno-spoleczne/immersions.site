@@ -1,6 +1,7 @@
 import EuroTechnicExtended from '@/fonts/EuroTechnicExtended';
 import Eina from '@/fonts/Eina';
 import VideoBackground from '@/components/Layout/VideoBackground';
+import Inter from '@/fonts/Inter';
 
 export default function Layout({
   children, // will be a page or nested layout
@@ -8,7 +9,7 @@ export default function Layout({
   children: React.ReactNode
 }) {
   return (
-    <body className={`${EuroTechnicExtended.variable} ${Eina.variable}`}>
+    <body className={`${EuroTechnicExtended.variable} ${Eina.variable} ${Inter.className}`}>
       <script dangerouslySetInnerHTML={{__html: `document.body.classList.add('no-transition');`}}></script>
       <VideoBackground />
       {children}

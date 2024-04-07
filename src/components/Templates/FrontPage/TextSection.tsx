@@ -13,7 +13,7 @@ export default function TextSection({ page }: Props) {
         <PortableTextSection className='text-xl' content={page.content} />
         {page.ctaLink && (
           <div>
-            <Link link={page.ctaLink} className='border-2 px-3.5 py-1 border-offwhite rounded-full font-euro-technic-extended uppercase text-offwhite font-bold' />
+            <Link link={page.ctaLink} className='border px-3.5 py-1 border-offwhite rounded-full font-euro-technic-extended uppercase text-offwhite' />
           </div>
         )}
       </div>
