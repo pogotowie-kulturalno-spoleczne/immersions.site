@@ -33,7 +33,7 @@ export default function EventCard({ title, event }: Props) {
 
       <div className='flex flex-col gap-y-2'>
         <h2 className='font-euro-technic-extended text-2xl leading-10 uppercase'>
-          {event.title} {event.title} {event.title}
+          {event.title}
         </h2>
         <p className='font-light leading-6'>{event.content}</p>
       </div>

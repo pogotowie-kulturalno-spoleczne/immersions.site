@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ProjectPartners, StrategicPartners, resolvePartnerComponent } from '@/data/Partners';
 import { createElement, FC } from 'react';
-import EuFundLogo from '@/components/Logo/EuFundLogo';
 import EuFundLogoHover from '@/components/Logo/EuFundLogo/Hover';
 
 type Props = {
@@ -26,7 +25,7 @@ export default function Footer(props: Props) {
             <EuFundLogoHover className='h-14 xl:h-14 mx-auto sm:mx-0 max-w-full' />
           </Link>
           {displayFundingNoteLink && (
-            <Link href="/eu-funding" className='block text-sm text-center sm:text-left text-lg sm:text- font-eina text-offwhite underline hover:no-underline -ml-[1px]'>Funding note</Link>
+            <Link href="/eu-funding" className='block text-center sm:text-left text-lg sm:text-sm font-eina text-offwhite underline hover:no-underline -ml-[1px]'>Funding note</Link>
           )}
         </div>
         {displayPartners && (

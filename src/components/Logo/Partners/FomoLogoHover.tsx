@@ -4,7 +4,7 @@ import classNames from 'classnames';
 
 const FomoLogoHover = (props: any) => {
   const { hover = 'solid', className } = props;
-  const a = 'group-hover:opacity-0 w-full';
+  const a = 'group-hover:opacity-0';
   const b = 'absolute group-hover:opacity-100 opacity-0 top-0 right-0 bottom-0 left-0';
   return (
     <div className={classNames(className, 'relative group')}>
