@@ -34,7 +34,7 @@ export const generateOpenGraphMetadata = (seo: Seo, fallbackSeo?: Seo, title?: s
   return {
     title: seo?.metaTitle ?? title ?? fallbackSeo?.metaTitle,
     description: seo?.metaDescription ?? fallbackSeo?.metaDescription,
-    images: [],
+    images: [ seo?.openGraphImage?.asset.url ?? fallbackSeo?.openGraphImage?.asset.url ],
   }
 }
 

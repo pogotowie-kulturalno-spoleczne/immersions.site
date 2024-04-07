@@ -8,11 +8,21 @@ export const pageMeta = groq`
   _createdAt,
 `
 
+const seoFields = groq`
+  metaTitle,
+  metaDescription,
+  openGraphImage {
+    asset->,
+  },
+`
+
 export const page = groq`
   title,
   slug,
   content,
-  seo,
+  seo {
+    ${seoFields}
+  },
   ${pageMeta}
 `
 
@@ -47,7 +57,9 @@ export const frontPage = groq`
   ctaLink {
     ${link}
   },
-  seo,
+  seo {
+    ${seoFields}
+  },
   ${newsletterSettings}
   ${pageMeta}
   ${socialMediaLinks}
@@ -56,7 +68,9 @@ export const frontPage = groq`
 export const singleTonPage = groq`
   title,
   content,
-  seo,
+  seo {
+    ${seoFields}
+  },
   ${pageMeta}
 `
 
@@ -161,7 +175,9 @@ export const layoutData = groq`
 
 export const settings = groq`
   'menuItems': ${navigationItems}
-  seo,
+  seo {
+    ${seoFields}
+  },
   ${footerItems}
   ${mailchimpConfig}
 `
