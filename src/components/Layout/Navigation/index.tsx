@@ -51,7 +51,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
   }, [])
   return (
     <>
-      <div>
+      <div className='text-right'>
         <button 
           onClick={() => setMenuOpen(!menuOpen)} 
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -60,8 +60,8 @@ export default function Navigation({ navigation, pageTitle }: Props) {
         >
           Menu
         </button>
-        <div className={`${pageTitle ? 'max-h-12 opacity-100': 'max-h-0 opacity-0'} ${styles.pageTitleContainer}`}>
-          <PageTitle className={`${tt['transparent-text-plain-inverse']} text-xl xs:text-2xl sm:text-3xl lg:text-4xl`}>
+        <div className={`${pageTitle ? 'max-h-12 opacity-100': 'max-h-0 opacity-0'} ${styles.pageTitleContainer} sm:pr-[2px]`}>
+          <PageTitle className={`${tt['transparent-text-plain-inverse']} text-base xs:text-2xl sm:text-3xl lg:text-4xl`}>
             {pageTitle}
           </PageTitle>
         </div>
