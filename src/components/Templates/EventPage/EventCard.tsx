@@ -37,7 +37,7 @@ export default function EventCard({ title, event, className = '' }: Props) {
               <TextFit maxHeight={40} text={event.linkTitle} />
             </PageTitle>
           )}
-          <div className='flex justify-between gap-y-6 gap-x-2 flex-col md:flex-row'>
+          <div className='flex gap-y-6 gap-x-4 flex-col md:flex-row'>
             {event.links.map((link) => (
               <a href={link.url} target='_blank' key={link.title}>
                 <BorderBox className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase  text-offwhite'>
