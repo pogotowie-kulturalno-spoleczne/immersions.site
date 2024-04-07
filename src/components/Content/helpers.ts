@@ -1,7 +1,7 @@
 import { getProductionUrl } from '@/studio/lib/helpers'
 import { listPages } from '@/studio/structure'
 
-export const ionify = (string: string) => `${string ?? ''}`.replaceAll(/(ions)( |$)/gi, '<strong>$1</strong>$2')
+export const ionify = (string: string) => `${string ?? ''}`.replaceAll(/(ions)( |$)/gi, '<span class="font-semibold">$1</span>$2')
 
 export const decodeSanityAsset = (assetObject: ImageAsset): any|undefined => {
   const id = assetObject?._id || assetObject?._ref

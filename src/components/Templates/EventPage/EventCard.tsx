@@ -6,11 +6,12 @@ import PageTitle from '@/components/Content/PageTitle'
 type Props = {
   event: EventDocument
   title?: string
+  className?: string
 }
 
-export default function EventCard({ title, event }: Props) {
+export default function EventCard({ title, event, className = '' }: Props) {
   return (
-    <div className='mx-auto max-w-2xl flex flex-col gap-y-4 text-offwhite'>
+    <div className={`${className} flex flex-col gap-y-4 text-offwhite`}>
       
       <div className='flex flex-col gap-y-5'>
         {title && (

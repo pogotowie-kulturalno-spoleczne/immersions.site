@@ -1,14 +1,27 @@
 import PageTitle from '@/components/Content/PageTitle'
 import PlusMinusIcon from '@/components/Icons/PlusMinusIcon'
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 type Props = {
   title: string
   children: React.ReactNode
+  initiallyOpen?: boolean
 }
 
-export default function CollapsibleRow({ title, children }: Props) {
-  const [open, setOpen] = useState<boolean>(false)
+export default function CollapsibleRow({ title, children, initiallyOpen = false }: Props) {
+  const [open, setOpen] = useState<boolean>(initiallyOpen)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [containerHeight, setContainerHeight] = useState<number>(0)
+  const measureContainerHeight = useCallback(() => {
+    if (containerRef.current) {
+      setContainerHeight(containerRef.current.scrollHeight)
+    }
+  }, [])
+  useEffect(() => {
+    measureContainerHeight()
+    window.addEventListener('resize', measureContainerHeight)
+    return () => window.removeEventListener('resize', measureContainerHeight)
+  }, [title, children, measureContainerHeight])
   return (
     <>
       <div className='ml-10 sm:ml-16 h-[1px] border-t border-offwhite first:hidden'></div>
@@ -21,7 +34,7 @@ export default function CollapsibleRow({ title, children }: Props) {
             {title}
           </PageTitle>
         </button>
-        <div className={`${open ? 'max-h-[500rem]' : 'max-h-0'} overflow-hidden font-light transition-all pl-10 sm:pl-16 text-offwhite`}>
+        <div ref={containerRef} style={{ maxHeight: open ? `${containerHeight}px` : '0'}} className={`overflow-hidden font-light transition-all pl-10 sm:pl-16 text-offwhite`}>
           <div className='mb-2'>{children}</div>
         </div>
       </div>

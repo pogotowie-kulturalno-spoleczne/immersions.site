@@ -1,11 +1,12 @@
 'use client'
 
-import PageTitle from '@/components/Content/PageTitle';
+import PortableTextSection from '@/components/Content/PortableTextSection';
 import Section from '@/components/Layout/Section';
 import Main from '@/components/Layout/Section/Main';
 import { usePageStore } from '@/data/store';
-import { PortableText } from '@portabletext/react';
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
+import CollapsibleRow from '../ActivityPage/CollapsibleRow';
+import EventCard from './EventCard';
 
 const EventPage = ({
   data,
@@ -15,31 +16,30 @@ const EventPage = ({
   const setPageTitle = usePageStore((state) => state.setPageTitle)
   useEffect(() => setPageTitle(data.page?.title ?? 'Events'), [data.page?.title, setPageTitle])
   return (
-    <Main className='mt-12'>
-      <Section className='flex flex-col gap-y-4'>
-        {data.page?.content && <PortableText value={data.page.content} />}
-
-        {data.events && (
-          <>
-            <h2>Upcoming Events:</h2>
-            {data.events.map((event, index) => (
-              <div key={index}>
-                {JSON.stringify(event, null, 2)}
+    <Main className='mt-14 mb-20'>
+      <Section>
+        <div className='mx-auto max-w-3xl flex flex-col gap-y-12'>
+          {data.page?.content && <PortableTextSection content={data.page.content} />}
+          <div className='flex flex-col'>
+            <CollapsibleRow title='Past events'>
+              <div className='mt-8'>
+                {data.pastEvents.map((event, index) => (
+                  <EventCard key={index} event={event} />
+                ))}
               </div>
-            ))}
-          </>
-        )}
-
-        {data.pastEvents && (
-          <>
-            <h2>Past Events:</h2>
-            {data.pastEvents.map((event, index) => (
-              <div key={index}>
-                {JSON.stringify(event, null, 2)}
+            </CollapsibleRow>
+            <CollapsibleRow initiallyOpen={true} title='Upcoming events'>
+              <div className='mt-8'>
+                {data.events.map((event, index) => (
+                  <Fragment key={index}>
+                    <div className='h-[1px] border-t border-offwhite first:hidden my-12'></div>
+                    <EventCard event={event} />
+                  </Fragment>
+                ))}
               </div>
-            ))}
-          </>
-        )}
+            </CollapsibleRow>
+          </div>
+        </div>
       </Section>
     </Main>
   )

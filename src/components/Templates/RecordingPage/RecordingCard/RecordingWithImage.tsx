@@ -40,7 +40,7 @@ export default function RecordingWithImage({ recording }: Props) {
 
           {recording.link && (
             <div>
-              <Link link={recording.link} className='px-6 border border-offwhite rounded-full text-offwhite' />
+              <Link link={recording.link} className='px-6 border border-offwhite uppercase rounded-full text-offwhite' />
             </div>
           )}
         </div>
