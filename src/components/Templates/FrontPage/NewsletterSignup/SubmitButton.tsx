@@ -10,7 +10,7 @@ export default function SubmitButton({ disabled = false }: Props) {
     <button 
       type='submit' 
       disabled={disabled} 
-      className={`bg-transparent w-full relative cursor-pointer text-sm xxs:text-base disabled:opacity-50 rounded-full border-2 border-offwhite font-euro-technic-extended uppercase text-offwhite font-bold py-1 xs:py-0 px-2`}>
+      className={`bg-transparent w-full relative cursor-pointer text-sm xxs:text-base disabled:opacity-50 rounded-full border-2 border-offwhite font-euro-technic-extended uppercase text-offwhite py-1 xs:py-0 px-2`}>
         <span className={`${pending ? 'opacity-0': ''}`}>Subscribe</span>
         {pending && (
           <div className='absolute flex items-center justify-center top-0 right-0 bottom-0 left-0'>

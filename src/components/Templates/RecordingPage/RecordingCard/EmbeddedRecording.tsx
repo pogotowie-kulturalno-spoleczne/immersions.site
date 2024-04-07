@@ -1,7 +1,5 @@
-import BorderBox from '@/components/Content/BorderBox'
-import { ionify } from '@/components/Content/helpers'
-import dayjs from 'dayjs'
 import ActivityBar from './ActivityBar'
+import PageTitle from '@/components/Content/PageTitle'
 
 type Props = {
   recording: RecordingDocument
@@ -16,9 +14,14 @@ export default function EmbeddedRecording({ recording }: Props) {
           <div dangerouslySetInnerHTML={{ __html: recording.embedHtml }} />
         )}
       </div>
-      <h2 className='font-euro-technic-extended text-2xl sm:text-4xl leading-10 uppercase'>
-        {recording.title}
-      </h2>
+      {recording.title && (
+        <PageTitle size={2} className='text-2xl sm:text-4xl leading-10'>
+          {recording.title}
+        </PageTitle>
+      )}
+      {recording.content && (
+        <p>{recording.content}</p>
+      )}
     </article>
   )
 }

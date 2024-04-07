@@ -84,12 +84,12 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
             id='email' 
             name='email' 
             required
-            className={`${hasFocus ? 'pr-2.5 xxs:pr-4 xs:pr-44' : 'cursor-pointer'} text-sm xxs:text-base bg-transparent w-full rounded-full border-2 ${success ? 'border-green-300' : 'border-offwhite'} xs:min-w-72 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite font-bold pl-2.5 xxs:pl-4 py-1`}
+            className={`${hasFocus ? 'pr-2.5 xxs:pr-4 xs:pr-44' : 'cursor-pointer'} text-sm xxs:text-base bg-transparent w-full rounded-full border-2 ${success ? 'border-green-300' : 'border-offwhite'} xs:min-w-72 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite pl-2.5 xxs:pl-4 py-1`}
             placeholder={success ? '' : hasFocus ? 'Email' : 'Sign up for news'}
           />
           {success && (
             <div className='absolute top-0 right-1 bottom-0 left-1 flex items-center'>
-              <div className='bg-transparent w-full text-sm xxs:text-base text-center font-euro-technic-extended uppercase text-green-300 font-bold px-2'>
+              <div className='bg-transparent w-full text-sm xxs:text-base text-center font-euro-technic-extended uppercase text-green-300 px-2'>
                 Success
               </div>
             </div>

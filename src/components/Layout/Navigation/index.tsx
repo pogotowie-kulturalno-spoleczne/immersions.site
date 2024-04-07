@@ -10,6 +10,7 @@ import PlayIcon from '../../Icons/PlayIcon'
 import PauseIcon from '../../Icons/PauseIcon'
 import Cookies from 'js-cookie'
 import NavigationItem from './NavigationItem'
+import PageTitle from '@/components/Content/PageTitle'
 
 type Props = {
   navigation: SanityNavigationItem[]
@@ -55,14 +56,14 @@ export default function Navigation({ navigation, pageTitle }: Props) {
           onClick={() => setMenuOpen(!menuOpen)} 
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen} 
-          className={`${tt['transparent-text']} font-euro-technic-extended uppercase font-bold text-2xl xs:text-3xl sm:text-6xl lg:text-7xl`}
+          className={`${tt['transparent-text']} font-euro-technic-extended uppercase text-2xl xs:text-3xl sm:text-6xl lg:text-7xl`}
         >
           Menu
         </button>
         <div className={`${pageTitle ? 'max-h-12 opacity-100': 'max-h-0 opacity-0'} ${styles.pageTitleContainer}`}>
-          <h1 className={`${tt['transparent-text-plain-inverse']} font-euro-technic-extended uppercase font-bold text-xl xs:text-2xl sm:text-3xl lg:text-4xl`}>
+          <PageTitle className={`${tt['transparent-text-plain-inverse']} text-xl xs:text-2xl sm:text-3xl lg:text-4xl`}>
             {pageTitle}
-          </h1>
+          </PageTitle>
         </div>
       </div>
       
@@ -77,7 +78,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
                     onClick={() => toggleVideo()} 
                     aria-controls='video' 
                     aria-label={`${isPlaying ? 'Pause video' : 'Play video'}`}
-                    className={`flex flex-col items-center gap-y-4 ${tt['transparent-text-plain-inverse']} font-euro-technic-extended uppercase font-bold`}
+                    className={`flex flex-col items-center gap-y-4 ${tt['transparent-text-plain-inverse']} font-euro-technic-extended uppercase`}
                   >
                     <p>Video control</p>
                     {isPlaying ? (
@@ -88,7 +89,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
                   </button>
                 </div>
                 <div className='flex flex-1 grow'>
-                  <button onClick={() => setMenuOpen(false)} aria-controls='menu-container' aria-label='Close menu' className={`${tt['transparent-text']} font-euro-technic-extended uppercase font-bold pr-4 xs:pr-6 sm:pr-8 text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl ml-auto`}>
+                  <button onClick={() => setMenuOpen(false)} aria-controls='menu-container' aria-label='Close menu' className={`${tt['transparent-text']} font-euro-technic-extended uppercase pr-4 xs:pr-6 sm:pr-8 text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl ml-auto`}>
                     <CrossIcon />
                   </button>
                 </div>

@@ -1,9 +1,8 @@
-import BorderBox from '@/components/Content/BorderBox'
 import Link from '@/components/Content/Link'
 import { decodeSanityAsset, ionify } from '@/components/Content/helpers'
-import dayjs from 'dayjs'
 import Image from 'next/image'
 import ActivityBar from './ActivityBar'
+import PageTitle from '@/components/Content/PageTitle'
 
 type Props = {
   recording: RecordingDocument
@@ -30,9 +29,9 @@ export default function RecordingWithImage({ recording }: Props) {
           <div className='flex-1 flex flex-col gap-y-2'>
             <ActivityBar data={recording} className='hidden sm:flex' />
             {recording.title && (
-              <h2 className='font-euro-technic-extended text-base xs:text-xl sm:text-2xl leading-10 uppercase'>
+              <PageTitle size={2} className='text-base xs:text-xl sm:text-2xl leading-10'>
                 {recording.title}
-              </h2>
+              </PageTitle>
             )}
             {recording.content && (
               <p>{recording.content}</p>
