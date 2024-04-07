@@ -131,12 +131,17 @@ export const activityItem = groq`
 
 export const recordingItem = groq`
   title,
+  content,
   date,
-  activitiy->,
+  activity->,
   type,
   embedHtml,
-  image->,
-  linkWithTitle,
+  image {
+    asset->,
+  },
+  link {
+    ${linkWithTitle}
+  },
 `
 
 export const footerItems = groq`

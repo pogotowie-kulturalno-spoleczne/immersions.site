@@ -1,3 +1,4 @@
+import { decodeSanityAsset } from '@/components/Content/helpers';
 import Image from 'next/image';
 
 type Props = {
@@ -5,24 +6,6 @@ type Props = {
   hoverImage: ImageAsset
   alt: string
   className?: string
-}
-
-export const decodeSanityAsset = (assetObject: ImageAsset): any|undefined => {
-  const id = assetObject?._id || assetObject?._ref
-  const url = assetObject?.url
-  const pattern = /^image-([a-f\d]+)-(\d+x\d+)-(\w+)$/
-  const match = pattern.exec(id)
-  if (match) {
-    const [assetId, id, dimensions, format] = match;
-    const [width, height] = dimensions.split("x").map(v => parseInt(v, 10))
-    return {
-      assetId,
-      width,
-      height,
-      format,
-      url
-    }
-  }
 }
 
 const LogoHover = ({ image, hoverImage, alt, className = '' }: Props) => {

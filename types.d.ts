@@ -57,6 +57,11 @@ declare global {
     openGraphImage: ImageReference
   }
 
+  type ActivityAttributes = {
+    date?: string
+    activity?: ActivityDocument
+  }
+
 
   // LINK TYPES
   type BaseLink = {
@@ -218,7 +223,7 @@ declare global {
     activity?: ActivityDocument
     linkTitle?: string
     links?: GenericLink[]
-  } & DocumentMeta<'event'>
+  } & ActivityAttributes & DocumentMeta<'event'>
 
   type EventPageDocument = {
     title: string
@@ -235,13 +240,12 @@ declare global {
   // RECORDING PAGE
   type RecordingDocument = {
     title: string
-    date: string
-    activity: ActivityDocument
+    content: string
     type: 'imageWithLink' | 'embedHtml'
     embedHtml?: string
     image?: ImageReference
-    link?: Link
-  }
+    link?: LinkWithTitle
+  } & ActivityAttributes
 
   type RecordingPageDocument = {
     title: string

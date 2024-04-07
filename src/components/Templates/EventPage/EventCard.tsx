@@ -2,6 +2,7 @@ import BorderBox from '@/components/Content/BorderBox'
 import { ionify } from '@/components/Content/helpers'
 import TextFit from '@/components/Content/TextFit'
 import dayjs from 'dayjs'
+import ActivityBar from '../RecordingPage/RecordingCard/ActivityBar'
 
 type Props = {
   event: EventDocument
@@ -18,17 +19,7 @@ export default function EventCard({ title, event }: Props) {
             <TextFit text={title} />
           </h3>
         )}
-        <div className='flex gap-4 flex-col xxs:flex-row justify-between'>
-          <BorderBox className='px-8 font-light text-center'>
-            <time dateTime={event.date}>{dayjs(event.date).format('DD.MM.YYYY')}</time>
-          </BorderBox>
-          
-          {event.activity?.title && (
-            <BorderBox className='px-8'>
-              <div className='uppercase font-light text-center' dangerouslySetInnerHTML={{__html: ionify(event.activity?.title ?? '')}} />
-            </BorderBox>
-          )}
-        </div>
+        <ActivityBar data={event} />
       </div>
 
       <div className='flex flex-col gap-y-2'>

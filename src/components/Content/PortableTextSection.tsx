@@ -8,7 +8,7 @@ type Props = {
 
 const PortableTextSection = ({ content, className = '' }: Props) => {
   return (
-    <div className={`${className} text-offwhite leading-8`}>
+    <div className={`${className} text-offwhite font-extralight text-xl leading-8`}>
       <PortableText value={content} />
     </div>
   )

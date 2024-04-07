@@ -5,6 +5,7 @@ import Section from '@/components/Layout/Section';
 import Main from '@/components/Layout/Section/Main';
 import { usePageStore } from '@/data/store';
 import { useEffect } from 'react';
+import RecordingCard from './RecordingCard';
 
 export default function RecordingPage ({
   data,
@@ -14,20 +15,19 @@ export default function RecordingPage ({
   const setPageTitle = usePageStore((state) => state.setPageTitle)
   useEffect(() => setPageTitle(data.page.title ?? 'Recordings'), [data.page.title, setPageTitle])
   return (
-    <Main className='mt-12'>
-      <Section className='flex flex-col gap-y-4'>
-        {data.page.content && <PortableTextSection content={data.page.content} />}
+    <Main className='mt-14 mb-20'>
+      <Section>
+        <div className='mx-auto max-w-2xl flex flex-col gap-y-12'>
+          {data.page.content && <PortableTextSection content={data.page.content} />}
 
-        {data.recordings && (
-          <>
-            <h2>Recordings:</h2>
-            {data.recordings.map((recording, index) => (
-              <div key={index}>
-                {JSON.stringify(recording, null, 2)}
-              </div>
-            ))}
-          </>
-        )}
+          {data.recordings && (
+            <div className='flex flex-col gap-y-10'>
+              {data.recordings.map((recording, index) => (
+                <RecordingCard key={index} recording={recording} />
+              ))}
+            </div>
+          )}
+        </div>
       </Section>
     </Main>
   )

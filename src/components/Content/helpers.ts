@@ -3,6 +3,24 @@ import { listPages } from '@/studio/structure'
 
 export const ionify = (string: string) => `${string ?? ''}`.replaceAll(/(ions)( |$)/gi, '<strong>$1</strong>$2')
 
+export const decodeSanityAsset = (assetObject: ImageAsset): any|undefined => {
+  const id = assetObject?._id || assetObject?._ref
+  const url = assetObject?.url
+  const pattern = /^image-([a-f\d]+)-(\d+x\d+)-(\w+)$/
+  const match = pattern.exec(id)
+  if (match) {
+    const [assetId, id, dimensions, format] = match;
+    const [width, height] = dimensions.split("x").map(v => parseInt(v, 10))
+    return {
+      assetId,
+      width,
+      height,
+      format,
+      url
+    }
+  }
+}
+
 export const resolveLinkTitle = (link: Link|LinkWithTitle, navigation?: SanityNavigation): string => {
   if ((link as LinkWithTitle)?.title) {
     return (link as LinkWithTitle)?.title // Specified title

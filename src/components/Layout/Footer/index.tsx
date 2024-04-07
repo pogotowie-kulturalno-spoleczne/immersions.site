@@ -21,7 +21,7 @@ export default function Footer({ data }: Props) {
           )}
         </div>
         {(data.partners || data.strategicPartners) && (
-          <div className='flex flex-col md:flex-row gap-y-10 gap-x-16 gap-y-12'>
+          <div className='flex flex-col md:flex-row gap-x-16 gap-y-12'>
             {data.partners && (
               <div className='flex flex-col-reverse sm:flex-col gap-y-5'>
                 <div className='flex flex-col sm:flex-row items-center sm:gap-x-12 gap-y-12 lg:gap-x-10 justify-between md:justify-normal'>
