@@ -161,6 +161,7 @@ export const layoutData = groq`
 
 export const settings = groq`
   'menuItems': ${navigationItems}
+  seo,
   ${footerItems}
   ${mailchimpConfig}
 `

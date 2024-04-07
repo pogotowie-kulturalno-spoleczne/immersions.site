@@ -120,7 +120,9 @@ declare global {
     apiKey: string
   }
 
-  type SiteSettings = FooterData & SanityNavigation & MailchimpConfig
+  type SiteSettings = {
+    seo: Seo
+  } & FooterData & SanityNavigation & MailchimpConfig
 
 
   // PAGE METADATA TYPES
