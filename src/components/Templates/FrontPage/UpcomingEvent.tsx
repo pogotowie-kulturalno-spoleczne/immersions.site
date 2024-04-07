@@ -9,7 +9,7 @@ export default function UpcomingEvent({ event }: Props) {
   return (
     <Section>
       {event && (
-        <EventCard event={event} />
+        <EventCard title='Upcoming event' event={event} />
       )}
     </Section>
   )

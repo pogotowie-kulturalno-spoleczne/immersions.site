@@ -5,16 +5,19 @@ import dayjs from 'dayjs'
 
 type Props = {
   event: EventDocument
+  title?: string
 }
 
-export default function EventCard({ event }: Props) {
+export default function EventCard({ title, event }: Props) {
   return (
-    <div className='mx-auto max-w-2xl flex flex-col gap-y-6 text-offwhite'>
+    <div className='mx-auto max-w-2xl flex flex-col gap-y-4 text-offwhite'>
       
       <div className='flex flex-col gap-y-5'>
-        <h3 className='font-euro-technic-extended text-5xl uppercase'>
-          <TextFit text='Upcoming event' />
-        </h3>
+        {title && (
+          <h3 className='font-euro-technic-extended text-5xl uppercase'>
+            <TextFit text={title} />
+          </h3>
+        )}
         <div className='flex gap-4 flex-col xxs:flex-row justify-between'>
           <BorderBox className='px-8 font-light text-center'>
             <time dateTime={event.date}>{dayjs(event.date).format('DD.MM.YYYY')}</time>
