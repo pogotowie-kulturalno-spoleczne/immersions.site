@@ -1,6 +1,6 @@
 import { getServerSideSitemap } from 'next-sitemap'
 import { getProductionUrl } from '@/studio/lib/helpers'
-import { listPages } from '@/studio/structure'
+import { listPages } from '@/studio/structure/constants'
 import { sanityFetch } from '@/studio/lib/fetch'
 import { sitemapQuery } from '@/studio/lib/queries'
 

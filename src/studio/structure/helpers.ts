@@ -1,11 +1,32 @@
-import {  MenuItem, MenuItemBuilder, StructureBuilder } from 'sanity/structure';
-import { EditIcon } from '@sanity/icons';
-import React from 'react';
+import {  MenuItem, MenuItemBuilder, StructureBuilder } from 'sanity/structure'
+import { EditIcon } from '@sanity/icons'
+import React from 'react'
+import { SanityDocument } from 'next-sanity'
+import { getProductionUrl } from '../lib/helpers'
+import { Iframe } from 'sanity-plugin-iframe-pane'
 
-export const getDefaultDocumentNode = (S: StructureBuilder) => {
+export const getPreviewView = (S: StructureBuilder) => {
+  return S.view
+    .component(Iframe)
+    .options({
+      url: (doc: SanityDocument) => {
+        return `${getProductionUrl()}/api/preview?doc=${
+          doc._type
+        }&slug=${doc?.slug?.current ?? ''}&secret=${process.env.NEXT_PUBLIC_SANITY_PREVIEW_SECRET}`
+      },
+      showDisplayUrl: true,
+      reload: {
+        button: true, // default `undefined`
+      },
+    })
+    .title('Preview')
+}
+
+export const getDefaultDocumentNode = (S: StructureBuilder, hasPreview: boolean = true) => {
   return [
     S.view.form().icon(EditIcon),
-  ]
+    hasPreview ? getPreviewView(S) : null,
+  ].filter(Boolean) as any[]
 }
 
 export const singletonListItem = (
@@ -23,6 +44,7 @@ export const singletonListItem = (
         .title(title)
         .schemaType(documentType)
         .documentId(documentType)
+        .views(getDefaultDocumentNode(S, true)),
     )
 
 export const documentListItem = (
@@ -48,6 +70,7 @@ export const documentListItem = (
                 .title(`${plural} Page`)
                 .schemaType(`${documentType}Page`)
                 .documentId(`${documentType}Page`)
+                .views(getDefaultDocumentNode(S, false)),
             ),
           S.documentTypeListItem(documentType)
             .title(`${singular} Items`)
@@ -58,7 +81,7 @@ export const documentListItem = (
                   S.document()
                     .documentId(id)
                     .schemaType(documentType)
-                    .views(getDefaultDocumentNode(S)),
+                    .views(getDefaultDocumentNode(S, true)),
               ),
             )
         ])

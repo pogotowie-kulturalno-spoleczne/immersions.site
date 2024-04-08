@@ -1,5 +1,5 @@
-import { CustomValidatorResult, FieldDefinition, defineField, defineType } from 'sanity';
-import { listPages } from '../../structure';
+import { listPages } from '@/studio/structure/constants'
+import { CustomValidatorResult, FieldDefinition, defineField, defineType } from 'sanity'
 
 const maybeSkipValidation = (context: any): boolean|undefined => {
   // Context based validation, not sure how to move this to the upper levels of the field hierarchy

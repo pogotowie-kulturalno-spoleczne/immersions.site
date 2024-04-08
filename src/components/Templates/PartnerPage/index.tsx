@@ -9,7 +9,7 @@ import CollapsibleRow from '../ActivityPage/CollapsibleRow'
 import Image from 'next/image'
 import BorderBox from '@/components/Content/BorderBox'
 import Link from 'next/link'
-import { listPages } from '@/studio/structure'
+import { listPages } from '@/studio/structure/constants'
 import { getProductionUrl } from '@/studio/lib/helpers'
 
 const partnerSlug = (slug: string) => {

@@ -4,9 +4,10 @@ import { structureTool } from 'sanity/structure'
 import { apiVersion, dataset, projectId } from './src/studio/env'
 import { media } from 'sanity-plugin-media'
 import { schemaTypes } from './src/studio/schema'
-import { structureConfig, singletonTypes, singletonActions } from './src/studio/structure'
+import { structureConfig } from './src/studio/structure'
 import LogoIcon from './src/studio/components/LogoIcon'
 import { defaultTitle } from '@/constants'
+import { singletonActions, singletonTypes } from '@/studio/structure/constants'
 
 const plugins = [
   structureTool(structureConfig),

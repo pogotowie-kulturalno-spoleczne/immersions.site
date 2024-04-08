@@ -1,7 +1,9 @@
-import EuroTechnicExtended from '@/fonts/EuroTechnicExtended';
-import Eina from '@/fonts/Eina';
-import VideoBackground from '@/components/Layout/VideoBackground';
-import Inter from '@/fonts/Inter';
+import EuroTechnicExtended from '@/fonts/EuroTechnicExtended'
+import Eina from '@/fonts/Eina'
+import VideoBackground from '@/components/Layout/VideoBackground'
+import Inter from '@/fonts/Inter'
+import PreviewBanner from '@/components/Layout/PreviewBanner'
+import { draftMode } from 'next/headers'
 
 export default function Layout({
   children, // will be a page or nested layout
@@ -11,6 +13,7 @@ export default function Layout({
   return (
     <body className={`${EuroTechnicExtended.variable} ${Eina.variable} ${Inter.className}`}>
       <script dangerouslySetInnerHTML={{__html: `document.body.classList.add('no-transition');`}}></script>
+      {draftMode().isEnabled && <PreviewBanner />}
       <VideoBackground />
       {children}
       <script dangerouslySetInnerHTML={{__html: `window.addEventListener('load', function() { document.body.classList.remove('no-transition'); });`}}></script>

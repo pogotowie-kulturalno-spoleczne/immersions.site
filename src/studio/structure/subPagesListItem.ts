@@ -1,4 +1,5 @@
 import { StructureBuilder } from 'sanity/structure'
+import { getDefaultDocumentNode } from './helpers'
 
 export const subPagesListItem = (S: StructureBuilder) =>
   S.documentTypeListItem('page')
@@ -10,5 +11,6 @@ export const subPagesListItem = (S: StructureBuilder) =>
           S.document()
             .documentId(id)
             .schemaType('page')
+            .views(getDefaultDocumentNode(S, true))
       ),
     )

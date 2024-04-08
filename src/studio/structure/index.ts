@@ -7,15 +7,6 @@ import { subPagesListItem } from './subPagesListItem'
 import { settingsListItem } from './settingsListItem'
 import { partnerListItem } from './partnerListItem'
 
-export const singletonTypes = new Set(['settings', 'frontPage', 'activityPage', 'eventPage', 'partnerPage', 'recordingPage'])
-export const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
-export const listPages: StaticPage[] = [
-  { title: 'Events', value: 'events', type: 'eventPage' },
-  { title: 'Activities', value: 'activities', type: 'activityPage' },
-  { title: 'Partners', value: 'partners', type: 'partnerPage' },
-  { title: 'Recordings', value: 'recordings', type: 'recordingPage' },
-]
-
 export const structureConfig: StructureToolOptions = {
   structure: (S: StructureBuilder) => 
     S.list()

@@ -1,5 +1,5 @@
-import { CustomValidatorResult, Slug } from 'sanity';
-import { listPages } from '../../structure';
+import { listPages } from '@/studio/structure/constants'
+import { CustomValidatorResult, Slug } from 'sanity'
 
 export const validateSlug = (slug: Slug): CustomValidatorResult => {
 

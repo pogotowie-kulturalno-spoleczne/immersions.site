@@ -1,7 +1,30 @@
 import { getProductionUrl } from '@/studio/lib/helpers'
-import { listPages } from '@/studio/structure'
+import { listPages } from '@/studio/structure/constants'
 
 export const ionify = (string: string) => `${string ?? ''}`.replaceAll(/(ions)( |$)/gi, '<span class="font-semibold">$1</span>$2')
+
+export const resolveHref = ({
+  _type,
+  slug,
+}: {
+  _type: string
+  slug?: string | null
+}) => {
+  switch (_type) {
+    case 'frontPage':
+      return '/'
+    case 'page':
+      return `/${slug}`
+    case 'partner':
+      return `/${listPages.find((page) => page.type === 'partnerPage')?.value}/${slug}`
+    case 'partnerPage':
+    case 'activityPage':
+    case 'recordingPage':
+    case 'eventPage':
+      return `/${listPages.find((page) => page.type === _type)?.value}`
+  }
+  return '#'
+}
 
 export const decodeSanityAsset = (assetObject: ImageAsset): any|undefined => {
   const id = assetObject?._id || assetObject?._ref

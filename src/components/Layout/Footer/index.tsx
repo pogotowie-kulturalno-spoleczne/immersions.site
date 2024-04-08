@@ -1,8 +1,8 @@
-import NextLink from 'next/link';
-import Link from '@/components/Content/Link';
-import EuFundLogoHover from '@/components/Logo/EuFundLogo/Hover';
-import LogoHover from './LogoHover';
-import { listPages } from '@/studio/structure';
+import NextLink from 'next/link'
+import Link from '@/components/Content/Link'
+import EuFundLogoHover from '@/components/Logo/EuFundLogo/Hover'
+import LogoHover from './LogoHover'
+import { resolveHref } from '@/components/Content/helpers'
 
 type Props = {
   data: FooterData
@@ -31,7 +31,7 @@ export default function Footer({ data }: Props) {
                     </NextLink>
                   ))}
                 </div>
-                <a href={`/${listPages.find(page => page.title === 'Partners')?.value}`} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
+                <a href={resolveHref({ _type: 'partnerPage' })} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
                   Project partner{ data.partners.length > 1 ? 's' : '' }
                 </a>
               </div>
