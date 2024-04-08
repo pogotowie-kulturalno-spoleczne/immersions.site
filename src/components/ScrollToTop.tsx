@@ -1,11 +1,11 @@
 'use client'
 
+import { useEffectNonInit } from '@/lib/useEffectNonInit'
 import { usePathname } from 'next/navigation'
-import { useEffect } from 'react'
 
 export default function ScrollToTop() {
   const pathname = usePathname()
-  useEffect(() => {
+  useEffectNonInit(() => {
     const element = document.querySelector('header')
     if (element) {
       (element as HTMLDivElement).scrollIntoView({ behavior: 'smooth' })

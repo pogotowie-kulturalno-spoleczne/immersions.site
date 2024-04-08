@@ -42,6 +42,16 @@ export default defineType({
                 title: 'Open in new tab',
                 name: 'blank',
                 type: 'boolean'
+              },
+              {
+                title: 'Align center?',
+                name: 'alignCenter',
+                type: 'boolean'
+              },
+              {
+                title: 'Button style?',
+                name: 'buttonStyle',
+                type: 'boolean'
               }
             ]
           },

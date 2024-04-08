@@ -51,7 +51,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
   }, [])
   return (
     <>
-      <div className='text-right'>
+      <div className={`${menuOpen ? 'opacity-0' : ''} transition-all text-right`}>
         <button 
           onClick={() => setMenuOpen(!menuOpen)} 
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}

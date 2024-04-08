@@ -85,6 +85,13 @@ declare global {
     _type: 'link'
   } & BaseLink & LinkTargetBlank
 
+  type InlineLink = {
+    blank: boolean
+    href: string
+    alignCenter: boolean
+    buttonStyle: boolean
+  }
+
 
   // SETTINGS
   type FooterData = {
