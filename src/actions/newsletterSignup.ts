@@ -6,8 +6,6 @@ const schema = z.object({
   email: z.string().email(),
 })
 
-
-
 export const newsletterSignup = async (prevState: any, formData: FormData) => {  
   const email = formData.get('email')
 

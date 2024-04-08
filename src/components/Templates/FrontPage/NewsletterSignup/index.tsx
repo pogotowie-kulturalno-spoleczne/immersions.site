@@ -19,6 +19,9 @@ const initialState = {
 
 export default function NewsletterSignup ({ className, privacyPolicyLink }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
+  const didSubmit = useRef<boolean>(false)
+  const waitTimeAfterSubmit = 5000
+  const waitTimeAfterBlur = 750
   const [state, formAction] = useFormState(newsletterSignup, initialState)
   const [success, setSuccess] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
@@ -27,64 +30,90 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
   const [value, setValue] = useState<string>('')
   const isDirty = useRef<boolean>(false)
 
-  const { debouncedCallback: reset } = useDebounce(() => {
+  const { debouncedCallback: resetForm } = useDebounce(() => {
     setHasFocus(false)
     setSuccess(false)
-    setError('')
-  }, 5000)
+    setValue('')
+    resetError()
+    isDirty.current = false
+  }, waitTimeAfterSubmit)
 
-  const { debouncedCallback: maybeBlurDebounce, clear } = useDebounce(() => {
+  const { debouncedCallback: blurField, clear: clearBlurInterval } = useDebounce(() => {
     if (value.length === 0) {
       setHasFocus(false)
-      setError('')
     }
-  }, 750)
+  }, waitTimeAfterBlur)
 
+  const resetError = useCallback(() => {
+    setError('')
+  }, [])
+
+  const errorHandler = useCallback((message: string) => {
+    setError(message)
+  }, [])
+
+  const successHandler = useCallback(() => {
+    setValue('')
+    inputRef.current?.blur()
+    resetForm()
+  }, [])
+
+  const fieldChanged = useCallback((string: string) => {
+    focusField()
+    setValue(string)
+  }, [])
+
+  const focusField = useCallback(() => {
+    clearBlurInterval()
+    setHasFocus(true)
+  }, [])
+
+  const onKeyDown = useCallback(() => {
+    resetError()
+  }, [])
+
+  const onSubmit = async (formData: FormData) => {
+    didSubmit.current = true
+    return formAction(formData)
+  };
+
+  // Post submit
   useEffect(() => {
+    if (!didSubmit.current) return
+    didSubmit.current = false
     setSuccess(state.success)
     if (state.success) {
-      inputRef.current?.blur()
-      setValue('')
-      setHasFocus(false)
-      reset()
+      successHandler()
     } else {
-      setError(state.message)
+      errorHandler(state.message)
     }
-  }, [state, reset])
+  }, [state, resetForm])
 
+  // Value changed
   useEffect(() => {
-    setHasValue(value.length > 0)
-    setError('')
-    if (isDirty.current) {
-      clear()
-      setHasFocus(true)
-    }
     if (value.length > 0) {
       isDirty.current = true
     }
-  }, [value, clear])
-
-
-  const maybeBlur = useCallback(() => {
-    maybeBlurDebounce()
-  }, [maybeBlurDebounce])
+    setHasValue(value.length > 0)
+  }, [value])
 
   return (
-    <form className={`${className}`} autoComplete="off" action={formAction}>
+    <form className={`${className}`} autoComplete="off" action={onSubmit}>
       <div className='flex flex-col justify-end'>
         <div className='relative'>
           <label htmlFor='email' className='sr-only'>Email</label>
           <input 
-            onChange={(e) => setValue(e.target.value)}
             ref={inputRef}
             value={value}
-            onFocus={() => setHasFocus(true)}
-            onBlur={() => maybeBlur()}
+            onKeyDown={() => onKeyDown()}
+            onChange={(e) => fieldChanged(e.target.value)}
+            onFocus={() => focusField()}
+            onBlur={() => blurField()}
             type='email' 
             id='email' 
             name='email' 
             required
-            className={`${hasFocus ? 'pr-2.5 xxs:pr-4 xs:pr-44' : 'cursor-pointer'} text-sm xxs:text-base bg-transparent w-full rounded-full border-2 ${success ? 'border-green-300' : 'border-offwhite'} xs:min-w-72 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite pl-2.5 xxs:pl-4 py-1`}
+            className={`${hasFocus ? 'pr-2.5 xxs:pr-4 xs:pr-44' : 'cursor-pointer'} transition-all text-sm xxs:text-base bg-transparent w-full rounded-full border-2 ${success ? 'border-green-300' : 'border-offwhite'} xs:min-w-72 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite pl-2.5 xxs:pl-4 py-1`}
             placeholder={success ? '' : hasFocus ? 'Email' : 'Sign up for news'}
           />
           {success && (
@@ -102,18 +131,18 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
         </div>
         {success && (
           <div className={`transition-all ease-in-out pt-2 w-full`}>
-            <div className='border-green-300 border-2 px-4 py-1 text-green-300 text-center rounded-full'>
+            <div className='border-green-300 font-eina border-2 px-2 py-1 text-green-300 text-center rounded-full'>
               Check your email to confirm your subscription
             </div>
           </div>
         )}
-        <div className={`${error ? 'h-8 xs:h-10' : 'h-0'} transition-all ease-in-out overflow-hidden flex items-end`}>
+        <div className={`${error ? 'h-8 xs:h-10' : 'h-0'} font-eina transition-all ease-in-out overflow-hidden flex items-end`}>
           <div className={`${error ? 'py-1' : ''} bg-red-500 uppercase px-4 text-white rounded-full w-full text-center xs:text-left xs:w-auto`}>
             {error}
           </div>
         </div>
         {privacyPolicyLink && (
-          <div className={`${hasFocus && !success ? 'h-8' : 'h-0'} transition-all ease-in-out overflow-hidden flex items-end`}>
+          <div className={`${hasFocus && !success ? 'h-8' : 'h-0'} transition-all font-eina ease-in-out overflow-hidden flex items-end`}>
             <ImmersionsLink link={privacyPolicyLink} className={`underline hover:no-underline text-offwhite`}>
               Read our privacy policy
             </ImmersionsLink>
