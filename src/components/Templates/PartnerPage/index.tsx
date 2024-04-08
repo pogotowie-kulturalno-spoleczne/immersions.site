@@ -46,21 +46,23 @@ export default function PartnerPage ({
                           <div className='hidden md:block'>
                             <BorderBox className='px-4 flex justify-between gap-x-6 font-extralight uppercase'>
                               {partner.links.map((link, index) => (
-                                <Link key={index} href={link.url} target='_blank'>{link.title}</Link>
+                                <Link key={index} href={link.url} target='_blank' className='hover:underline'>{link.title}</Link>
                               ))}
                             </BorderBox>
                           </div>
                           <div className='flex md:hidden flex-col gap-y-4'>
                             {partner.links.map((link, index) => (
-                              <BorderBox key={index} className='px-4 py-2 font-euro-technic-extended uppercase text-center'>
-                                <Link href={link.url} target='_blank'>{link.title}</Link>
-                              </BorderBox>
+                              <Link key={index} href={link.url} target='_blank' >
+                                <BorderBox className='px-4 py-2 font-euro-technic-extended uppercase text-center hover:bg-offwhite hover:text-zinc-800'>
+                                  {link.title}
+                                </BorderBox>
+                              </Link>
                             ))}
                           </div>
                         </>
                       )}
                       <Link href={partnerSlug(partner.slug.current)} className='md:ml-auto'>
-                        <BorderBox className='px-4 py-2 md:py-0 font-euro-technic-extended uppercase text-center md:text-left'>
+                        <BorderBox className='px-4 py-2 md:py-0 font-euro-technic-extended uppercase text-center md:text-left hover:bg-offwhite hover:text-zinc-800'>
                           Discover more
                         </BorderBox>
                       </Link>

@@ -19,12 +19,21 @@ export default function TextSection({ page }: Props) {
             )}
             {page.ctaLink && (
               <div>
-                <Link link={page.ctaLink} className='border px-3.5 py-1 border-offwhite rounded-full font-euro-technic-extended uppercase text-offwhite' />
+                <Link 
+                  link={page.ctaLink} 
+                  className='border px-3.5 py-1 border-offwhite hover:bg-offwhite hover:text-zinc-800 rounded-full font-euro-technic-extended uppercase text-offwhite'
+                />
               </div>
             )}
           </div>
-      </Section>
+          
+        </Section>
       )}
+
+
+
+        
+    
     </>
   )
 }

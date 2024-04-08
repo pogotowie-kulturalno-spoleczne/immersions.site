@@ -113,7 +113,7 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
             id='email' 
             name='email' 
             required
-            className={`${hasFocus ? 'pr-2.5 xxs:pr-4 xs:pr-44' : 'cursor-pointer'} transition-all text-sm xxs:text-base bg-transparent w-full rounded-full border-2 ${success ? 'border-green-300' : 'border-offwhite'} xs:min-w-72 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite pl-2.5 xxs:pl-4 py-1`}
+            className={`${hasFocus ? 'pr-2.5 xxs:pr-4 xs:pr-44' : 'cursor-pointer hover:bg-offwhite placeholder:hover:text-zinc-800'} transition-all text-sm xxs:text-base bg-transparent w-full rounded-full border-2 ${success ? 'border-green-300' : 'border-offwhite'} xs:min-w-72 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite pl-2.5 xxs:pl-4 pb-1 pt-1.5`}
             placeholder={success ? '' : hasFocus ? 'Email' : 'Sign up for news'}
           />
           {success && (
