@@ -32,7 +32,7 @@ export default function PartnerPage ({
           {data.partners && (
             <div className='flex flex-col'>
               {data.partners.map((partner, index) => (
-                <CollapsibleRow key={index} title={partner.title}>
+                <CollapsibleRow key={index} id={index} title={partner.title}>
                   <div className='flex flex-col gap-y-6 mt-2 mb-4'>
                     <div>
                       <div className='float-left pt-2 pr-3 pb-2'>

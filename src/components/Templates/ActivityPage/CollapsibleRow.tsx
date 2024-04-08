@@ -1,14 +1,16 @@
 import PageTitle from '@/components/Content/PageTitle'
 import PlusMinusIcon from '@/components/Icons/PlusMinusIcon'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import slugify from 'slugify'
 
 type Props = {
+  id?: string|number
   title: string
   children: React.ReactNode
   initiallyOpen?: boolean
 }
 
-export default function CollapsibleRow({ title, children, initiallyOpen = false }: Props) {
+export default function CollapsibleRow({ id = '', title, children, initiallyOpen = false }: Props) {
   const [open, setOpen] = useState<boolean>(initiallyOpen)
   const containerRef = useRef<HTMLDivElement>(null)
   const [containerHeight, setContainerHeight] = useState<number>(0)
@@ -22,11 +24,12 @@ export default function CollapsibleRow({ title, children, initiallyOpen = false 
     window.addEventListener('resize', measureContainerHeight)
     return () => window.removeEventListener('resize', measureContainerHeight)
   }, [title, children, measureContainerHeight])
+  const identifier = useMemo(() => `${id}-${slugify(title, { lower: true })}`, [id, title])
   return (
     <>
       <div className='ml-10 sm:ml-16 h-[1px] border-t border-offwhite first:hidden'></div>
       <div className='flex flex-col gap-y-2 mt-4 mb-2'>
-        <button className='flex flex-row gap-x-4' onClick={() => setOpen(!open)}>
+        <button className='flex flex-row gap-x-4' onClick={() => setOpen(!open)} aria-controls={identifier} aria-expanded={open}>
           <div className='w-6 sm:w-12'>
             <PlusMinusIcon open={open} className='w-6 h-6 sm:w-10 sm:h-10 fill-offwhite' />
           </div>
@@ -34,7 +37,7 @@ export default function CollapsibleRow({ title, children, initiallyOpen = false 
             {title}
           </PageTitle>
         </button>
-        <div ref={containerRef} style={{ maxHeight: open ? `${containerHeight}px` : '0'}} className={`overflow-hidden font-light transition-all pl-10 sm:pl-16 text-offwhite`}>
+        <div id={identifier} ref={containerRef} style={{ maxHeight: open ? `${containerHeight}px` : '0'}} className={`overflow-hidden font-light transition-all pl-10 sm:pl-16 text-offwhite`}>
           <div className='mb-2'>{children}</div>
         </div>
       </div>

@@ -22,7 +22,7 @@ export default function ActivityPage ({ data }: Props) {
           {data.activities && (
             <div className='flex flex-col'>
               {data.activities.map((activity, index) => (
-                <CollapsibleRow key={index} title={activity.title}>
+                <CollapsibleRow key={index} id={index} title={activity.title}>
                   {activity.content}
                 </CollapsibleRow>
               ))}

@@ -21,14 +21,14 @@ const EventPage = ({
         <div className='mx-auto max-w-3xl flex flex-col gap-y-12'>
           {data.page?.content && <PortableTextSection content={data.page.content} />}
           <div className='flex flex-col'>
-            <CollapsibleRow title='Past events'>
+            <CollapsibleRow id='pastEvents' title='Past events'>
               <div className='mt-8'>
                 {data.pastEvents.map((event, index) => (
                   <EventCard key={index} event={event} />
                 ))}
               </div>
             </CollapsibleRow>
-            <CollapsibleRow initiallyOpen={true} title='Upcoming events'>
+            <CollapsibleRow id='futureEvents' initiallyOpen={true} title='Upcoming events'>
               <div className='mt-8'>
                 {data.events.map((event, index) => (
                   <Fragment key={index}>
