@@ -1,0 +1,58 @@
+.content {
+  p {
+    @apply my-4;
+  }
+  p:empty {
+    @apply min-h-8 my-0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-euro-technic-extended mt-4 mb-3;
+  }
+  h1 {
+    @apply text-2xl sm:text-4xl;
+  }
+  h2 {
+    @apply text-xl sm:text-3xl;
+  }
+  h3 {
+    @apply text-lg sm:text-2xl;
+  }
+  h4 {
+    @apply text-base sm:text-xl;
+  }
+  h5 {
+    @apply text-base;
+  }
+  h6 {
+    @apply text-sm;
+  }
+
+  blockquote {
+    @apply border-l-4 border-gray-300 pl-4 my-4;
+  }
+
+  ul, ol {
+    @apply list-inside list-disc pl-4;
+  }
+
+  italic {
+    @apply italic;
+  }
+
+  strong {
+    @apply font-bold;
+  }
+
+  code {
+    @apply font-mono bg-gray-100 my-2 p-1 text-zinc-800;
+  }
+
+  a {
+    @apply underline;
+
+    &:hover {
+      @apply no-underline;
+    }
+  }
+}
