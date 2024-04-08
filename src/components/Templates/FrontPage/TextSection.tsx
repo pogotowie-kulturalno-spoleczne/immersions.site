@@ -1,6 +1,8 @@
 import Link from '@/components/Content/Link';
 import PortableTextSection from '@/components/Content/PortableTextSection';
+import { hasContent } from '@/components/Content/helpers';
 import Section from '@/components/Layout/Section';
+import { TypedObject } from 'sanity';
 
 type Props = {
   page: FrontPageDocument
@@ -8,15 +10,21 @@ type Props = {
 
 export default function TextSection({ page }: Props) {
   return (
-    <Section>
-      <div className='mx-auto max-w-2xl text-center flex flex-col gap-y-6'>
-        <PortableTextSection className='text-xl' content={page.content} />
-        {page.ctaLink && (
-          <div>
-            <Link link={page.ctaLink} className='border px-3.5 py-1 border-offwhite rounded-full font-euro-technic-extended uppercase text-offwhite' />
+    <>
+      {(hasContent(page.content) || page.ctaLink) && (
+        <Section>
+          <div className='mx-auto max-w-2xl text-center flex flex-col gap-y-6'>
+            {hasContent(page.content) && (
+              <PortableTextSection className='text-xl' content={page.content} />
+            )}
+            {page.ctaLink && (
+              <div>
+                <Link link={page.ctaLink} className='border px-3.5 py-1 border-offwhite rounded-full font-euro-technic-extended uppercase text-offwhite' />
+              </div>
+            )}
           </div>
-        )}
-      </div>
-    </Section>
+      </Section>
+      )}
+    </>
   )
 }

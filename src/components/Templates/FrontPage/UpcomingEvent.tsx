@@ -7,10 +7,12 @@ type Props = {
 
 export default function UpcomingEvent({ event }: Props) {
   return (
-    <Section>
+    <>
       {event && (
-        <EventCard className='mx-auto max-w-2xl' title='Upcoming event' event={event} />
+        <Section>
+          <EventCard className='mx-auto max-w-2xl' title='Upcoming event' event={event} />
+        </Section>
       )}
-    </Section>
+    </>
   )
 }
