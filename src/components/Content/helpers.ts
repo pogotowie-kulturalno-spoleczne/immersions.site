@@ -101,39 +101,41 @@ export const resolveLinkHref = (link: Link|LinkWithTitle): any => {
 
 export const resolveNavigationItems = (navigation: SanityNavigation): SanityNavigationItem[] => {
   const items: SanityNavigationItem[] = []
-  for (const item of navigation.menuItems) {
-    const target = item.targetBlank ? '_blank' : '_self'
-    const title = resolveLinkTitle(item, navigation)
-    switch (item.type) {
-      case 'dynamicPage':
-        const { relative: dynamicPageRelative, absolute: dynamicPageAbsolute } = resolveLinkHref(item)
-        items.push({
-          title,
-          href: dynamicPageAbsolute,
-          relativeUrl: dynamicPageRelative,
-          target,
-        })
-        break
-      case 'listPage':
-        const { relative: listPageRelative, absolute: listPageAbsolute } = resolveLinkHref(item)
-        items.push({
-          title,
-          href: listPageAbsolute,
-          relativeUrl: listPageRelative,
-          target,
-        })
-        break
-      case 'url':
-        if (item?.url) {
-          const { relative: relativeUrl, absolute: absoluteUrl } = resolveLinkHref(item)
+  if (navigation?.menuItems) {
+    for (const item of navigation.menuItems) {
+      const target = item.targetBlank ? '_blank' : '_self'
+      const title = resolveLinkTitle(item, navigation)
+      switch (item.type) {
+        case 'dynamicPage':
+          const { relative: dynamicPageRelative, absolute: dynamicPageAbsolute } = resolveLinkHref(item)
           items.push({
             title,
-            href: absoluteUrl,
-            relativeUrl,
+            href: dynamicPageAbsolute,
+            relativeUrl: dynamicPageRelative,
             target,
           })
-        }
-        break
+          break
+        case 'listPage':
+          const { relative: listPageRelative, absolute: listPageAbsolute } = resolveLinkHref(item)
+          items.push({
+            title,
+            href: listPageAbsolute,
+            relativeUrl: listPageRelative,
+            target,
+          })
+          break
+        case 'url':
+          if (item?.url) {
+            const { relative: relativeUrl, absolute: absoluteUrl } = resolveLinkHref(item)
+            items.push({
+              title,
+              href: absoluteUrl,
+              relativeUrl,
+              target,
+            })
+          }
+          break
+      }
     }
   }
   return items
