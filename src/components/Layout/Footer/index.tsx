@@ -16,13 +16,13 @@ export default function Footer({ data }: Props) {
           <NextLink href='https://culture.ec.europa.eu/creative-europe' className='-ml-[1px]' target='_blank'>
             <EuFundLogoHover className='h-14 xl:h-14 mx-auto sm:mx-0 max-w-full' />
           </NextLink>
-          {data.fundingNoteLink && (
+          {data?.fundingNoteLink && (
             <Link link={data.fundingNoteLink} className='block text-center sm:text-left text-lg sm:text-sm font-eina text-offwhite underline hover:no-underline -ml-[1px]' />
           )}
         </div>
-        {(data.partners || data.strategicPartners) && (
+        {(data?.partners || data?.strategicPartners) && (
           <div className='flex flex-col md:flex-row gap-x-16 gap-y-12'>
-            {data.partners && (
+            {data?.partners && (
               <div className='flex flex-col-reverse sm:flex-col gap-y-5'>
                 <div className='flex flex-col sm:flex-row items-center sm:gap-x-12 gap-y-12 lg:gap-x-10 justify-between md:justify-normal'>
                   {data.partners.map((partner: SinglePartnerDocument, i: number) => (
@@ -36,7 +36,7 @@ export default function Footer({ data }: Props) {
                 </a>
               </div>
             )}
-            {data.strategicPartners && (
+            {data?.strategicPartners && (
               <div className='flex flex-col-reverse sm:flex-col gap-y-5'>
                 <div className='flex flex-col sm:flex-row items-center sm:gap-x-12 flex-wrap gap-y-12 lg:gap-x-10 md:justify-normal'>
                   {data.strategicPartners.map((partner: StrategicPartner, i: number) => (

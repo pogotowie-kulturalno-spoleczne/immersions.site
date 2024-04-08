@@ -8,8 +8,8 @@ export const getLayoutData = async (): Promise<ResolvedLayoutData> => {
     tags: ['navigation', 'footer'],
   })
   return {
-    navigation: resolveNavigationItems(data.navigation),
-    footer: data.footer,
+    navigation: resolveNavigationItems(data?.navigation),
+    footer: data?.footer,
   }
 }
 
