@@ -56,21 +56,21 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
     setValue('')
     inputRef.current?.blur()
     resetForm()
-  }, [])
-
-  const fieldChanged = useCallback((string: string) => {
-    focusField()
-    setValue(string)
-  }, [])
+  }, [resetForm])
 
   const focusField = useCallback(() => {
     clearBlurInterval()
     setHasFocus(true)
-  }, [])
+  }, [clearBlurInterval])
+
+  const fieldChanged = useCallback((string: string) => {
+    focusField()
+    setValue(string)
+  }, [focusField])  
 
   const onKeyDown = useCallback(() => {
     resetError()
-  }, [])
+  }, [resetError])
 
   const onSubmit = async (formData: FormData) => {
     didSubmit.current = true
@@ -87,7 +87,7 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
     } else {
       errorHandler(state.message)
     }
-  }, [state, resetForm])
+  }, [state, resetForm, successHandler, errorHandler])
 
   // Value changed
   useEffect(() => {

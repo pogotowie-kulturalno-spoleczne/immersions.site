@@ -1,5 +1,4 @@
-import classNames from 'classnames';
-import styling from './AnimatedDots.module.scss';
+import styling from './AnimatedDots.module.scss'
 
 export default function AnimatedDots() {
   const dotCount = 3;

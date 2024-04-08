@@ -11,13 +11,14 @@ type Props = {
 }
 
 export default function Header({ className = '', navigation, title }: Props) {
-  const pageTitle = title ?? usePageStore((state) => state.pageTitle)
+  const pageTitle = usePageStore((state) => state.pageTitle)
+  const resolvedTitle = title ?? pageTitle
   return (
     <div className={`${className} flex justify-between items-center`}>
-      <Link href='/' className={`${pageTitle ? 'mb-8' : ''}`}>
+      <Link href='/' className={`${resolvedTitle ? 'mb-8' : ''}`}>
         <ImmersionsLogo className={`w-28 xxs:w-32 xs:w-52 sm:w-64 lg:w-72 fill-offwhite hover:fill-white transition-fill`} />
       </Link>
-      <Navigation pageTitle={pageTitle} navigation={navigation} />
+      <Navigation pageTitle={resolvedTitle} navigation={navigation} />
     </div>
   )
 }

@@ -29,7 +29,7 @@ export default function PartnerPage ({
       <Section>
         <div className='mx-auto max-w-3xl flex flex-col gap-y-12 text-offwhite'>
           {data.page.content && <PortableTextSection content={data.page.content} />}
-          {data.partners && (
+          {(data.partners && data.partners.length > 0) && (
             <div className='flex flex-col'>
               {data.partners.map((partner, index) => (
                 <CollapsibleRow key={index} id={index} title={partner.title}>
