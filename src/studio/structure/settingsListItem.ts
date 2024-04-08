@@ -6,5 +6,6 @@ export const settingsListItem = (S: StructureBuilder) => singletonListItem(
   S, 
   'settings', 
   'Settings', 
-  CogIcon
+  CogIcon,
+  false
 )

@@ -9,7 +9,7 @@ export const resolveHref = ({
 }: {
   _type: string
   slug?: string | null
-}) => {
+}): string|undefined => {
   switch (_type) {
     case 'frontPage':
       return '/'
@@ -17,13 +17,18 @@ export const resolveHref = ({
       return `/${slug}`
     case 'partner':
       return `/${listPages.find((page) => page.type === 'partnerPage')?.value}/${slug}`
+    case 'activity':
+      return `/${listPages.find((page) => page.type === 'activityPage')?.value}/${slug}`
+    case 'recording':
+      return `/${listPages.find((page) => page.type === 'recordingPage')?.value}/${slug}`
+    case 'event':
+      return `/${listPages.find((page) => page.type === 'eventPage')?.value}/${slug}`
     case 'partnerPage':
     case 'activityPage':
     case 'recordingPage':
     case 'eventPage':
       return `/${listPages.find((page) => page.type === _type)?.value}`
   }
-  return '#'
 }
 
 export const decodeSanityAsset = (assetObject: ImageAsset): any|undefined => {

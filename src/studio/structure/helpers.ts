@@ -33,7 +33,8 @@ export const singletonListItem = (
   S: StructureBuilder,
   documentType: string,
   title: string,
-  icon: React.ComponentType
+  icon: React.ComponentType,
+  hasPreview: boolean = true
 ) => 
   S.listItem()
     .title(title)
@@ -44,7 +45,7 @@ export const singletonListItem = (
         .title(title)
         .schemaType(documentType)
         .documentId(documentType)
-        .views(getDefaultDocumentNode(S, true)),
+        .views(getDefaultDocumentNode(S, hasPreview)),
     )
 
 export const documentListItem = (
@@ -53,7 +54,8 @@ export const documentListItem = (
   singular: string, 
   plural: string,
   icon: React.ComponentType,
-  documentListMenuItems?: (MenuItem | MenuItemBuilder)[] | false
+  documentListMenuItems?: (MenuItem | MenuItemBuilder)[] | false,
+  hasPreview: boolean = true
 ) => 
   S.listItem()
     .title(plural)
@@ -70,7 +72,7 @@ export const documentListItem = (
                 .title(`${plural} Page`)
                 .schemaType(`${documentType}Page`)
                 .documentId(`${documentType}Page`)
-                .views(getDefaultDocumentNode(S, false)),
+                .views(getDefaultDocumentNode(S, hasPreview)),
             ),
           S.documentTypeListItem(documentType)
             .title(`${singular} Items`)
@@ -81,7 +83,7 @@ export const documentListItem = (
                   S.document()
                     .documentId(id)
                     .schemaType(documentType)
-                    .views(getDefaultDocumentNode(S, true)),
+                    .views(getDefaultDocumentNode(S, hasPreview)),
               ),
             )
         ])
