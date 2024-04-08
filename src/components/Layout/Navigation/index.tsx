@@ -67,7 +67,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
         </div>
       </div>
       
-      <div className={`transition-all duration-200 z-20 ${menuOpen ? 'fixed overflow-y-auto' : 'absolute -translate-y-full'} top-0 right-0 left-0 bottom-0 min-h-screen backdrop-blur-2xl`}>
+      <div className={`transition-all duration-200 z-20 ${menuOpen ? 'fixed overflow-y-auto backdrop-blur-2xl' : 'absolute -translate-y-full'} top-0 right-0 left-0 bottom-0 min-h-screen`}>
         <div className='flex flex-col gap-y-10 pt-10'>
           <div className={`max-w-8xl ${defaultGutterClass} w-full mx-auto flex flex-col`}>
           
