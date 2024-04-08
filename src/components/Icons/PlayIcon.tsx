@@ -6,7 +6,7 @@ const PlayIcon = (props: any) => (
     viewBox="0 0 24 24"
     {...props}
   >
-    <path d="M3 22v-20l18 10-18 10z" fill="none" stroke='currentColor' stroke-width="1"/>
+    <path d="M3 22v-20l18 10-18 10z" fill="none" stroke='currentColor' strokeWidth="1"/>
   </svg>
 )
 

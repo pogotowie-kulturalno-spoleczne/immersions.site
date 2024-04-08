@@ -7,7 +7,7 @@ html, body {
   padding: 0;
 }
 
-body:has(#menu-container) {
+body:has(#menu-container.open) {
   overflow: hidden;
 }
 
