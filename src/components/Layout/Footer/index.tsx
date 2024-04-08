@@ -10,6 +10,7 @@ type Props = {
 }
 
 export default function Footer({ data }: Props) {
+  const partnersLink = resolveHref({ _type: 'partnerPage' })
   return (
     <footer className='max-w-7xl mx-auto px-6 xs:px-8 sm:px-14 pt-10 pb-14 pointer-events-auto'>
       <div className='flex flex-col lg:flex-row justify-between gap-y-12'>
@@ -36,9 +37,11 @@ export default function Footer({ data }: Props) {
                     </Fragment>
                   ))}
                 </div>
-                <a href={resolveHref({ _type: 'partnerPage' })} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
-                  Project partner{ data.partners.length > 1 ? 's' : '' }
-                </a>
+                {partnersLink && (
+                  <NextLink target='_self' href={partnersLink} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
+                    Project partner{ data.partners.length > 1 ? 's' : '' }
+                  </NextLink>
+                )}
               </div>
             )}
             {data?.strategicPartners && (

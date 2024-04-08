@@ -12,11 +12,14 @@ const urlFor = (source: SanityAsset): ImageUrlBuilder => {
 
 export const Image = ({ value }: { value: SanityAsset }) => {
   const decoded = decodeSanityAsset(value?.asset)
+  const builder = imageUrlBuilder(client)
+  console.log('a', builder.image(value).url())
   const url = urlFor(value).width(2400).fit('max').auto('format').url()
   return <NextImage 
     src={url}
     priority={true} 
-    alt={decoded.assetId} 
+    alt={decoded.alt} 
+    title={decoded.title}
     width={decoded.width} 
     height={decoded.height} 
   />
