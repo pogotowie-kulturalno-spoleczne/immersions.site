@@ -2,6 +2,7 @@ import BorderBox from '@/components/Content/BorderBox'
 import TextFit from '@/components/Content/TextFit'
 import ActivityBar from '../RecordingPage/RecordingCard/ActivityBar'
 import PageTitle from '@/components/Content/PageTitle'
+import slugify from 'slugify'
 
 type Props = {
   event: EventDocument
@@ -38,8 +39,8 @@ export default function EventCard({ title, event, className = '' }: Props) {
             </PageTitle>
           )}
           <div className='flex gap-y-6 gap-x-4 flex-col md:flex-row'>
-            {event.links.map((link) => (
-              <a href={link.url} target='_blank' key={link.title}>
+            {event.links.map((link, number) => (
+              <a href={link.url} target='_blank' key={`${number}-slugify(link.title)`}>
                 <BorderBox className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase  text-offwhite'>
                   {link.title}
                 </BorderBox>

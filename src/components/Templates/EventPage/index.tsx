@@ -22,21 +22,29 @@ const EventPage = ({
           {data.page?.content && <PortableTextSection content={data.page.content} />}
           <div className='flex flex-col'>
             <CollapsibleRow id='pastEvents' title='Past events'>
-              <div className='mt-8'>
-                {data.pastEvents.map((event, index) => (
-                  <EventCard key={index} event={event} />
-                ))}
-              </div>
+              {(data.pastEvents && data.pastEvents.length > 0) ? (
+                <div className='mt-8'>
+                  {data.pastEvents.map((event, index) => (
+                    <EventCard key={index} event={event} />
+                  ))}
+                </div>
+              ) : (
+                <p>No past events</p>
+              )}
             </CollapsibleRow>
             <CollapsibleRow id='futureEvents' initiallyOpen={true} title='Upcoming events'>
-              <div className='mt-8'>
-                {data.events.map((event, index) => (
-                  <Fragment key={index}>
-                    <div className='h-[1px] border-t border-offwhite first:hidden my-12'></div>
-                    <EventCard event={event} />
-                  </Fragment>
-                ))}
-              </div>
+              {(data.events && data.events.length > 0) ? (
+                <div className='mt-8'>
+                  {data.events.map((event, index) => (
+                    <Fragment key={index}>
+                      <div className='h-[1px] border-t border-offwhite first:hidden my-12'></div>
+                      <EventCard event={event} />
+                    </Fragment>
+                  ))}
+                </div>
+              ) : (
+                <p>No future events</p>
+              )}
             </CollapsibleRow>
           </div>
         </div>

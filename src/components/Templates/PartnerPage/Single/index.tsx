@@ -21,7 +21,7 @@ export default function SinglePartnerPage ({
   return (
     <Main className='mt-14 mb-32'>
       <Section>
-        <div className='mx-auto max-w-3xl flex flex-col gap-y-4'>
+        <div className='mx-auto max-w-3xl flex flex-col gap-y-4 text-offwhite'>
           <div>
             <PageTitle>
               <TextFit maxHeight={75} text={data.page.title} />
@@ -30,16 +30,16 @@ export default function SinglePartnerPage ({
           </div>
           <div>
             <div className='float-left pt-2 pr-3 pb-2'>
-              <Image src={data?.page.logoHover?.asset.url ?? data.page?.logo?.asset.url} alt={data.page.title} width={200} height={200} className='h-20 w-auto' />
+              <Image src={data?.page.logoHover?.asset.url ?? data.page?.logo?.asset.url} alt={data.page.title} width={200} height={200} className='h-32 w-auto' />
             </div>
-            {data.page.introText && <p className='font-thin text-offwhite'>{data.page.introText}</p>}
+            {data.page.introText && <p className='font-extralight'>{data.page.introText}</p>}
           </div>
           {data.page.content && <PortableTextSection content={data.page.content} />}
 
           {data.page.links && (
             <div className='flex mt-4'>
               <div className='hidden md:block'>
-                <BorderBox className='px-4 flex justify-between gap-x-6 font-thin uppercase'>
+                <BorderBox className='px-4 flex justify-between gap-x-6 font-extralight uppercase'>
                   {data.page.links.map((link, index) => (
                     <Link key={index} href={link.url} target='_blank'>{link.title}</Link>
                   ))}

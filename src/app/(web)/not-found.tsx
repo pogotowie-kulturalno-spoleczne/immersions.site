@@ -10,7 +10,7 @@ export default async function NotFound() {
   return (
     <div className='relative z-10'>
       <HeaderContainer>
-        <Header navigation={navigation} />
+        <Header navigation={navigation} title='' />
       </HeaderContainer>
       <Main className='mt-14'>
         <Section className='font-euro-technic-extended uppercase flex flex-col gap-y-4'>

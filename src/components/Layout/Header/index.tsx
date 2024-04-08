@@ -6,11 +6,12 @@ import ImmersionsLogo from '@/components/Logo/ImmersionsLogo'
 
 type Props = {
   className?: string
+  title?: string
   navigation: SanityNavigationItem[]
 }
 
-export default function Header({ className = '', navigation }: Props) {
-  const pageTitle = usePageStore((state) => state.pageTitle)
+export default function Header({ className = '', navigation, title }: Props) {
+  const pageTitle = title ?? usePageStore((state) => state.pageTitle)
   return (
     <div className={`${className} flex justify-between items-center`}>
       <Link href='/' className={`${pageTitle ? 'mb-8' : ''}`}>
