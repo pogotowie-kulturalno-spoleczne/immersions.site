@@ -20,7 +20,7 @@ export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
   return {
     title: `${defaultTitle} ${titleDelimiter} ${defaultDescription}`,
     description: defaultDescription,
-    openGraph: generateOpenGraphMetadata(data.page.seo, data.settings.seo, defaultTitle)
+    openGraph: generateOpenGraphMetadata(data.page.seo, data.settings?.seo, defaultTitle)
   }
 }
 
@@ -43,6 +43,6 @@ export const generatePageMetadata = (data: AllPageTypes, fallbackTitle?: string)
   return {
     title,
     description: '',
-    openGraph: generateOpenGraphMetadata(data.page.seo, data.settings.seo),
+    openGraph: generateOpenGraphMetadata(data.page.seo, data.settings?.seo),
   }
 }
