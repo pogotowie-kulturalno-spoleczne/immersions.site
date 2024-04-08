@@ -26,9 +26,13 @@ export default function Footer({ data }: Props) {
               <div className='flex flex-col-reverse sm:flex-col gap-y-5'>
                 <div className='flex flex-col sm:flex-row items-center sm:gap-x-12 gap-y-12 lg:gap-x-10 justify-between md:justify-normal'>
                   {data.partners.map((partner: SinglePartnerDocument, i: number) => (
-                    <NextLink key={`key-${i}`} href={partner.url} target='_blank'>
-                      <LogoHover image={partner.logo.asset} hoverImage={partner.logoHover.asset} alt={`${partner.title} logo`} className='h-14 w-auto' />
-                    </NextLink>
+                    <>
+                      {partner?.logo?.asset && (
+                        <NextLink key={`key-${i}`} href={partner?.url ?? ''} target='_blank'>
+                          <LogoHover image={partner.logo.asset} hoverImage={partner?.logoHover?.asset} alt={partner?.title ? `${partner.title} logo` : 'Partner title'} className='h-14 w-auto' />
+                        </NextLink>
+                      )}
+                    </>
                   ))}
                 </div>
                 <a href={resolveHref({ _type: 'partnerPage' })} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
@@ -40,9 +44,13 @@ export default function Footer({ data }: Props) {
               <div className='flex flex-col-reverse sm:flex-col gap-y-5'>
                 <div className='flex flex-col sm:flex-row items-center sm:gap-x-12 flex-wrap gap-y-12 lg:gap-x-10 md:justify-normal'>
                   {data.strategicPartners.map((partner: StrategicPartner, i: number) => (
-                    <NextLink key={`key-${i}`} href={partner.url} target='_blank'>
-                      <LogoHover image={partner.logo.asset} hoverImage={partner.logoHover.asset} alt={`${partner.title} logo`} className='h-14 w-auto' />
-                    </NextLink>
+                    <>
+                      {partner?.logo?.asset && (
+                        <NextLink key={`key-${i}`} href={partner.url} target='_blank'>
+                          <LogoHover image={partner.logo.asset} hoverImage={partner?.logoHover?.asset} alt={partner?.title ? `${partner.title} logo` : 'Partner title'} className='h-14 w-auto' />
+                        </NextLink>
+                      )}
+                    </>
                   ))}
                 </div>
                 {data.strategicPartnersLink && (

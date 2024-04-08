@@ -25,7 +25,6 @@ export const partner = defineType({
       name: 'introText',
       title: 'Intro Text',
       description: 'Short text that will be displayed in the listing, but also at the top of the partner single page.',
-      validation: (Rule: Rule) => Rule.required(), 
       group: 'content'
     }),
     blockContent({ 
