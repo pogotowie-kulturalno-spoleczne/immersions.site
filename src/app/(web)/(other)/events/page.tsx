@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   const data = await getData()
 
-  if (!data) {
+  if (!data || !data.page) {
     return notFound()
   }
 
