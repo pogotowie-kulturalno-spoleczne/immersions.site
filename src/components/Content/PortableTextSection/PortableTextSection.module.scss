@@ -1,5 +1,5 @@
 .content {
-  p {
+  p, ol, ul, img, blockquote {
     @apply my-4;
   }
   p:empty {
@@ -29,7 +29,7 @@
   }
 
   blockquote {
-    @apply border-l-4 border-gray-300 pl-4 my-4;
+    @apply border-l-4 border-gray-300 pl-4;
   }
 
   ul, ol {
