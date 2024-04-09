@@ -4,6 +4,7 @@ import styles from './PortableTextSection.module.scss'
 import { useMemo } from 'react'
 import { Image } from '../Image'
 import InlineLink from '../InlineLink'
+import Logoheader from '../Logoheader'
 
 type Props = {
   content: TypedObject
@@ -16,7 +17,8 @@ const PortableTextSection = ({ content, textSize = 'medium', fontWeight = 'thin'
   const components = useMemo((): Partial<PortableTextComponents> => {
     return {
       types: {
-        image: Image
+        image: Image,
+        logoHeader: Logoheader,
       },
       marks: {
         link: InlineLink as PortableTextMarkComponent<any> | undefined

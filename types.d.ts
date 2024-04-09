@@ -14,6 +14,13 @@ declare global {
     _type: 'slug'
   }
 
+  type LogoHeader = {
+    _type: 'logoHeader'
+    logo: ImageReference
+    title: string
+    size: 1 | 2 | 3 | 4 | 5 | 6
+  }
+
   type FileReference = {
     _type: 'file'
     asset: {
@@ -26,6 +33,8 @@ declare global {
     _ref: string
     _id: string
     url: string
+    altText?: string
+    title?: string
   }
 
   type ImageReference = {

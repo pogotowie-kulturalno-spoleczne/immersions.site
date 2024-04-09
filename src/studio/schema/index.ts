@@ -18,6 +18,7 @@ import seo from './objects/seo'
 import menuItem from './objects/menuItem'
 import mailchimpConfig from './objects/mailchimpConfig'
 import strategicPartner from './objects/strategicPartner'
+import logoHeader from './objects/logoHeader'
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // Objects
@@ -27,6 +28,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   strategicPartner,
 
   // Types
+  logoHeader,
   blockContent,
   textContent,
   linkWithTitle,

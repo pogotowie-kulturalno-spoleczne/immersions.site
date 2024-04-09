@@ -1,14 +1,15 @@
 .content {
 
-  >:first-child {
-    @apply mt-0;
-  }
-
-  p, ol, ul, img, blockquote {
+  .logoheader, p, ol, ul, img, blockquote {
     @apply my-2;
   }
+  
   p:empty {
     @apply min-h-6 my-0;
+  }
+
+  >:first-child {
+    @apply mt-0;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -51,6 +52,12 @@
 
   code {
     @apply font-mono bg-gray-100 my-2 p-1 text-zinc-800;
+  }
+
+  .logoheader {
+    img, h1, h2, h3, h4, h5, h6 {
+      margin: 0;
+    }
   }
 
   /*a {

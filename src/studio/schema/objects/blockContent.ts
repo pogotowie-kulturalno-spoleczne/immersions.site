@@ -72,10 +72,14 @@ export const blockContent = defineType({
   of: [
     baseField({ includeLists: true }),
     defineArrayMember({
+      type: 'logoHeader',
+      title: 'Header with Logo',
+    }),
+    defineArrayMember({
       type: 'image',
       options: {
         hotspot: false
       }
-    })
-  ]
+    }),
+  ],
 })

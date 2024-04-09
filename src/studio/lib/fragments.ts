@@ -21,7 +21,14 @@ const content = groq`
     ...,
     _type == 'image' => {
       asset->,
-    }
+    },
+    _type == 'logoHeader' => {
+      logo {
+        asset->,
+      },
+      title,
+      size,
+    },
   },
 `
 
