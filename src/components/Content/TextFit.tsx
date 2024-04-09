@@ -49,13 +49,6 @@ const TextFit = ({
     return 0
   }, [containerWidthMargin])
 
-  const getContainerHeight = useCallback((): number => {
-    if (containerRef.current) {
-      return containerRef.current.offsetHeight
-    }
-    return 0
-  }, [])
-
   const getTextWidth = useCallback((): number => {
     if (textContainerRef.current) {
       return textContainerRef.current.offsetWidth

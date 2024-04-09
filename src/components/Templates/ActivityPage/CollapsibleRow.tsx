@@ -12,6 +12,7 @@ type Props = {
 
 export default function CollapsibleRow({ id = '', title, children, initiallyOpen = false }: Props) {
   const [open, setOpen] = useState<boolean>(initiallyOpen)
+  const heightMargin = 50;
   const containerRef = useRef<HTMLDivElement>(null)
   const [containerHeight, setContainerHeight] = useState<number>(0)
   const measureContainerHeight = useCallback(() => {
@@ -37,7 +38,7 @@ export default function CollapsibleRow({ id = '', title, children, initiallyOpen
             {title}
           </PageTitle>
         </button>
-        <div id={identifier} ref={containerRef} style={{ maxHeight: open ? `${containerHeight}px` : '0'}} className={`overflow-hidden font-light transition-all pl-10 sm:pl-16 text-offwhite`}>
+        <div id={identifier} ref={containerRef} style={{ maxHeight: open ? `${containerHeight + heightMargin}px` : '0'}} className={`${open ? 'opacity-100' : 'opacity-0'} overflow-hidden font-light transition-all pl-10 sm:pl-16 text-offwhite`}>
           <div className='mb-2'>{children}</div>
         </div>
       </div>
