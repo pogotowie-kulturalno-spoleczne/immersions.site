@@ -23,9 +23,12 @@ const EventPage = ({
           <div className='flex flex-col'>
             <CollapsibleRow id='pastEvents' title='Past events'>
               {(data.pastEvents && data.pastEvents.length > 0) ? (
-                <div className='mt-8'>
+                <div className='my-8'>
                   {data.pastEvents.map((event: EventDocument, index: number) => (
-                    <EventCard key={index} event={event} />
+                    <Fragment key={index}>
+                      <div className='h-[1px] border-t border-offwhite first:hidden my-12'></div>
+                      <EventCard event={event} />
+                    </Fragment>
                   ))}
                 </div>
               ) : (
@@ -34,7 +37,7 @@ const EventPage = ({
             </CollapsibleRow>
             <CollapsibleRow id='futureEvents' initiallyOpen={true} title='Upcoming events'>
               {(data.events && data.events.length > 0) ? (
-                <div className='mt-8'>
+                <div className='my-8'>
                   {data.events.map((event: EventDocument, index: number) => (
                     <Fragment key={index}>
                       <div className='h-[1px] border-t border-offwhite first:hidden my-12'></div>
