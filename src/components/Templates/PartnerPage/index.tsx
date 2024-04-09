@@ -63,7 +63,7 @@ export default function PartnerPage ({
                         </>
                       )}
                       <Link href={partnerSlug(partner.slug.current)} className='md:ml-auto'>
-                        <BorderBox className='px-4 py-2 md:py-0 font-euro-technic-extended uppercase text-center md:text-left hover:bg-offwhite hover:text-zinc-800'>
+                        <BorderBox className='px-4 py-2 md:py-0 font-euro-technic-extended uppercase text-center hover:bg-offwhite hover:text-zinc-800'>
                           Discover more
                         </BorderBox>
                       </Link>
