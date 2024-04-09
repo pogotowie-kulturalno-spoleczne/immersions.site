@@ -38,14 +38,14 @@ export default function SinglePartnerPage ({
 
           {data.page.links && (
             <div className='flex mt-4'>
-              <div className='hidden md:block'>
+              <div className='hidden sm:block'>
                 <BorderBox className='px-4 flex justify-between gap-x-6 font-extralight uppercase'>
                   {data.page.links.map((link, index) => (
                     <Link key={index} href={link.url} target='_blank'>{link.title}</Link>
                   ))}
                 </BorderBox>
               </div>
-              <div className='flex md:hidden flex-col gap-y-4'>
+              <div className='sm:hidden flex flex-grow flex-col justify-center gap-y-4'>
                 {data.page.links.map((link, index) => (
                   <BorderBox key={index} className='px-4 py-2 font-euro-technic-extended uppercase text-center'>
                     <Link href={link.url} target='_blank'>{link.title}</Link>
