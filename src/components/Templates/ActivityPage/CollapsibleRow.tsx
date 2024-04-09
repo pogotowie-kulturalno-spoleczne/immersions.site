@@ -23,9 +23,11 @@ export default function CollapsibleRow({ id = '', title, children, initiallyOpen
   useEffect(() => {
     measureContainerHeight()
     window.addEventListener('resize', measureContainerHeight)
+    window.addEventListener('orientationchange', measureContainerHeight)
     screen.orientation.addEventListener('change', measureContainerHeight)
     return () => {
       window.removeEventListener('resize', measureContainerHeight)
+      window.removeEventListener('orientationchange', measureContainerHeight)
       screen.orientation.removeEventListener('change', measureContainerHeight)
     }
   }, [title, children, measureContainerHeight])

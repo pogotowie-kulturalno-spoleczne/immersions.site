@@ -19,9 +19,11 @@ export default function HeaderTitle({ pageTitle }: Props) {
   useEffect(() => {
     measureContainerHeight()
     window.addEventListener('resize', measureContainerHeight)
+    window.addEventListener('orientationchange', measureContainerHeight)
     screen.orientation.addEventListener('change', measureContainerHeight)
     return () => {
       window.removeEventListener('resize', measureContainerHeight)
+      window.removeEventListener('orientationchange', measureContainerHeight)
       screen.orientation.removeEventListener('change', measureContainerHeight)
     }
   }, [pageTitle, measureContainerHeight])
