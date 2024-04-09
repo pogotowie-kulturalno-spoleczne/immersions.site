@@ -37,7 +37,7 @@ export default function PartnerPage ({
                   <div className='flex flex-col gap-y-6 mt-2 mb-4'>
                     <div>
                       <div className='float-left pt-2 pr-3 pb-2'>
-                        <Image src={partner?.logoHover?.asset.url ?? partner?.logo?.asset.url} alt={partner.title} width={200} height={200} className='h-20 w-auto' />
+                        <Image loading='eager' src={partner?.logoHover?.asset.url ?? partner?.logo?.asset.url} alt={partner.title} width={200} height={200} className='h-20 w-auto' />
                       </div>
                       {partner?.introText && hasContent(partner?.introText) && <PortableTextSection content={partner.introText} />}
                     </div>
