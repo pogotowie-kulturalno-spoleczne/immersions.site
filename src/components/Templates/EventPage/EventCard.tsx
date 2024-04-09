@@ -3,6 +3,8 @@ import TextFit from '@/components/Content/TextFit'
 import ActivityBar from '../RecordingPage/RecordingCard/ActivityBar'
 import PageTitle from '@/components/Content/PageTitle'
 import slugify from 'slugify'
+import { hasContent } from '@/components/Content/helpers'
+import PortableTextSection from '@/components/Content/PortableTextSection'
 
 type Props = {
   event: EventDocument
@@ -27,9 +29,7 @@ export default function EventCard({ title, event, className = '' }: Props) {
         <PageTitle size={2} className='text-2xl leading-10'>
           {event.title}
         </PageTitle>
-        {event.content && (
-          <p className='font-light leading-6'>{event.content}</p>
-        )}
+        {event.content && hasContent(event.content) && <PortableTextSection textSize='small' fontWeight='normal' content={event.content} />}
       </div>
       {event.links && (
         <div className='flex flex-col gap-y-6 md:gap-y-4'>

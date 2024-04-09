@@ -4,7 +4,8 @@ import { event } from './documents/event'
 import { page } from './documents/page'
 import { recording } from './documents/recording'
 import { partner } from './documents/partner'
-import blockContent from './objects/blockContent'
+import { blockContent } from './objects/blockContent'
+import textContent from './objects/textContent'
 import { settings } from './singletons/settings'
 import { frontPage } from './singletons/frontPage'
 import { linkWithTitle, link } from './objects/link'
@@ -27,6 +28,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
 
   // Types
   blockContent,
+  textContent,
   linkWithTitle,
   link,
   socialMediaLinks,

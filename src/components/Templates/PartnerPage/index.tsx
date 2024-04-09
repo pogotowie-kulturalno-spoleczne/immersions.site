@@ -38,7 +38,7 @@ export default function PartnerPage ({
                       <div className='float-left pt-2 pr-3 pb-2'>
                         <Image src={partner?.logoHover?.asset.url ?? partner?.logo?.asset.url} alt={partner.title} width={200} height={200} className='h-20 w-auto' />
                       </div>
-                      {partner.introText && <p className='font-extralight'>{partner.introText}</p>}
+                      {partner.introText && <PortableTextSection content={partner.introText} />}
                     </div>
                     <div className='flex justify-between gap-x-4 gap-y-4 md:gap-y-8 flex-col md:flex-row'>
                       {partner.links && (

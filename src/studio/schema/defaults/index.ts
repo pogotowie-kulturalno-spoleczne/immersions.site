@@ -1,13 +1,13 @@
-import slugify from 'slugify';
-import { Rule, defineField } from 'sanity';
-import { validateSlug } from './validation';
+import slugify from 'slugify'
+import { Rule, defineField } from 'sanity'
+import { validateSlug } from './validation'
 
 export const title = (args: any = {}) => defineField({
   name: 'title',
   title: 'Title',
   type: 'string',
   ...args,
-});
+})
 
 export const parentPage = (args: any = {}) => defineField({
   name: 'parentPage',
@@ -15,7 +15,7 @@ export const parentPage = (args: any = {}) => defineField({
   type: 'reference',
   to: [{ type: 'page' }],
   ...args,
-});
+})
 
 export const slug = (args: any = {}) => defineField({
   title: 'Slug',
@@ -28,21 +28,30 @@ export const slug = (args: any = {}) => defineField({
   },
   validation: (Rule: Rule) => Rule.required().custom(validateSlug),
   ...args,
-});
+})
 
+/*
 export const textContent = (args: any = {}) => defineField({
   name: 'content',
   title: 'Content',
   type: 'text',
   ...args,
-});
+})
+*/
+
+export const textContent = (args: any = {}) => defineField({
+  name: 'content',
+  title: 'Content',
+  type: 'textContent',
+  ...args,
+})
 
 export const blockContent = (args: any = {}) => defineField({
   name: 'content',
   title: 'Content',
   type: 'blockContent',
   ...args,
-});
+})
 
 export const seoFields = (args: any = {}) => defineField({
   name: 'seo',
@@ -50,4 +59,4 @@ export const seoFields = (args: any = {}) => defineField({
   description: 'Search Engine Optimization - use these fields to improve your page\'s visibility in search engines.',
   type: 'seo',
   ...args,
-});
+})
