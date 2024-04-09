@@ -1,4 +1,9 @@
 .content {
+
+  >:first-child {
+    @apply mt-0;
+  }
+
   p, ol, ul, img, blockquote {
     @apply my-2;
   }
