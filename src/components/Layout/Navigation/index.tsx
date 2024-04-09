@@ -72,14 +72,14 @@ export default function Navigation({ navigation, pageTitle }: Props) {
                   onClick={() => toggleVideo()} 
                   aria-controls='video' 
                   aria-label={`${isPlaying ? 'Pause video' : 'Play video'}`}
-                  className={`flex flex-row items-center gap-x-2 ${tt['transparent-text-plain-inverse']} p-4 font-inter uppercase`}
+                  className={`flex flex-row items-center gap-x-2 text-offwhite transition-opacity opacity-80 hover:opacity-100 p-4 font-inter uppercase`}
                 >
                   {isPlaying ? (
-                    <PauseIcon className='text-offwhite w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12' />
+                    <PauseIcon className='w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12' />
                   ) : (
-                    <PlayIcon className='text-offwhite w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12' /> 
+                    <PlayIcon className='w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12' /> 
                   )}
-                  <p className='text-left text-sm sm:text-base lg:text-xl text-offwhite uppercase'>Video<br />control</p>
+                  <p className='text-left text-sm sm:text-base lg:text-xl uppercase'>Video<br />control</p>
                 </button>
               </div>
               <div className='flex flex-1 grow'>
