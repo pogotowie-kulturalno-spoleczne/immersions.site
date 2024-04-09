@@ -16,7 +16,7 @@ export default function Footer({ data }: Props) {
       <div className='flex flex-col lg:flex-row justify-between gap-y-12'>
         <div className='flex flex-col gap-y-3'>
           <NextLink href='https://culture.ec.europa.eu/creative-europe' className='-ml-[1px]' target='_blank'>
-            <EuFundLogoHover className='h-14 xl:h-14 mx-auto sm:mx-0 max-w-full' />
+            <EuFundLogoHover className='h-14 xl:h-14 mx-auto sm:mx-0 max-w-full fill-offwhite' />
           </NextLink>
           {data?.fundingNoteLink && (
             <Link link={data.fundingNoteLink} className='block text-center sm:text-left text-lg sm:text-sm font-eina text-offwhite underline hover:no-underline -ml-[1px]' />

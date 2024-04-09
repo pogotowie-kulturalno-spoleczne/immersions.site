@@ -18,7 +18,7 @@ const config: Config = {
     },
     extend: {
       colors: {
-        offwhite: '#eed7c6',
+        offwhite: 'var(--primary-color)',
       },
       fontFamily: {
         eina: ['var(--font-eina)'],
