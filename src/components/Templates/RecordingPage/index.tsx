@@ -14,7 +14,6 @@ export default function RecordingPage ({
 }) {
   const setPageTitle = usePageStore((state) => state.setPageTitle)
   useEffect(() => setPageTitle(data.page.title ?? 'Recordings'), [data.page.title, setPageTitle])
-  data.recordings = []
   return (
     <Main className='mt-14 mb-20'>
       <Section>
