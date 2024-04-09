@@ -23,7 +23,11 @@ export default function CollapsibleRow({ id = '', title, children, initiallyOpen
   useEffect(() => {
     measureContainerHeight()
     window.addEventListener('resize', measureContainerHeight)
-    return () => window.removeEventListener('resize', measureContainerHeight)
+    screen.orientation.addEventListener('change', measureContainerHeight)
+    return () => {
+      window.removeEventListener('resize', measureContainerHeight)
+      screen.orientation.removeEventListener('change', measureContainerHeight)
+    }
   }, [title, children, measureContainerHeight])
   const identifier = useMemo(() => `${id}-${slugify(title, { lower: true })}`, [id, title])
   return (

@@ -19,7 +19,11 @@ export default function HeaderTitle({ pageTitle }: Props) {
   useEffect(() => {
     measureContainerHeight()
     window.addEventListener('resize', measureContainerHeight)
-    return () => window.removeEventListener('resize', measureContainerHeight)
+    screen.orientation.addEventListener('change', measureContainerHeight)
+    return () => {
+      window.removeEventListener('resize', measureContainerHeight)
+      screen.orientation.removeEventListener('change', measureContainerHeight)
+    }
   }, [pageTitle, measureContainerHeight])
   return (
     <div ref={containerRef} style={{ maxHeight: pageTitle ? `${containerHeight}px` : '0'}} className={`${pageTitle ? 'opacity-100': 'opacity-0'} sm:pr-[2px] overflow-hidden duration-300 ease-in-out transition-all`}>

@@ -96,7 +96,11 @@ const TextFit = ({
   useEffect(() => {
     adjustFontSize()
     window.addEventListener('resize', adjustFontSize)
-    return () => window.removeEventListener('resize', adjustFontSize)
+    screen.orientation.addEventListener('change', adjustFontSize)
+    return () => {
+      window.removeEventListener('resize', adjustFontSize) 
+      screen.orientation.removeEventListener('change', adjustFontSize)
+    }
   }, [text, adjustFontSize])
 
   return (
