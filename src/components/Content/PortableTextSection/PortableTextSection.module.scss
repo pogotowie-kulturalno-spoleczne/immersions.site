@@ -1,9 +1,9 @@
 .content {
   p, ol, ul, img, blockquote {
-    @apply my-4;
+    @apply my-2;
   }
   p:empty {
-    @apply min-h-8 my-0;
+    @apply min-h-6 my-0;
   }
 
   h1, h2, h3, h4, h5, h6 {

@@ -6,6 +6,7 @@ import Main from '@/components/Layout/Section/Main';
 import CollapsibleRow from './CollapsibleRow';
 import { usePageStore } from '@/data/store';
 import { useEffect } from 'react';
+import { hasContent } from '@/components/Content/helpers';
 
 type Props = {
   data: ActivityPage
@@ -23,7 +24,7 @@ export default function ActivityPage ({ data }: Props) {
             <div className='flex flex-col'>
               {data.activities.map((activity, index) => (
                 <CollapsibleRow key={index} id={index} title={activity.title}>
-                  {activity.content}
+                  {activity.content && hasContent(activity.content) && <PortableTextSection textSize='small' fontWeight='normal' content={activity.content} />}
                 </CollapsibleRow>
               ))}
             </div>

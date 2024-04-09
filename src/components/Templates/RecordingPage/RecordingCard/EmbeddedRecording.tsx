@@ -1,5 +1,7 @@
+import { hasContent } from '@/components/Content/helpers'
 import ActivityBar from './ActivityBar'
 import PageTitle from '@/components/Content/PageTitle'
+import PortableTextSection from '@/components/Content/PortableTextSection'
 
 type Props = {
   recording: RecordingDocument
@@ -19,9 +21,7 @@ export default function EmbeddedRecording({ recording }: Props) {
           {recording.title}
         </PageTitle>
       )}
-      {recording.content && (
-        <p>{recording.content}</p>
-      )}
+      {recording.content && hasContent(recording.content) && <PortableTextSection textSize='small' fontWeight='normal' content={recording.content} />}
     </article>
   )
 }

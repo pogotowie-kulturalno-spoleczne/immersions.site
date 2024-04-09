@@ -1,8 +1,9 @@
 import Link from '@/components/Content/Link'
-import { decodeSanityAsset, ionify } from '@/components/Content/helpers'
+import { decodeSanityAsset, hasContent, ionify } from '@/components/Content/helpers'
 import Image from 'next/image'
 import ActivityBar from './ActivityBar'
 import PageTitle from '@/components/Content/PageTitle'
+import PortableTextSection from '@/components/Content/PortableTextSection'
 
 type Props = {
   recording: RecordingDocument
@@ -33,9 +34,7 @@ export default function RecordingWithImage({ recording }: Props) {
                 {recording.title}
               </PageTitle>
             )}
-            {recording.content && (
-              <p>{recording.content}</p>
-            )}
+            {recording.content && hasContent(recording.content) && <PortableTextSection textSize='small' fontWeight='normal' content={recording.content} />}
           </div>
 
           {recording.link && (

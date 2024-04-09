@@ -32,7 +32,7 @@ export default function SinglePartnerPage ({
             <div className='float-left pt-2 pr-3 pb-2'>
               <Image src={data?.page.logoHover?.asset.url ?? data.page?.logo?.asset.url} alt={data.page.title} width={200} height={200} className='h-32 w-auto' />
             </div>
-            {data.page.introText && <p className='font-extralight'>{data.page.introText}</p>}
+            {data.page?.introText && <PortableTextSection fontWeight='thin' content={data.page.introText} />}
           </div>
           {data.page?.content && <PortableTextSection content={data.page.content} />}
 

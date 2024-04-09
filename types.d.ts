@@ -177,7 +177,7 @@ declare global {
     slug: Slug
     logo: ImageReference
     logoHover: ImageReference
-    introText: string
+    introText: TypedObject
     content: TypedObject
     url: string
     seo: Seo
@@ -210,7 +210,7 @@ declare global {
   // ACTIVITY PAGE
   type ActivityDocument = {
     title: string
-    content?: string
+    content?: TypedObject
   } & DocumentMeta<'activity'>
 
   type ActivityPageDocument = {
@@ -227,7 +227,7 @@ declare global {
   // EVENT PAGE
   type EventDocument = {
     title: string
-    content?: string
+    content?: TypedObject
     date?: string
     activity?: ActivityDocument
     linkTitle?: string
@@ -249,7 +249,7 @@ declare global {
   // RECORDING PAGE
   type RecordingDocument = {
     title: string
-    content: string
+    content: TypedObject
     type: 'imageWithLink' | 'embedHtml'
     embedHtml?: string
     image?: ImageReference
