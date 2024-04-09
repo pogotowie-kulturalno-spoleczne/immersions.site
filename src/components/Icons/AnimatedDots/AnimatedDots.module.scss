@@ -16,6 +16,6 @@
 
 @keyframes example {
   0% {background-color: transparent;}
-  50% {background-color: rgba($color: #fff, $alpha: .8);}
+  50% {background-color: var(--primary-color);}
   100% {background-color: transparent;}
 }
