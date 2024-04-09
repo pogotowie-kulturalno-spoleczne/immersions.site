@@ -34,7 +34,7 @@ export default function SinglePartnerPage ({
             </div>
             {data.page.introText && <p className='font-extralight'>{data.page.introText}</p>}
           </div>
-          {data.page.content && <PortableTextSection content={data.page.content} />}
+          {data.page?.content && <PortableTextSection content={data.page.content} />}
 
           {data.page.links && (
             <div className='flex mt-4'>

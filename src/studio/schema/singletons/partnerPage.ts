@@ -15,6 +15,16 @@ export const partnerPage = defineType({
       description: 'This content will be displayed above the partner list.',
       group: 'content',
     }),
+    defineField({
+      name: 'partners',
+      title: 'Partners',
+      type: 'array',
+      of: [{
+        type: 'reference',
+        to: [{ type: 'partner' }],
+      }],
+      group: 'content',
+    }),
     seoFields({ group: 'seo' })
   ],
 })

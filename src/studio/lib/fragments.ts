@@ -113,7 +113,13 @@ export const strategicPartnerItem = groq`
 export const eventPageItem = singleTonPage
 export const activityPageItem = singleTonPage
 export const recordingPageItem = singleTonPage
-export const partnerPageItem = singleTonPage
+export const partnerPageItem = groq`
+  ${singleTonPage}
+  partners[]->{
+    ${partnerItem}
+  },
+`
+
 export const singlePartnerPageItem = groq`
   ${partnerItem}
   ${pageMeta}

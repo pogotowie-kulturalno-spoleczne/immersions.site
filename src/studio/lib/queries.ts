@@ -69,7 +69,6 @@ export const eventPageQuery = groq`{
 
 export const partnerPageQuery = groq`{
   'page': ${partnerPageBaseQuery} { ${partnerPageItem} },
-  'partners': *[_type == 'partner'] { ${partnerItem} },
   ${globalData}
 }`
 

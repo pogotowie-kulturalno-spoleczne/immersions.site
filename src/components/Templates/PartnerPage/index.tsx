@@ -28,10 +28,10 @@ export default function PartnerPage ({
     <Main className='mt-14 mb-20'>
       <Section>
         <div className='mx-auto max-w-3xl flex flex-col gap-y-12 text-offwhite'>
-          {data.page.content && <PortableTextSection content={data.page.content} />}
-          {(data.partners && data.partners.length > 0) && (
+          {data.page?.content && <PortableTextSection content={data.page.content} />}
+          {(data.page.partners && data.page.partners.length > 0) && (
             <div className='flex flex-col'>
-              {data.partners.map((partner, index) => (
+              {data.page.partners.map((partner, index) => (
                 <CollapsibleRow key={index} id={index} title={partner.title}>
                   <div className='flex flex-col gap-y-6 mt-2 mb-4'>
                     <div>

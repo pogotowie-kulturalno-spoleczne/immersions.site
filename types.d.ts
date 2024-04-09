@@ -193,11 +193,11 @@ declare global {
     title: string
     content: TypedObject
     seo: Seo
+    partners: SinglePartnerDocument[]
   } & DocumentMeta<'partnerPage'>
 
   type PartnerPage = {
     page: PartnerPageDocument
-    partners: SinglePartnerDocument[]
   } & GlobalData
 
   type StrategicPartner = {

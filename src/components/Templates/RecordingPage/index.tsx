@@ -13,12 +13,12 @@ export default function RecordingPage ({
   data: RecordingPage
 }) {
   const setPageTitle = usePageStore((state) => state.setPageTitle)
-  useEffect(() => setPageTitle(data.page.title ?? 'Recordings'), [data.page.title, setPageTitle])
+  useEffect(() => setPageTitle(data.page?.title ?? 'Recordings'), [data.page?.title, setPageTitle])
   return (
     <Main className='mt-14 mb-20'>
       <Section>
         <div className='mx-auto max-w-2xl flex flex-col gap-y-12'>
-          {data.page.content && <PortableTextSection content={data.page.content} />}
+          {data.page?.content && <PortableTextSection content={data.page.content} />}
           {(data.recordings && data.recordings.length > 0) && (
             <div className='flex flex-col gap-y-10'>
               {data.recordings.map((recording, index) => (
