@@ -24,6 +24,7 @@ const config: Config = {
         eina: ['var(--font-eina)'],
         arial: ['var(--font-arial)'],
         'euro-technic-extended': ['var(--font-euro-technic-extended)'],
+        inter: ['var(--font-inter)'],
       },
       fontSize: {
         '10xl': '9rem',
