@@ -88,7 +88,7 @@ declare global {
   type InlineLink = {
     blank: boolean
     href: string
-    alignCenter: boolean
+    align: 'left' | 'center' | 'right'
     buttonStyle: boolean
   }
 

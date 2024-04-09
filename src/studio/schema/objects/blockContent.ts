@@ -44,12 +44,19 @@ export default defineType({
                 type: 'boolean'
               },
               {
-                title: 'Align center?',
-                name: 'alignCenter',
-                type: 'boolean'
+                title: 'Align',
+                name: 'align',
+                type: 'string',
+                options: {
+                  layout: 'radio',
+                  list: ['left', 'center', 'right'],
+                  direction: 'horizontal'
+                },
+                initialValue: 'left'
               },
               {
                 title: 'Button style?',
+                description: 'If checked, the link will be styled as a button.',
                 name: 'buttonStyle',
                 type: 'boolean'
               }

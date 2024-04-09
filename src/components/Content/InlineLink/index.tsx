@@ -6,19 +6,19 @@ type Props = {
 }
 
 export default function InlineLink({ children, value }: Props) {
-  const { alignCenter } = value
+  const { align } = value
   return (
     <>
-      {alignCenter ? (
-        <span className='flex justify-center'>
+      {(!align || align == 'left') ? (
+        <InnerLink {...value}>
+          {children}
+        </InnerLink>
+      ) : (
+        <span className={`flex ${align === 'right' ? 'justify-end' : 'justify-center'}`}>
           <InnerLink {...value}>
             {children}
           </InnerLink>
         </span>
-      ) : (
-        <InnerLink {...value}>
-          {children}
-        </InnerLink>
       )}
     </>
   )
