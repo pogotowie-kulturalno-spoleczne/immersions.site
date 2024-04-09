@@ -1,5 +1,5 @@
 /** @type {import('next-sitemap').IConfig} */
-const url = process.env.SITE_URL || 'https://example.com'
+const url = process.env.NEXT_PUBLIC_PRODUCTION_URL || 'https://www.immersions.site'
 module.exports = {
   siteUrl: url,
   generateRobotsTxt: true, // (optional)
