@@ -46,7 +46,7 @@ export const event = defineType({
               name: 'url',
               title: 'URL',
               type: 'url',
-              validation: Rule => Rule.required(),
+              description: 'If empty, the link will display "Coming soon" when clicked or hovered over.'
             }),
           ]
         })
