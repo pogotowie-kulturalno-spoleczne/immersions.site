@@ -30,15 +30,6 @@ export const slug = (args: any = {}) => defineField({
   ...args,
 })
 
-/*
-export const textContent = (args: any = {}) => defineField({
-  name: 'content',
-  title: 'Content',
-  type: 'text',
-  ...args,
-})
-*/
-
 export const textContent = (args: any = {}) => defineField({
   name: 'content',
   title: 'Content',
