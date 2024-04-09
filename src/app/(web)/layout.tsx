@@ -12,7 +12,7 @@ export default function Layout({
   children: React.ReactNode
 }) {
   return (
-    <body className={`${EuroTechnicExtended.variable} ${Eina.variable} ${Inter.className}`}>
+    <body className={`${EuroTechnicExtended.variable} ${Eina.variable} ${Inter.className} bg-zinc-800`}>
       <ScrollToTop />
       <script dangerouslySetInnerHTML={{__html: `document.body.classList.add('no-transition');`}}></script>
       {draftMode().isEnabled && <PreviewBanner />}
