@@ -6,6 +6,7 @@ import slugify from 'slugify'
 import { hasContent } from '@/components/Content/helpers'
 import PortableTextSection from '@/components/Content/PortableTextSection'
 import ClickTip from '@/components/ClickTip'
+import { Fragment } from 'react'
 
 type Props = {
   event: EventDocument
@@ -41,9 +42,9 @@ export default function EventCard({ title, event, className = '' }: Props) {
           )}
           <div className='flex gap-y-6 gap-x-4 flex-col md:flex-row'>
             {event.links.map((link, number) => (
-              <>
+              <Fragment key={`${number}-slugify(link.title)`}>
                 {link?.url ? (
-                  <a href={link.url} target='_blank' key={`${number}-slugify(link.title)`}>
+                  <a href={link.url} target='_blank'>
                     <BorderBox className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase text-offwhite hover:bg-offwhite hover:text-zinc-800'>
                       {link.title}
                     </BorderBox>
@@ -55,7 +56,7 @@ export default function EventCard({ title, event, className = '' }: Props) {
                     </BorderBox>
                   </ClickTip>
                 )}
-              </>
+              </Fragment>
             ))}
           </div>
         </div>
