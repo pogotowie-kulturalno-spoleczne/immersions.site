@@ -1,5 +1,5 @@
-import { defineField, defineType } from 'sanity'
-import { seoFields, title } from '../defaults'
+import { defineType } from 'sanity'
+import { blockContent, seoFields, title } from '../defaults'
 
 export const recordingPage = defineType({
   name: 'recordingPage',
@@ -11,12 +11,9 @@ export const recordingPage = defineType({
   ],
   fields: [
     title({ group: 'content' }),
-    defineField({
-      name: 'content',
-      title: 'Content',
-      description: 'This content will be displayed above the recordings list.',
-      type: 'blockContent',
+    blockContent({
       group: 'content',
+      description: 'This content will be displayed above the recordings list.',
     }),
     seoFields({ group: 'seo' })
   ],

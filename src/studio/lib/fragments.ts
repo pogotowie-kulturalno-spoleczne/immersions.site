@@ -16,10 +16,19 @@ const seoFields = groq`
   },
 `
 
+const content = groq`
+  content[] { 
+    ...,
+    _type == 'image' => {
+      asset->,
+    }
+  },
+`
+
 export const page = groq`
   title,
   slug,
-  content,
+  ${content}
   seo {
     ${seoFields}
   },
@@ -53,7 +62,7 @@ export const newsletterSettings = groq`
 
 export const frontPage = groq`
   title,
-  content,
+  ${content}
   ctaLink {
     ${link}
   },
@@ -67,7 +76,7 @@ export const frontPage = groq`
 
 export const singleTonPage = groq`
   title,
-  content,
+  ${content}
   seo {
     ${seoFields}
   },
@@ -85,7 +94,7 @@ export const partnerItem = groq`
     asset->,
   },
   introText,
-  content,
+  ${content}
   url,
   links,
 `

@@ -1,5 +1,5 @@
 import { defineField, defineType } from 'sanity'
-import { seoFields, title } from '../defaults'
+import { blockContent, seoFields, title } from '../defaults'
 
 export const eventPage = defineType({
   name: 'eventPage',
@@ -11,11 +11,8 @@ export const eventPage = defineType({
   ],
   fields: [
     title({ group: 'content' }),
-    defineField({
-      name: 'content',
-      title: 'Content',
+    blockContent({
       description: 'This content will be displayed above the event list.',
-      type: 'blockContent',
       group: 'content',
     }),
     seoFields({ group: 'seo' })

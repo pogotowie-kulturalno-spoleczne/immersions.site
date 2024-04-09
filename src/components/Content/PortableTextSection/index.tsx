@@ -1,4 +1,4 @@
-import { PortableText, PortableTextComponents } from '@portabletext/react'
+import { PortableText, PortableTextComponents, PortableTextMarkComponent } from '@portabletext/react'
 import { TypedObject } from '@portabletext/types'
 import styles from './PortableTextSection.module.scss'
 import { useMemo } from 'react'
@@ -17,15 +17,7 @@ const PortableTextSection = ({ content, className = '' }: Props) => {
         image: Image
       },
       marks: {
-        link: InlineLink
-        /*link: ({value, children}) => {
-          // Read https://css-tricks.com/use-target_blank/
-          const { blank, href, alignCenter, buttonStyle } = value
-          console.log('value', value)
-          return blank ?
-            <a href={href} target="_blank" rel="noopener">{children}</a>
-            : <a href={href}>{children}</a>
-        }*/
+        link: InlineLink as PortableTextMarkComponent<any> | undefined
       }
     };
   }, []);
