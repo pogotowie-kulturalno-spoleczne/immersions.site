@@ -1,15 +1,14 @@
 'use client'
 
 import tt from '@/app/styling/TransparentText.module.scss'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import CrossIcon from '../../Icons/CrossIcon'
 import { defaultGutterClass } from '../../constants'
 import { usePathname } from 'next/navigation'
-import PlayIcon from '../../Icons/PlayIcon'
-import PauseIcon from '../../Icons/PauseIcon'
-import Cookies from 'js-cookie'
+
 import NavigationItem from './NavigationItem'
 import HeaderTitle from './HeaderTitle'
+import VideoControl from './VideoControl'
 
 type Props = {
   navigation: SanityNavigationItem[]
@@ -20,34 +19,11 @@ export default function Navigation({ navigation, pageTitle }: Props) {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
   const [allOtherDisabled, setAllOtherDisabled] = useState<boolean>(false)
-  const [isPlaying, setIsPlaying] = useState<boolean>(false)
-
-  useEffect(() => {
-    const video = document.querySelector('video')
-    if (video) {
-      video.addEventListener('play', () => setIsPlaying(true))
-      video.addEventListener('pause', () => setIsPlaying(false))
-      setIsPlaying(!video.paused)
-    }
-  }, [])
 
   useEffect(() => {
     setAllOtherDisabled(false)
     setMenuOpen(false) // Close menu on navigation
   }, [pathname])
-
-  const toggleVideo = useCallback(() => {
-    const video = document.querySelector('video')
-    if (video) {
-      if (video.paused) {
-        video.play()
-        Cookies.set('shouldAutoPlay', 'true')
-      } else {
-        video.pause()
-        Cookies.set('shouldAutoPlay', 'false')
-      }
-    }
-  }, [])
   return (
     <>
       <div className={`${menuOpen ? 'opacity-0' : ''} transition-all text-right`}>
@@ -68,19 +44,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
           
             <div className='flex flex-row gap-x-4 justify-between items-center'>
               <div>
-                <button 
-                  onClick={() => toggleVideo()} 
-                  aria-controls='video' 
-                  aria-label={`${isPlaying ? 'Pause video' : 'Play video'}`}
-                  className={`flex flex-row items-center gap-x-2 text-offwhite transition-opacity opacity-80 hover:opacity-100 p-4 font-inter uppercase`}
-                >
-                  {isPlaying ? (
-                    <PauseIcon className='w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12' />
-                  ) : (
-                    <PlayIcon className='w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12' /> 
-                  )}
-                  <p className='text-left text-sm sm:text-base lg:text-xl uppercase'>Video<br />control</p>
-                </button>
+                <VideoControl />
               </div>
               <div className='flex flex-1 grow'>
                 <button onClick={() => setMenuOpen(false)} aria-controls='menu-container' aria-label='Close menu' className={`${tt['transparent-text']} font-euro-technic-extended uppercase pr-4 xs:pr-6 sm:pr-8 text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl ml-auto`}>

@@ -2,7 +2,7 @@
 import { usePageStore } from '@/data/store'
 import Navigation from '../Navigation'
 import Link from 'next/link'
-import ImmersionsLogo from '@/components/Logo/ImmersionsLogo'
+import ImmersionsLogoHover from '@/components/Logo/ImmersionsLogo/Hover'
 
 type Props = {
   className?: string
@@ -16,7 +16,7 @@ export default function Header({ className = '', navigation, title }: Props) {
   return (
     <div className={`${className} flex justify-between items-center`}>
       <Link href='/' className={`${resolvedTitle ? 'mb-8' : ''}`}>
-        <ImmersionsLogo className={`w-28 xxs:w-32 xs:w-52 sm:w-64 lg:w-72 fill-offwhite hover:fill-white transition-fill`} />
+        <ImmersionsLogoHover className={`w-28 xxs:w-32 xs:w-52 sm:w-64 lg:w-72`} />
       </Link>
       <Navigation pageTitle={resolvedTitle} navigation={navigation} />
     </div>
