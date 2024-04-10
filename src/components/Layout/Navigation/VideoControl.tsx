@@ -5,7 +5,11 @@ import PauseIcon from '../../Icons/PauseIcon'
 import { useCallback, useEffect, useState } from 'react'
 import Cookies from 'js-cookie'
 
-export default function VideoControl() {
+type Props = {
+  isTabable?: boolean
+}
+
+export default function VideoControl({ isTabable = true }: Props) {
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
 
   useEffect(() => {
@@ -32,6 +36,7 @@ export default function VideoControl() {
   return (
     <button 
       onClick={() => toggleVideo()} 
+      tabIndex={isTabable ? 0 : -1}
       aria-controls='video' 
       aria-label={`${isPlaying ? 'Pause video' : 'Play video'}`}
       className={`flex flex-row items-center gap-x-2 text-offwhite transition-opacity opacity-80 hover:opacity-100 p-4 font-inter uppercase`}

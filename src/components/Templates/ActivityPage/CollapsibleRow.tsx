@@ -1,4 +1,5 @@
 import PageTitle from '@/components/Content/PageTitle'
+import SlidedownContent from '@/components/Content/SlidedownContent'
 import PlusMinusIcon from '@/components/Icons/PlusMinusIcon'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import slugify from 'slugify'
@@ -13,24 +14,6 @@ type Props = {
 export default function CollapsibleRow({ id = '', title, children, initiallyOpen = false }: Props) {
   const [open, setOpen] = useState<boolean>(initiallyOpen)
   const heightMargin = 50;
-  const containerRef = useRef<HTMLDivElement>(null)
-  const [containerHeight, setContainerHeight] = useState<number>(0)
-  const measureContainerHeight = useCallback(() => {
-    if (containerRef.current) {
-      setContainerHeight(containerRef.current.scrollHeight)
-    }
-  }, [])
-  useEffect(() => {
-    measureContainerHeight()
-    window.addEventListener('resize', measureContainerHeight)
-    window.addEventListener('orientationchange', measureContainerHeight)
-    screen.orientation.addEventListener('change', measureContainerHeight)
-    return () => {
-      window.removeEventListener('resize', measureContainerHeight)
-      window.removeEventListener('orientationchange', measureContainerHeight)
-      screen.orientation.removeEventListener('change', measureContainerHeight)
-    }
-  }, [title, children, measureContainerHeight])
   const identifier = useMemo(() => `${id}-${slugify(title, { lower: true })}`, [id, title])
   return (
     <>
@@ -44,9 +27,9 @@ export default function CollapsibleRow({ id = '', title, children, initiallyOpen
             {title}
           </PageTitle>
         </button>
-        <div id={identifier} ref={containerRef} style={{ maxHeight: open ? `${containerHeight + heightMargin}px` : '0'}} className={`${open ? 'opacity-100' : 'opacity-0'} overflow-hidden font-light transition-all pl-10 sm:pl-16 text-offwhite`}>
-          <div className='mb-2'>{children}</div>
-        </div>
+        <SlidedownContent id={identifier} open={open} heightMargin={heightMargin}>
+          <div className='mb-2 font-light pl-10 sm:pl-16 text-offwhite'>{children}</div>
+        </SlidedownContent>
       </div>
     </>
   )

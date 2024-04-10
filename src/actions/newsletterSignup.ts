@@ -1,4 +1,5 @@
 'use server'
+
 import { getClient } from '@/lib/mailchimp'
 import { z } from 'zod'
 
@@ -6,7 +7,7 @@ const schema = z.object({
   email: z.string().email(),
 })
 
-export const newsletterSignup = async (prevState: any, formData: FormData) => {  
+export const newsletterSignup = async (formData: FormData) => {  
   const email = formData.get('email')
 
   const validatedFields = schema.safeParse({

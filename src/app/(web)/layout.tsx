@@ -5,6 +5,7 @@ import Inter from '@/fonts/Inter'
 import PreviewBanner from '@/components/Layout/PreviewBanner'
 import { draftMode } from 'next/headers'
 import ScrollToTop from '@/components/ScrollToTop'
+import SkipToMainContent from '@/components/SkipToMainContent'
 
 export default function Layout({
   children, // will be a page or nested layout
@@ -13,6 +14,7 @@ export default function Layout({
 }) {
   return (
     <body className={`${EuroTechnicExtended.variable} ${Eina.variable} ${Inter.className} bg-zinc-800`}>
+      <SkipToMainContent />
       <ScrollToTop />
       <script dangerouslySetInnerHTML={{__html: `document.body.classList.add('no-transition');`}}></script>
       {draftMode().isEnabled && <PreviewBanner />}

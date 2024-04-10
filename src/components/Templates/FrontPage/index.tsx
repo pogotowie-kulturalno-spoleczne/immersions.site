@@ -31,16 +31,16 @@ export default function FrontPage({
         <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-16 sm:gap-y-32 gap-x-12 justify-center'>
           <HeaderTextWithSymbol data={data} />
         </div>
-        <div className={`frontPageGrid-aboveTheFold flex flex-col lg:flex-row items-center ${data.page.newsletterSignupActive ? 'justify-between' : 'justify-center'}`}>
+        <div className={`frontPageGrid-aboveTheFold flex flex-col-reverse items-stretch sm:flex-col lg:flex-row items-center ${data.page.newsletterSignupActive ? 'justify-between' : 'justify-center'}`}>
           {data.page.newsletterSignupActive ? (
             <>
-              <div className='flex-1 hidden lg:flex'></div>
-              <div className='flex-1 flex justify-center items-center'>
-                <ScrollBelowFold className='px-8 pointer-events-auto' />
+              <div className='lg:w-[45%] hidden lg:flex'></div>
+              <div className='lg:w-[10%] flex justify-center items-center'>
+                <ScrollBelowFold className='pt-6 pb-6 xs:pb-10 sm:py-0 px-8 pointer-events-auto' />
               </div>
               <NewsletterSignup 
-                privacyPolicyLink={data.page.newsletterSignupPrivacyPolicyLink} 
-                className='pointer-events-auto lg:flex-1 w-full xs:w-auto place-self-end py-6 sm:pb-12 lg:pt-0 lg:pb-12'
+                privacyPolicyLink={data.page.newsletterSignupPrivacyPolicyLink}
+                className='pointer-events-auto lg:w-[45] flex-1 flex items-center justify-center sm:items-end sm:justify-end' 
               />
             </>
           ) : (
