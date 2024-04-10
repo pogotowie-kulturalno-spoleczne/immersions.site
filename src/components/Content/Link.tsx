@@ -3,6 +3,7 @@ import { resolveLinkHref, resolveLinkTitle } from './helpers'
 
 type Props = {
   link: Link | LinkWithTitle,
+  isTabable?: boolean
   title?: string | false
   className?: string
   children?: React.ReactNode | false
@@ -18,12 +19,12 @@ const resolveTitle = (children: React.ReactNode | false, title: string | false, 
   return resolveLinkTitle(link)
 }
 
-export default function Link({ children = false, link, className = '', title = false }: Props) {
+export default function Link({ children = false, link, isTabable = true, className = '', title = false }: Props) {
   const { absolute } = resolveLinkHref(link)
   return (
     <>
       {link && (
-        <NextLink className={className} href={absolute} target={link?.targetBlank ? '_blank' : '_self'}>
+        <NextLink tabIndex={isTabable ? 0 : -1} className={className} href={absolute} target={link?.targetBlank ? '_blank' : '_self'}>
           {resolveTitle(children, title, link)}
         </NextLink>
       )}

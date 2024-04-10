@@ -137,7 +137,7 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
           <SlidedownContent className='w-full' open={hasFocus && !success}>
             <div className='mt-2 font-eina text-xs sm:text-sm text-offwhite'>
               Subscribe to our newsletter for events updates and our latest LIVE/DJ recordings. Unsubscribe any time. For further details review our{' '}
-              <ImmersionsLink link={privacyPolicyLink} className={`underline hover:no-underline`}>
+              <ImmersionsLink isTabable={hasFocus && !success} link={privacyPolicyLink} className={`underline hover:no-underline`}>
                 privacy policy
               </ImmersionsLink>.
             </div>
