@@ -12,7 +12,7 @@ export default function TextSection({ page }: Props) {
   return (
     <>
       {(hasContent(page.content) || page.ctaLink) && (
-        <Section>
+        <Section className='snap-start snap-always min-h-screen flex items-center'>
           <div className='mx-auto max-w-2xl text-center flex flex-col gap-y-6'>
             {hasContent(page.content) && (
               <PortableTextSection className='text-xl' content={page.content} />

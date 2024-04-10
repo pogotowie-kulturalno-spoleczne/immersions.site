@@ -9,7 +9,7 @@ export default function UpcomingEvent({ event }: Props) {
   return (
     <>
       {event && (
-        <Section>
+        <Section className='snap-start snap-always min-h-screen flex items-center'>
           <EventCard className='mx-auto max-w-2xl' title='Upcoming event' event={event} />
         </Section>
       )}

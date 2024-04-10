@@ -5,7 +5,7 @@ export default async function Layout({
 }) {
   return (
     <>
-      <div className='relative z-10 pointer-events-none'>
+      <div className='relative z-10 pointer-events-none snap-y snap-mandatory h-screen overflow-auto'>
         {children}
       </div>
     </>
