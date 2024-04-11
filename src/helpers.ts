@@ -58,6 +58,7 @@ export const generateOpenGraphMetadata = (seo: Seo, globalSeo?: GlobalSeo, title
 export const generatePageMetadata = (data: AllPageTypes, fallbackTitle?: string) => {
   const title = buildTitle(data.page.title ?? fallbackTitle ?? '')  
   return {
+    robots: generateRobots(data.page.seo, data.settings?.seo),
     title,
     description: '',
     openGraph: generateOpenGraphMetadata(data.page.seo, data.settings?.seo),
