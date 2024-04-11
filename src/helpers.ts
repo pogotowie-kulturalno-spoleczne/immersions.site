@@ -16,16 +16,25 @@ export const scrollBelowFold = (e: React.MouseEvent<HTMLElement>) => {
   }
 }
 
-
-
 export const scrollIntoView = (selector: HTMLElement, block: 'start' | 'center' | 'end' | 'nearest' = 'start') => {
   if (selector) {
     selector.scrollIntoView({ behavior: 'smooth', block })
   }
 }
 
+const generateRobots = (pageSeo: Seo, globalSeo: GlobalSeo): Robots => {
+  if (globalSeo?.indexSite === false) {
+    return { index: false, follow: false }
+  }
+  if (pageSeo?.indexPage === false) {
+    return { index: false, follow: false }
+  }
+  return { index: true, follow: true }
+}
+
 export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
   return {
+    robots: generateRobots(data.page.seo, data.settings?.seo),
     title: `${defaultTitle} ${titleDelimiter} ${defaultDescription}`,
     description: defaultDescription,
     openGraph: generateOpenGraphMetadata(data.page.seo, data.settings?.seo, defaultTitle)
@@ -38,11 +47,11 @@ export const generateNotFoundMetadata = (subjectName?: string): Metadata => {
   }
 }
 
-export const generateOpenGraphMetadata = (seo: Seo, fallbackSeo?: Seo, title?: string): OpenGraph => {
+export const generateOpenGraphMetadata = (seo: Seo, globalSeo?: GlobalSeo, title?: string): OpenGraph => {
   return {
-    title: seo?.metaTitle ?? title ?? fallbackSeo?.metaTitle,
-    description: seo?.metaDescription ?? fallbackSeo?.metaDescription,
-    images: [ seo?.openGraphImage?.asset.url ?? fallbackSeo?.openGraphImage?.asset.url ],
+    title: seo?.metaTitle ?? title ?? globalSeo?.metaTitle,
+    description: seo?.metaDescription ?? globalSeo?.metaDescription,
+    images: [ seo?.openGraphImage?.asset.url ?? globalSeo?.openGraphImage?.asset.url ],
   }
 }
 

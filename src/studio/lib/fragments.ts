@@ -8,11 +8,25 @@ export const pageMeta = groq`
   _createdAt,
 `
 
-const seoFields = groq`
+const seoBaseFields = groq`
   metaTitle,
   metaDescription,
   openGraphImage {
     asset->,
+  },
+`
+
+const seoFields = groq`
+  ${seoBaseFields}
+  indexPage,
+`
+
+const globalSeoFields = groq`
+  'seo': {
+    indexSite,
+    ...seo {
+      ${seoBaseFields}
+    }
   },
 `
 
@@ -203,9 +217,7 @@ export const layoutData = groq`
 
 export const settings = groq`
   'menuItems': ${navigationItems}
-  seo {
-    ${seoFields}
-  },
+  ${globalSeoFields}
   ${footerItems}
   ${mailchimpConfig}
 `

@@ -14,7 +14,7 @@ import { activityPage } from './singletons/activityPage'
 import { eventPage } from './singletons/eventPage'
 import { recordingPage } from './singletons/recordingPage'
 import { partnerPage } from './singletons/partnerPage'
-import seo from './objects/seo'
+import { seo, seoBase } from './objects/seo'
 import menuItem from './objects/menuItem'
 import mailchimpConfig from './objects/mailchimpConfig'
 import strategicPartner from './objects/strategicPartner'
@@ -23,6 +23,7 @@ import logoHeader from './objects/logoHeader'
 export const schemaTypes: SchemaTypeDefinition[] = [
   // Objects
   seo,
+  seoBase,
   menuItem,
   mailchimpConfig,
   strategicPartner,

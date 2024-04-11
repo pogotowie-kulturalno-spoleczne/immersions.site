@@ -71,9 +71,16 @@ export const settings = defineType({
       group: 'footer',
     }),
     defineField({
+      name: 'indexSite',
+      title: 'Index site',
+      description: 'Whether the site should be indexed by search engines.',
+      type: 'boolean',
+      group: 'seo',
+    }),
+    defineField({
       name: 'seo',
       title: 'SEO',
-      type: 'seo',
+      type: 'seoBase',
       description: 'Fallback SEO settings. This information will be used if no other SEO-data is specified for a page.',
       group: 'seo',
     }),

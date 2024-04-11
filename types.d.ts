@@ -59,16 +59,30 @@ declare global {
     }
     */
   }
+  
+  type ActivityAttributes = {
+    date?: string
+    activity?: ActivityDocument
+  }
 
-  type Seo = {
+  // SEO
+  type BaseSeo = {
     metaTitle: string
     metaDescription: string
     openGraphImage: ImageReference
   }
 
-  type ActivityAttributes = {
-    date?: string
-    activity?: ActivityDocument
+  type Seo = {
+    indexPage: boolean
+  } & BaseSeo
+
+  type GlobalSeo = {
+    indexSite: boolean
+  } & BaseSeo
+
+  type Robots = {
+    index: boolean
+    follow: boolean
   }
 
 
@@ -142,7 +156,7 @@ declare global {
   }
 
   type SiteSettings = {
-    seo: Seo
+    seo: GlobalSeo
   } & FooterData & SanityNavigation & MailchimpConfig
 
 
