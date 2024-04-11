@@ -9,13 +9,10 @@ import CollapsibleRow from '../ActivityPage/CollapsibleRow'
 import Image from 'next/image'
 import BorderBox from '@/components/Content/BorderBox'
 import Link from 'next/link'
-import { listPages } from '@/studio/structure/constants'
-import { getProductionUrl } from '@/studio/lib/helpers'
-import { hasContent } from '@/components/Content/helpers'
+import { getSingletonPageUrl, hasContent } from '@/components/Content/helpers'
 
 const partnerSlug = (slug: string) => {
-  const page = listPages.find((page) => page.type === 'partnerPage')
-  return getProductionUrl(`/${page?.value}/${slug}`)
+  return getSingletonPageUrl('partnerPage', slug)
 } 
 
 export default function PartnerPage ({
@@ -54,7 +51,7 @@ export default function PartnerPage ({
                           <div className='flex md:hidden flex-col justify-center gap-y-4'>
                             {partner.links.map((link, index) => (
                               <Link key={index} href={link.url} target='_blank' >
-                                <BorderBox className='px-4 py-2 font-euro-technic-extended uppercase text-center hover:bg-offwhite hover:text-zinc-800'>
+                                <BorderBox hover={true} className='px-4 py-2 font-euro-technic-extended uppercase text-center'>
                                   {link.title}
                                 </BorderBox>
                               </Link>
@@ -62,8 +59,8 @@ export default function PartnerPage ({
                           </div>
                         </>
                       )}
-                      <Link href={partnerSlug(partner.slug.current)} className='md:ml-auto'>
-                        <BorderBox className='px-4 w-full py-2 md:py-0 font-euro-technic-extended uppercase text-center hover:bg-offwhite hover:text-zinc-800'>
+                      <Link href={partnerSlug(partner.slug.current) ?? ''} className='md:ml-auto'>
+                        <BorderBox hover={true} className='px-4 w-full py-2 md:py-0 font-euro-technic-extended uppercase text-center'>
                           Read more
                         </BorderBox>
                       </Link>

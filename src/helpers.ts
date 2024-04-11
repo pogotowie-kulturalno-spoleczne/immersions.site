@@ -16,6 +16,14 @@ export const scrollBelowFold = (e: React.MouseEvent<HTMLElement>) => {
   }
 }
 
+
+
+export const scrollIntoView = (selector: HTMLElement, block: 'start' | 'center' | 'end' | 'nearest' = 'start') => {
+  if (selector) {
+    selector.scrollIntoView({ behavior: 'smooth', block })
+  }
+}
+
 export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
   return {
     title: `${defaultTitle} ${titleDelimiter} ${defaultDescription}`,

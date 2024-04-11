@@ -1,7 +1,7 @@
 import PageTitle from '@/components/Content/PageTitle'
 import SlidedownContent from '@/components/Content/SlidedownContent'
 import PlusMinusIcon from '@/components/Icons/PlusMinusIcon'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import slugify from 'slugify'
 
 type Props = {
@@ -14,7 +14,7 @@ type Props = {
 export default function CollapsibleRow({ id = '', title, children, initiallyOpen = false }: Props) {
   const [open, setOpen] = useState<boolean>(initiallyOpen)
   const heightMargin = 50;
-  const identifier = useMemo(() => `${id}-${slugify(title, { lower: true })}`, [id, title])
+  const identifier = useMemo(() => `${id}` ?? slugify(title, { lower: true }), [id, title])
   return (
     <>
       <div className='ml-10 sm:ml-16 h-[1px] border-t border-offwhite first:hidden'></div>

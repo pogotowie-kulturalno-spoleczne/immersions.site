@@ -45,7 +45,7 @@ export default function EventCard({ title, event, className = '' }: Props) {
               <Fragment key={`${number}-slugify(link.title)`}>
                 {link?.url ? (
                   <a href={link.url} target='_blank'>
-                    <BorderBox className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase text-offwhite hover:bg-offwhite hover:text-zinc-800'>
+                    <BorderBox hover={true} className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase text-offwhite'>
                       {link.title}
                     </BorderBox>
                   </a> 

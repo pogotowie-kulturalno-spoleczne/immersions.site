@@ -147,6 +147,7 @@ export const eventItem = groq`
 `
 
 export const activityItem = groq`
+  ${pageMeta}
   title,
   content,
 `

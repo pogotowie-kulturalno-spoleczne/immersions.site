@@ -51,6 +51,13 @@ export const decodeSanityAsset = (assetObject: ImageAsset): any|undefined => {
   }
 }
 
+export const getSingletonPageUrl = (name: string, slug?: string): string | undefined => {
+  const page = listPages.find((page) => page.type === name)
+  if (page) {
+    return getProductionUrl(`/${page?.value}${slug ? `/${slug}` : ''}`)
+  }
+}
+
 export const resolveLinkTitle = (link: Link|LinkWithTitle, navigation?: SanityNavigation): string => {
   if ((link as LinkWithTitle)?.title) {
     return (link as LinkWithTitle)?.title // Specified title
