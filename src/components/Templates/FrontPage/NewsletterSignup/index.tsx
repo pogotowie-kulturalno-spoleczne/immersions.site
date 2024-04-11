@@ -10,9 +10,10 @@ import SlidedownContent from '@/components/Content/SlidedownContent'
 type Props = {
   className?: string
   privacyPolicyLink: Link
+  setOpen: (open: boolean) => void
 }
 
-export default function NewsletterSignup ({ className, privacyPolicyLink }: Props) {
+export default function NewsletterSignup ({ className, privacyPolicyLink, setOpen }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
   const waitTimeAfterSubmit = 5000
   const waitTimeAfterBlur = 750
@@ -80,6 +81,10 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
     })
   }
 
+  useEffect(() => {
+    setOpen(hasFocus)
+  }, [hasFocus, setOpen])
+
   // Value changed
   useEffect(() => {
     if (value.length > 0) {
@@ -90,7 +95,7 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
 
   return (
     <form className={`${className}`} autoComplete="off" onSubmit={onSubmit}>
-      <div className={`flex flex-col items-end max-w-96 sm:pb-8`}>
+      <div className={`flex flex-col items-end ${hasFocus ? 'max-w-96' : 'max-w-72'} transition-all sm:pb-8`}>
         <div className='relative w-full'>
           <label htmlFor='email' className='sr-only'>Email</label>
           <input 
@@ -115,12 +120,12 @@ export default function NewsletterSignup ({ className, privacyPolicyLink }: Prop
             </div>
           )}
           {!success && (
-            <div className={`${hasFocus ? '' : 'opacity-0 pointer-events-none'} transition-opacity absolute top-0 right-1 bottom-0 hidden xs:flex items-center`}>
+            <div className={`${hasFocus ? '' : 'opacity-0 pointer-events-none'} transition-opacity absolute top-0 right-1 bottom-0 hidden sm:flex items-center`}>
               <SubmitButton isPending={isPending} disabled={!hasValue} />
             </div>
           )}
         </div>
-        <SlidedownContent open={!success && hasFocus} className='xs:hidden w-full'>
+        <SlidedownContent open={!success && hasFocus} className='sm:hidden w-full'>
           <SubmitButton isPending={isPending} className='mt-2' disabled={!hasValue} />
         </SlidedownContent>
         <SlidedownContent className='w-full' open={success}>

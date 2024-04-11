@@ -7,7 +7,7 @@ import Main from '@/components/Layout/Section/Main'
 import NewsletterSignup from './NewsletterSignup'
 import { resolveNavigationItems } from '@/components/Content/helpers'
 import { usePageStore } from '@/data/store'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Footer from '@/components/Layout/Footer'
 import SocialMediaList from './SocialMediaList'
 import Header from '@/components/Layout/Header'
@@ -20,6 +20,7 @@ export default function FrontPage({
   data: FrontPage
 }) {
   const navigation = resolveNavigationItems(data.settings)
+  const [newsletterFormOpen, setNewsletterFormOpen] = useState<boolean>(false)
   const setPageTitle = usePageStore((state) => state.setPageTitle)
   useEffect(() => setPageTitle(''), [setPageTitle])
   return (
@@ -35,10 +36,11 @@ export default function FrontPage({
           {data.page.newsletterSignupActive ? (
             <>
               <div className='lg:w-[45%] hidden lg:flex'></div>
-              <div className='lg:w-[10%] flex justify-center items-center'>
+              <div className={`${newsletterFormOpen ? 'opacity-0 sm:opacity-100 max-h-0' : 'max-h-[8.5rem]'} transition-all lg:w-[10%] flex justify-center items-center`}>
                 <ScrollBelowFold className='pt-6 pb-6 xs:pb-10 sm:py-0 px-8 pointer-events-auto' />
               </div>
               <NewsletterSignup 
+                setOpen={setNewsletterFormOpen}
                 privacyPolicyLink={data.page.newsletterSignupPrivacyPolicyLink}
                 className='pointer-events-auto lg:w-[45] flex-1 flex items-center justify-center sm:items-end sm:justify-end' 
               />
