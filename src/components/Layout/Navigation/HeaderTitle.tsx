@@ -10,7 +10,7 @@ type Props = {
 
 export default function HeaderTitle({ pageTitle }: Props) {
   return (
-    <SlidedownContent open={pageTitle ? true : false}>
+    <SlidedownContent allowOverflow={true} open={pageTitle ? true : false}>
       <PageTitle className={`${tt['transparent-text-plain-inverse']} text-base xs:text-2xl sm:text-3xl lg:text-4xl sm:pr-[2px]`}>
         {pageTitle}
       </PageTitle>
