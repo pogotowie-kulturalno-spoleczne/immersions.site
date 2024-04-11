@@ -2,7 +2,6 @@ import BorderBox from '@/components/Content/BorderBox'
 import TextFit from '@/components/Content/TextFit'
 import ActivityBar from '../RecordingPage/RecordingCard/ActivityBar'
 import PageTitle from '@/components/Content/PageTitle'
-import slugify from 'slugify'
 import { hasContent } from '@/components/Content/helpers'
 import PortableTextSection from '@/components/Content/PortableTextSection'
 import ClickTip from '@/components/ClickTip'
@@ -12,9 +11,10 @@ type Props = {
   event: EventDocument
   title?: string
   className?: string
+  isTabable?: boolean
 }
 
-export default function EventCard({ title, event, className = '' }: Props) {
+export default function EventCard({ title, event, className = '', isTabable = true }: Props) {
   return (
     <div className={`${className} flex flex-col gap-y-4 text-offwhite`}>
       
@@ -24,7 +24,7 @@ export default function EventCard({ title, event, className = '' }: Props) {
             <TextFit text={title} />
           </PageTitle>
         )}
-        <ActivityBar data={event} />
+        <ActivityBar isTabable={isTabable} data={event} />
       </div>
 
       <div className='flex flex-col gap-y-2'>
@@ -44,13 +44,13 @@ export default function EventCard({ title, event, className = '' }: Props) {
             {event.links.map((link, number) => (
               <Fragment key={`${number}-slugify(link.title)`}>
                 {link?.url ? (
-                  <a href={link.url} target='_blank'>
+                  <a href={link.url} target='_blank' tabIndex={isTabable ? 0 : -1}>
                     <BorderBox hover={true} className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase text-offwhite'>
                       {link.title}
                     </BorderBox>
                   </a> 
                 ) : (
-                  <ClickTip text='Coming soon'>
+                  <ClickTip text='Coming soon' isTabable={isTabable}>
                     <BorderBox className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase text-offwhite opacity-60'>
                       {link.title}
                     </BorderBox>

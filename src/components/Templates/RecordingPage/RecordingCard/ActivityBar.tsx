@@ -6,9 +6,10 @@ import Link from 'next/link'
 type Props = {
   data: ActivityAttributes
   className?: string
+  isTabable?: boolean
 }
 
-export default function ActivityBar({ data, className = '' }: Props) {
+export default function ActivityBar({ data, className = '', isTabable = true }: Props) {
   const activityUrl = getSingletonPageUrl('activityPage', `?active=${data.activity?._id}`)
   return (
     <div className={`${className} flex gap-4 flex-col xxs:flex-row justify-between`}>
@@ -18,7 +19,7 @@ export default function ActivityBar({ data, className = '' }: Props) {
       {data.activity?.title && (
         <>
           {activityUrl ? (
-            <Link href={activityUrl}>
+            <Link href={activityUrl} tabIndex={isTabable ? 0 : -1}>
               <BorderBox hover={true} className='px-5'>
                 <div className='uppercase text-sm sm:text-base font-light text-center' dangerouslySetInnerHTML={{__html: ionify(data.activity?.title ?? '')}} />
               </BorderBox>
