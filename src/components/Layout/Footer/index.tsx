@@ -38,9 +38,11 @@ export default function Footer({ data }: Props) {
                   ))}
                 </div>
                 {partnersLink && (
-                  <NextLink target='_self' href={partnersLink} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
-                    Project partner{ data.partners.length > 1 ? 's' : '' }
-                  </NextLink>
+                  <div className='flex justify-center sm:justify-normal'>
+                    <NextLink target='_self' href={partnersLink} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
+                      Project partner{ data.partners.length > 1 ? 's' : '' }
+                    </NextLink>
+                  </div>
                 )}
               </div>
             )}
@@ -58,9 +60,11 @@ export default function Footer({ data }: Props) {
                   ))}
                 </div>
                 {data.strategicPartnersLink && (
-                  <Link link={data.strategicPartnersLink} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
-                    Strategic partner{ data.strategicPartners.length > 1 ? 's' : '' }
-                  </Link>
+                  <div className='flex justify-center sm:justify-normal'>
+                    <Link link={data.strategicPartnersLink} className='text-center underline hover:no-underline sm:text-left text-xl sm:text-sm text-offwhite font-eina'>
+                      Strategic partner{ data.strategicPartners.length > 1 ? 's' : '' }
+                    </Link>
+                  </div>
                 )}
               </div>
             )}
