@@ -17,8 +17,10 @@ const seoBaseFields = groq`
 `
 
 const seoFields = groq`
-  ${seoBaseFields}
-  indexPage,
+  seo {
+    ${seoBaseFields}
+    indexPage,
+  },
 `
 
 const globalSeoFields = groq`
@@ -50,9 +52,7 @@ export const page = groq`
   title,
   slug,
   ${content}
-  seo {
-    ${seoFields}
-  },
+  ${seoFields}
   ${pageMeta}
 `
 
@@ -87,9 +87,7 @@ export const frontPage = groq`
   ctaLink {
     ${link}
   },
-  seo {
-    ${seoFields}
-  },
+  ${seoFields}
   ${newsletterSettings}
   ${pageMeta}
   ${socialMediaLinks}
@@ -98,9 +96,7 @@ export const frontPage = groq`
 export const singleTonPage = groq`
   title,
   ${content}
-  seo {
-    ${seoFields}
-  },
+  ${seoFields}
   ${pageMeta}
 `
 
@@ -143,6 +139,7 @@ export const partnerPageItem = groq`
 
 export const singlePartnerPageItem = groq`
   ${partnerItem}
+  ${seoFields}
   ${pageMeta}
 `
 
