@@ -4,6 +4,7 @@ import Image from 'next/image'
 import ActivityBar from './ActivityBar'
 import PageTitle from '@/components/Content/PageTitle'
 import PortableTextSection from '@/components/Content/PortableTextSection'
+import BorderBox from '@/components/Content/BorderBox'
 
 type Props = {
   recording: RecordingDocument
@@ -39,7 +40,9 @@ export default function RecordingWithImage({ recording }: Props) {
 
           {recording.link && (
             <div>
-              <Link link={recording.link} className='px-6 border border-offwhite uppercase rounded-full text-offwhite' />
+              <BorderBox hover={true} className='inline-flex'>
+                <Link link={recording.link} className='px-6 uppercase' />
+              </BorderBox>
             </div>
           )}
         </div>
