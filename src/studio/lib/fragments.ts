@@ -208,6 +208,9 @@ export const footerItems = groq`
   strategicPartnersLink {
     ${link}
   },
+  privacyPolicyLink {
+    ${link}
+  },
 `
 
 export const navigationItems = groq`

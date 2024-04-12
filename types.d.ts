@@ -127,6 +127,7 @@ declare global {
     partners: SinglePartnerDocument[]
     strategicPartners: SinglePartnerDocument[]
     strategicPartnersLink: Link
+    privacyPolicyLink: Link
   }
 
   type SanityNavigation = {

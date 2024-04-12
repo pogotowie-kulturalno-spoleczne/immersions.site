@@ -71,6 +71,13 @@ export const settings = defineType({
       group: 'footer',
     }),
     defineField({
+      name: 'privacyPolicyLink',
+      title: 'Privacy policy link',
+      description: 'Link to a page with the privacy policy.',
+      type: 'optionalLinkWithTitle',
+      group: 'footer',
+    }),
+    defineField({
       name: 'indexSite',
       title: 'Index site',
       description: 'Whether the site should be indexed by search engines.',
