@@ -30,6 +30,13 @@ Each time content is updated in the CMS then Sanity sends a webhook-request to `
 ### Mailchimp integration
 We wanted a bare minimalist signup form so we created a custom one. We send an API request to Mailchimp to add a new subscriber to our list. The Mailchimp config is stored in the global site settings (check `/src/studio/lib/schema/singletons/settings.ts`).
 
+## TODO / Improvements
+- The Newsletter signup form should have reCAPTCHA or Cloudflare Turnstile so that we can prevent misuse/spam
+- In terms of WCAG-compliance / Accessibility (a11y):
+  - There are still some need for a11y-improvements, but these should probably first be done in Figma (the design sketch tools) which was initially done by Jacopo.
+  - There are some elements (for example the date-container on the events and recordings) that looks like buttons. They should be replaced with something that does not look like a button.
+  - We should implement a high-contrast mode where we remove the moving background and replace it with something darker to increase the contrast between the background and the white text. We can utilize media queries for this (https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast and developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
+
 ## Getting Started
 
 First, run the development server:
