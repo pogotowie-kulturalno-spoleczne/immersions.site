@@ -83,7 +83,7 @@ export const settings = defineType({
       description: 'Link to a page with the privacy policy.',
       type: 'optionalLinkWithTitle',
       group: 'footer',
-      hidden: ({ document }) => !document?.displayPrivacyPolicyLink,
+      hidden: ({ document }) => !document?.privacyPolicyLinkActive,
     }),
     defineField({
       name: 'indexSite',
