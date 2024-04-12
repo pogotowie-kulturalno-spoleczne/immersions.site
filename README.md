@@ -1,5 +1,34 @@
 # Immersions
-This is a Next.js app that serves as the webpage for Immersions, the European hybrid music network for cultural peripheriess
+This is a Next.js app that serves as the webpage for Immersions, the European hybrid music network for cultural peripheries.
+
+## Project Info
+Developer: Robert Sæther
+Content: Laura Bestle Morales
+Project Lead: Karolina Wlazło-Malinowska(?)
+Other stakeholders: Hallvard Müller
+
+## Onboarding
+As a developer you should get access to:
+- The Github repository
+- Sanity.io (for project settings and access to the CMS called Sanity Stuid)
+- Vercel (deployment and hosting)
+
+## Deployment
+Vercel automatically builds and deploys when we commit to Git. See URLs and branch setup below:
+Production URL: https://immersions.site/ (main branch)
+Stage URL: https://stage.immersions.site/ (develop branch)
+
+## Technical information
+The project is built using Tailwind CSS, Next.js 14 and Sanity.io (used for data storage and CMS). For the being it is hosted on Vercel which relies heavily on caching for performance reasons. In Next.js we're using the App-router and the Sanity Node SDK to request data. 
+
+### Sanity setup
+All the document and field definitions can be found in `/src/studio/lib/schema/`. This is the "database" setup, where we create the data structure. You can find the queries and the fragments (parts of the queries) in the same folder. When you fire up the project you can navigate to `http://localhost:3000/studio` which is the CMS-part of the system. Other URLs can be found in the setup configred in `src/app`.
+
+### Cache invalidation
+Each time content is updated in the CMS then Sanity sends a webhook-request to `/api/cache/revalidate` to invalidate the site cache.
+
+### Mailchimp integration
+We wanted a bare minimalist signup form so we created a custom one. We send an API request to Mailchimp to add a new subscriber to our list. The Mailchimp config is stored in the global site settings (check `/src/studio/lib/schema/singletons/settings.ts`).
 
 ## Getting Started
 
