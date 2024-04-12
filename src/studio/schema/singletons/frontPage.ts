@@ -1,5 +1,5 @@
 import { defineField, defineType } from 'sanity'
-import { seoFields, title, blockContent } from '../defaults'
+import { seoFields, title, blockContent, textContent } from '../defaults'
 
 export const frontPage = defineType({
   name: 'frontPage',
@@ -31,11 +31,10 @@ export const frontPage = defineType({
       type: 'boolean',
       group: 'newsletterSignup',
     }),
-    defineField({
-      'name': 'newsletterSignupPrivacyPolicyLink',
-      'title': 'Newsletter Signup Privacy Policy Link',
-      'type': 'link',
-      'group': 'newsletterSignup',
+    textContent({
+      name: 'newsletterSignupPrivacyPolicyText',
+      title: 'Newsletter Signup Privacy Policy Text',
+      group: 'newsletterSignup',
     }),
     seoFields({ group: 'seo' }),
   ],

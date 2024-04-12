@@ -181,7 +181,7 @@ declare global {
   // FRONT PAGE
   type NewsletterSettings = {
     newsletterSignupActive: boolean,
-    newsletterSignupPrivacyPolicyLink: Link,
+    newsletterSignupPrivacyPolicyText: TypedObject,
   }
 
   type FrontPageDocument = {
@@ -217,11 +217,18 @@ declare global {
   } & GlobalData
 
   // PARTNER PAGE - LIST
+  type AdditionalPartnerContentItem = {
+    title: string
+    content: TypedObject
+    readMoreLink: LinkWithTitle
+  }
+
   type PartnerPageDocument = {
     title: string
     content: TypedObject
     seo: Seo
     partners: SinglePartnerDocument[]
+    additionalContent: AdditionalPartnerContentItem[]
   } & DocumentMeta<'partnerPage'>
 
   type PartnerPage = {

@@ -4,8 +4,9 @@ import PortableTextSection from '@/components/Content/PortableTextSection'
 import Section from '@/components/Layout/Section'
 import Main from '@/components/Layout/Section/Main'
 import { usePageStore } from '@/data/store'
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import PartnerItem from './PartnerItem'
+import AdditionalContentItem from './AdditionalContentItem'
 
 export default function PartnerPage ({
   data,
@@ -14,14 +15,17 @@ export default function PartnerPage ({
 }) {
   const setPageTitle = usePageStore((state) => state.setPageTitle)
   useEffect(() => setPageTitle(data.page?.title ?? 'Partners'), [data.page?.title, setPageTitle])
+  const hasPartners = useMemo(() => data.page?.partners && data.page.partners.length > 0, [data.page?.partners])
+  const hasAdditionalContent = useMemo(() => data.page?.additionalContent && data.page.additionalContent.length > 0, [data.page?.additionalContent])
   return (
     <Main className='mt-14 mb-20'>
       <Section>
         <div className='mx-auto w-full max-w-3xl flex flex-col gap-y-12 text-offwhite'>
           {data.page?.content && <PortableTextSection content={data.page.content} />}
-          {(data.page.partners && data.page.partners.length > 0) && (
+          {(hasPartners || hasAdditionalContent) && (
             <div className='flex flex-col'>
-              {data.page.partners.map((partner, index) => <PartnerItem key={index} partner={partner} />)}
+              {hasPartners && data.page.partners.map((partner, index) => <PartnerItem key={index} partner={partner} />)}
+              {hasAdditionalContent && data.page?.additionalContent.map((additional, index) => <AdditionalContentItem key={index} item={additional}/>)}
             </div>
           )}
         </div>        

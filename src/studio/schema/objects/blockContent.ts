@@ -1,7 +1,7 @@
 import { defineArrayMember, defineType } from 'sanity'
 import { ImageIcon } from '@sanity/icons'
 
-export const baseField = ({ includeLists = true }: any) => {
+export const baseFields = ({ includeLists = true }: any) => {
   const lists = includeLists ? [
     { title: 'Bullet', value: 'bullet' },
     { title: 'Numbered', value: 'number' }
@@ -71,7 +71,7 @@ export const blockContent = defineType({
   title: 'Content',
   type: 'array',
   of: [
-    baseField({ includeLists: true }),
+    baseFields({ includeLists: true }),
     defineArrayMember({
       type: 'embedCode',
       title: 'Embed Code',

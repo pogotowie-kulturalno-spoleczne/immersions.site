@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
 import { blockContent, seoFields, title } from '../defaults'
 
 export const partnerPage = defineType({
@@ -19,10 +19,38 @@ export const partnerPage = defineType({
       name: 'partners',
       title: 'Partners',
       type: 'array',
-      of: [{
-        type: 'reference',
-        to: [{ type: 'partner' }],
-      }],
+      of: [
+        defineArrayMember({
+          type: 'reference',
+          to: [{ type: 'partner' }],
+        }),
+      ],
+      group: 'content',
+    }),
+    defineField({
+      name: 'additionalContent',
+      title: 'Additional Content',
+      description: 'This items will be displayed below the partner list.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Title',
+              type: 'string',
+              validation: Rule => Rule.required(),
+            }),
+            blockContent(),
+            defineField({
+              name: 'readMoreLink',
+              title: 'Read More-Link',
+              type: 'linkWithTitle',
+            }),
+          ]
+        }),
+      ],
       group: 'content',
     }),
     seoFields({ group: 'seo' })

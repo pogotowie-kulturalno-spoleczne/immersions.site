@@ -1,32 +1,25 @@
-import { PortableText, PortableTextComponents, PortableTextMarkComponent } from '@portabletext/react'
 import { TypedObject } from '@portabletext/types'
 import styles from './PortableTextSection.module.scss'
 import { useMemo } from 'react'
-import { Image } from '../Image'
-import InlineLink from '../InlineLink'
-import Logoheader from '../Logoheader'
-import EmbedCode from '../EmbedCode'
+import PortableTextSectionInner from './Inner'
 
 type Props = {
   content: TypedObject
   className?: string
-  textSize?: 'small' | 'medium' | 'large'
+  textSize?: 'tiny' | 'small' | 'medium' | 'large'
   fontWeight?: 'thin' | 'normal' | 'bold'
+  fontFamily?: 'Inter' | 'Eina'
 }
 
-const PortableTextSection = ({ content, textSize = 'medium', fontWeight = 'thin', className = '' }: Props) => {
-  const components = useMemo((): Partial<PortableTextComponents> => {
-    return {
-      types: {
-        image: Image,
-        logoHeader: Logoheader,
-        embedCode: EmbedCode
-      },
-      marks: {
-        link: InlineLink as PortableTextMarkComponent<any> | undefined
-      }
-    };
-  }, []);
+const PortableTextSection = ({ content, textSize = 'medium', fontWeight = 'thin', fontFamily = 'Inter', className = '' }: Props) => {
+  const fontFamilyClass = useMemo(() => {
+    switch (fontFamily) {
+      case 'Inter':
+        return 'font-inter'
+      case 'Eina':
+        return 'font-eina'
+    }
+  }, [fontFamily])
   const fontWeightClass = useMemo(() => {
     switch (fontWeight) {
       case 'thin':
@@ -39,6 +32,8 @@ const PortableTextSection = ({ content, textSize = 'medium', fontWeight = 'thin'
   }, [fontWeight])
   const textSizeClass = useMemo(() => {
     switch (textSize) {
+      case 'tiny':
+        return 'text-sm leading-6'
       case 'small':
         return 'text-base leading-6'
       case 'medium':
@@ -48,8 +43,8 @@ const PortableTextSection = ({ content, textSize = 'medium', fontWeight = 'thin'
     }
   }, [textSize])
   return (
-    <div className={`${className} ${styles.content} text-offwhite ${fontWeightClass} ${textSizeClass}`}>
-      <PortableText components={components} value={content} />
+    <div className={`${className} ${styles.content} ${fontFamilyClass} text-offwhite ${fontWeightClass} ${textSizeClass}`}>
+      <PortableTextSectionInner content={content} applyGenericStyling={false} />
     </div>
   )
 }

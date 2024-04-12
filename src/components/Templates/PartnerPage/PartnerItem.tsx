@@ -2,7 +2,6 @@
 
 import PortableTextSection from '@/components/Content/PortableTextSection'
 import CollapsibleRow from '../ActivityPage/CollapsibleRow'
-
 import BorderBox from '@/components/Content/BorderBox'
 import Link from 'next/link'
 import { getSingletonPageUrl, hasContent } from '@/components/Content/helpers'

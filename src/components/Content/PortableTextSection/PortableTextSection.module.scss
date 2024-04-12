@@ -11,6 +11,9 @@
   >:first-child {
     @apply mt-0;
   }
+  >:last-child {
+    @apply mb-0;
+  }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-euro-technic-extended uppercase mt-4 mb-3;

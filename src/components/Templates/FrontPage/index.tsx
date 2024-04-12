@@ -41,7 +41,7 @@ export default function FrontPage({
               </div>
               <NewsletterSignup 
                 setOpen={setNewsletterFormOpen}
-                privacyPolicyLink={data.page.newsletterSignupPrivacyPolicyLink}
+                privacyPolicyContent={data.page.newsletterSignupPrivacyPolicyText}
                 className='pointer-events-auto lg:w-[45] flex-1 flex items-center justify-center sm:items-end sm:justify-end' 
               />
             </>

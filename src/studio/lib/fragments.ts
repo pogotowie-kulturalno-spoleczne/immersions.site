@@ -38,19 +38,23 @@ export const globalSeoFields = groq`
   },
 `
 
-const content = groq`
-  content[] { 
-    ...,
-    _type == 'image' => {
+const contentFields = groq`
+  ...,
+  _type == 'image' => {
+    asset->,
+  },
+  _type == 'logoHeader' => {
+    logo {
       asset->,
     },
-    _type == 'logoHeader' => {
-      logo {
-        asset->,
-      },
-      title,
-      size,
-    },
+    title,
+    size,
+  },
+`
+
+const content = groq`
+  content[] { 
+    ${contentFields}
   },
 `
 
@@ -82,8 +86,8 @@ export const socialMediaLinks = groq`
 
 export const newsletterSettings = groq`
   newsletterSignupActive,
-  newsletterSignupPrivacyPolicyLink {
-    ${link}
+  newsletterSignupPrivacyPolicyText[] {
+    ${contentFields}
   },
 `
 
@@ -140,6 +144,13 @@ export const partnerPageItem = groq`
   ${singleTonPage}
   partners[]->{
     ${partnerItem}
+  },
+  additionalContent[] {
+    title,
+    content,
+    readMoreLink {
+      ${link}
+    },
   },
 `
 

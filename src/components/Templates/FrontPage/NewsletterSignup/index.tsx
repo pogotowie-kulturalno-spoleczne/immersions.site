@@ -4,16 +4,18 @@ import { newsletterSignup } from '@/actions/newsletterSignup'
 import { useDebounce } from '@/lib/useDebounce'
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import SubmitButton from './SubmitButton'
-import ImmersionsLink from '@/components/Content/Link'
 import SlidedownContent from '@/components/Content/SlidedownContent'
+import { hasContent } from '@/components/Content/helpers'
+import { TypedObject } from '@portabletext/types';
+import PortableTextSectionInner from '@/components/Content/PortableTextSection/Inner'
 
 type Props = {
   className?: string
-  privacyPolicyLink: Link
+  privacyPolicyContent: TypedObject
   setOpen: (open: boolean) => void
 }
 
-export default function NewsletterSignup ({ className, privacyPolicyLink, setOpen }: Props) {
+export default function NewsletterSignup({ className, privacyPolicyContent, setOpen }: Props) {
   const inputRef = useRef<HTMLInputElement>(null)
   const waitTimeAfterSubmit = 5000
   const waitTimeAfterBlur = 750
@@ -143,13 +145,10 @@ export default function NewsletterSignup ({ className, privacyPolicyLink, setOpe
             {error}
           </div>
         </SlidedownContent>
-        {privacyPolicyLink && (
+        {privacyPolicyContent && hasContent(privacyPolicyContent) && (
           <SlidedownContent className='w-full' open={hasFocus && !success}>
             <div className='mt-2 font-eina text-xs sm:text-sm text-offwhite'>
-              Subscribe to our newsletter for events updates and our latest LIVE/DJ recordings. Unsubscribe any time. For further details review our{' '}
-              <ImmersionsLink isTabable={hasFocus && !success} link={privacyPolicyLink} className={`underline hover:no-underline`}>
-                privacy policy
-              </ImmersionsLink>.
+              <PortableTextSectionInner content={privacyPolicyContent} />
             </div>
           </SlidedownContent>
         )}

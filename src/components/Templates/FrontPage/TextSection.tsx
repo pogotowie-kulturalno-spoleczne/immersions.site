@@ -14,7 +14,7 @@ export default function TextSection({ page }: Props) {
       {(hasContent(page.content) || page.ctaLink) && (
         <Section>
           <div className='mx-auto max-w-2xl text-center flex flex-col gap-y-6'>
-            {hasContent(page.content) && (
+            {page?.content && hasContent(page.content) && (
               <PortableTextSection className='text-xl' content={page.content} />
             )}
             {page.ctaLink && (
