@@ -1,9 +1,11 @@
-import { frontPage, globalData, eventPageItem, recordingPageItem, singlePartnerPageItem, partnerPageItem, activityPageItem, eventItem, activityItem, recordingItem, partnerItem, page, navigationItems, mailchimpConfig, footerItems, socialMediaLinks } from './fragments'
+import { frontPage, globalData, eventPageItem, recordingPageItem, singlePartnerPageItem, partnerPageItem, activityPageItem, eventItem, activityItem, recordingItem, partnerItem, page, navigationItems, mailchimpConfig, footerItems, socialMediaLinks, settingsQuery, globalSeoFields, globalSeoBaseFields } from './fragments'
 import { groq } from 'next-sanity'
+
+const frontPageBaseQuery = groq`*[_type == 'frontPage'][0]`
 
 export const frontPageQuery = groq`
 {
-  'page': *[_type == 'frontPage'][0] { ${frontPage} },
+  'page': ${frontPageBaseQuery} { ${frontPage} },
   'upcomingEvent': *[_type == 'event' && dateTime(date + 'T23:59:59Z') >= dateTime(now())][0] { ${eventItem} },
   ${globalData}
 }
@@ -19,9 +21,9 @@ const activityPageBaseQuery = groq`*[_type == 'activityPage'][0]`
 const recordingPageBaseQuery = groq`*[_type == 'recordingPage'][0]`
 
 const futureEventsQuery = groq`*[_type == 'event' && dateTime(date + 'T23:59:59Z') >= dateTime(now())] | order(date asc) { ${eventItem} }`
-const pastEventsQuery = groq`*[_type == 'event' && dateTime(date + 'T23:59:59Z') < dateTime(now())] | order(date asc) { ${eventItem} }`
+const pastEventsQuery = groq`*[_type == 'event' && dateTime(date + 'T23:59:59Z') < dateTime(now())] | order(date desc) { ${eventItem} }`
 
-export const mailchimpConfigQuery = groq`*[_type == 'settings'][0] {
+export const mailchimpConfigQuery = groq`${settingsQuery} {
   ${mailchimpConfig}
 }`
 
@@ -32,10 +34,11 @@ export const sitemapQuery = groq `{
   'eventPage': ${eventPageBaseQuery} { ${eventPageItem} },
   'partnerPage': ${partnerPageBaseQuery} { ${partnerPageItem} },
   'recordingPage': ${recordingPageBaseQuery} { ${recordingPageItem} },
-  'frontPage': ${frontPageQuery},
+  'frontPage': ${frontPageBaseQuery} { ${frontPage} },
+  'globalSeo': ${settingsQuery} { ${globalSeoBaseFields} }
 }`
 
-export const layoutDataQuery = groq `*[_type == 'settings'][0] {
+export const layoutDataQuery = groq `${settingsQuery} {
   'footer': { ${footerItems} },
   'navigation': {
     'menuItems': ${navigationItems}
@@ -46,7 +49,7 @@ export const layoutDataQuery = groq `*[_type == 'settings'][0] {
   }
 }`
 
-export const navigationQuery = groq `*[_type == 'settings'][0] {
+export const navigationQuery = groq `${settingsQuery} {
   'menuItems': ${navigationItems}
   'activityPage': ${activityPageBaseQuery} { title },
   'eventPage': ${eventPageBaseQuery} { title },

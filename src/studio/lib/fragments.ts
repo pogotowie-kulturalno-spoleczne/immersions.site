@@ -16,6 +16,8 @@ const seoBaseFields = groq`
   },
 `
 
+export const settingsQuery = groq`*[_type == 'settings'][0]`
+
 const seoFields = groq`
   seo {
     ${seoBaseFields}
@@ -23,12 +25,16 @@ const seoFields = groq`
   },
 `
 
-const globalSeoFields = groq`
+export const globalSeoBaseFields = groq`
+  indexSite,
+  ...seo {
+    ${seoBaseFields}
+  },
+`
+
+export const globalSeoFields = groq`
   'seo': {
-    indexSite,
-    ...seo {
-      ${seoBaseFields}
-    }
+    ${globalSeoBaseFields}
   },
 `
 
@@ -220,7 +226,5 @@ export const settings = groq`
 `
 
 export const globalData = groq`
-  'settings': *[_type == 'settings'][0] {
-    ${settings}
-  },
+  'settings': ${settingsQuery} { ${settings} },
 `

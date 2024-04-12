@@ -309,7 +309,10 @@ declare global {
     type: 'eventPage' | 'activityPage' | 'partnerPage' | 'recordingPage'
   }
 
-  type AllPageTypes = FrontPage | SinglePartnerPage | PartnerPage | EventPage | ActivityPage | RecordingPage | DynamicPage
+  type SingletonDocument = FrontPageDocument | PartnerPageDocument | ActivityPageDocument | RecordingPageDocument
+
+  type SingletonPageTypes = PartnerPage | EventPage | ActivityPage | RecordingPage
+  type AllPageTypes = FrontPage | SinglePartnerPage | DynamicPage | SingletonPageTypes
   
   type Sitemap = {
     pages: PageDocument[]
@@ -319,6 +322,7 @@ declare global {
     partnerPage: PartnerPageDocument
     recordingPage: RecordingPageDocument
     frontPage: FrontPageDocument
+    globalSeo: GlobalSeo
   }
 
   type SocialMediaLinks = {
