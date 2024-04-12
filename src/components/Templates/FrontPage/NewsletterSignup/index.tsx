@@ -100,7 +100,7 @@ export default function NewsletterSignup ({ className, privacyPolicyLink, setOpe
 
   return (
     <form className={`${className}`} autoComplete="off" onSubmit={onSubmit}>
-      <div className={`flex flex-col items-end ${hasFocus ? 'max-w-96' : 'max-w-72'} transition-all sm:pb-8`}>
+      <div className={`flex flex-col items-end ${hasFocus ? 'max-w-96' : 'max-w-72'} transition-all sm:pb-6 md:pb-14`}>
         <div className='relative w-full'>
           <label htmlFor='email' className='sr-only'>Email</label>
           <input 
@@ -114,7 +114,7 @@ export default function NewsletterSignup ({ className, privacyPolicyLink, setOpe
             id='email' 
             name='email' 
             required
-            className={`${hasFocus ? 'px-4 w-full sm:pr-44' : 'min-w-72 placeholder:text-center cursor-pointer hover:bg-offwhite placeholder:hover:text-zinc-800'} ${success ? 'border-green-300' : 'border-offwhite'} transition-all text-sm xxs:text-base bg-transparent rounded-full border-2 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite w-full pb-1 pt-1.5`}
+            className={`${hasFocus ? 'px-4 w-full sm:pr-44' : 'sm:min-w-72 placeholder:text-center cursor-pointer hover:bg-offwhite placeholder:hover:text-zinc-800'} ${success ? 'border-green-300' : 'border-offwhite'} transition-all text-sm xxs:text-base bg-transparent rounded-full border-2 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite w-full pb-1 pt-1.5`}
             placeholder={success ? '' : hasFocus ? 'Email' : 'Sign up for news'}
           />
           {success && (
