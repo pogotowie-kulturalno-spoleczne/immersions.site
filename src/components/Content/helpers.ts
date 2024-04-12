@@ -5,31 +5,31 @@ export const ionify = (string: string) => `${string ?? ''}`.replaceAll(/(ions)( 
 
 export const hasContent = (content: any) => (content && content.length) > 0 ? true : false
 
-export const resolveHref = ({
-  _type,
-  slug,
-}: {
+type HrefProps = {
   _type: string
-  slug?: string | null
-}): string|undefined => {
+  slug?: string | null | undefined
+}
+
+export const resolveHref = ({ _type, slug }: HrefProps, absoluteUrl: boolean = false): string|undefined => {
+  const baseUrl = `${absoluteUrl ? getProductionUrl() : ''}/`
   switch (_type) {
     case 'frontPage':
-      return '/'
+      return `${baseUrl}`
     case 'page':
-      return `/${slug}`
+      return `${baseUrl}${slug}`
     case 'partner':
-      return `/${listPages.find((page) => page.type === 'partnerPage')?.value}/${slug}`
+      return `${baseUrl}${listPages.find((page) => page.type === 'partnerPage')?.value}/${slug}`
     case 'activity':
-      return `/${listPages.find((page) => page.type === 'activityPage')?.value}/${slug}`
+      return `${baseUrl}${listPages.find((page) => page.type === 'activityPage')?.value}/${slug}`
     case 'recording':
-      return `/${listPages.find((page) => page.type === 'recordingPage')?.value}/${slug}`
+      return `${baseUrl}${listPages.find((page) => page.type === 'recordingPage')?.value}/${slug}`
     case 'event':
-      return `/${listPages.find((page) => page.type === 'eventPage')?.value}/${slug}`
+      return `${baseUrl}${listPages.find((page) => page.type === 'eventPage')?.value}/${slug}`
     case 'partnerPage':
     case 'activityPage':
     case 'recordingPage':
     case 'eventPage':
-      return `/${listPages.find((page) => page.type === _type)?.value}`
+      return `${baseUrl}${listPages.find((page) => page.type === _type)?.value}`
   }
 }
 

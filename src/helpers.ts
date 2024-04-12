@@ -1,6 +1,7 @@
 import { defaultDescription, defaultTitle, titleDelimiter } from '@/constants'
 import { Metadata } from 'next'
 import { OpenGraph } from 'next/dist/lib/metadata/types/opengraph-types'
+import { resolveHref } from './components/Content/helpers'
 
 export const buildTitle = (title: string): string => {
   if (title) {
@@ -37,7 +38,7 @@ export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
     robots: generateRobots(data.page.seo, data.settings?.seo),
     title: `${defaultTitle} ${titleDelimiter} ${defaultDescription}`,
     description: defaultDescription,
-    openGraph: generateOpenGraphMetadata(data.page.seo, data.settings?.seo, defaultTitle)
+    openGraph: generateOpenGraphMetadata(data.page, data.settings?.seo, defaultTitle)
   }
 }
 
@@ -47,11 +48,16 @@ export const generateNotFoundMetadata = (subjectName?: string): Metadata => {
   }
 }
 
-export const generateOpenGraphMetadata = (seo: Seo, globalSeo?: GlobalSeo, title?: string): OpenGraph => {
+export const generateOpenGraphMetadata = (page: any, globalSeo?: GlobalSeo, title?: string): OpenGraph => {
   return {
-    title: seo?.metaTitle ?? title ?? globalSeo?.metaTitle,
-    description: seo?.metaDescription ?? globalSeo?.metaDescription,
-    images: [ seo?.openGraphImage?.asset.url ?? globalSeo?.openGraphImage?.asset.url ],
+    url: resolveHref({
+      _type: page?._type,
+      slug: page?.slug?.current
+    }, true),
+    type: 'website',
+    title: page?.seo?.metaTitle ?? title ?? globalSeo?.metaTitle,
+    description: page?.seo?.metaDescription ?? globalSeo?.metaDescription,
+    images: [ page?.seo?.openGraphImage?.asset.url ?? globalSeo?.openGraphImage?.asset.url ],
   }
 }
 
@@ -61,6 +67,6 @@ export const generatePageMetadata = (data: AllPageTypes, fallbackTitle?: string)
     robots: generateRobots(data.page.seo, data.settings?.seo),
     title,
     description: '',
-    openGraph: generateOpenGraphMetadata(data.page.seo, data.settings?.seo),
+    openGraph: generateOpenGraphMetadata(data.page, data.settings?.seo),
   }
 }
