@@ -20,7 +20,7 @@ const EventPage = ({
   return (
     <Main className='mt-14 mb-20'>
       <Section>
-        <div className='mx-auto max-w-3xl flex flex-col gap-y-12'>
+        <div className='mx-auto w-full max-w-3xl flex flex-col gap-y-12'>
           {data.page?.content && <PortableTextSection content={data.page.content} />}
           <div className='flex flex-col'>
             <CollapsibleRow setOpen={setPastEventOpen} id='pastEvents' title='Past events'>

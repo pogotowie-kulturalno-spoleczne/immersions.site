@@ -21,6 +21,11 @@ declare global {
     size: 1 | 2 | 3 | 4 | 5 | 6
   }
 
+  type EmbedCode = {
+    _type: 'embedCode'
+    embedHtml: string
+  }
+
   type FileReference = {
     _type: 'file'
     asset: {

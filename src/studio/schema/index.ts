@@ -19,6 +19,7 @@ import menuItem from './objects/menuItem'
 import mailchimpConfig from './objects/mailchimpConfig'
 import strategicPartner from './objects/strategicPartner'
 import logoHeader from './objects/logoHeader'
+import embedCode from './objects/embedCode'
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // Objects
@@ -30,6 +31,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
 
   // Types
   logoHeader,
+  embedCode,
   blockContent,
   textContent,
   linkWithTitle,

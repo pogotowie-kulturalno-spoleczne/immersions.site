@@ -1,4 +1,5 @@
 import { defineArrayMember, defineType } from 'sanity'
+import { ImageIcon } from '@sanity/icons'
 
 export const baseField = ({ includeLists = true }: any) => {
   const lists = includeLists ? [
@@ -72,11 +73,16 @@ export const blockContent = defineType({
   of: [
     baseField({ includeLists: true }),
     defineArrayMember({
+      type: 'embedCode',
+      title: 'Embed Code',
+    }),
+    defineArrayMember({
       type: 'logoHeader',
       title: 'Header with Logo',
     }),
     defineArrayMember({
       type: 'image',
+      icon: ImageIcon,
       options: {
         hotspot: false
       }

@@ -17,7 +17,7 @@ export default function PartnerPage ({
   return (
     <Main className='mt-14 mb-20'>
       <Section>
-        <div className='mx-auto max-w-3xl flex flex-col gap-y-12 text-offwhite'>
+        <div className='mx-auto w-full max-w-3xl flex flex-col gap-y-12 text-offwhite'>
           {data.page?.content && <PortableTextSection content={data.page.content} />}
           {(data.page.partners && data.page.partners.length > 0) && (
             <div className='flex flex-col'>

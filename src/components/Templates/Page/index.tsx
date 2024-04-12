@@ -17,7 +17,7 @@ const Page = ({
   return (
     <Main className='mt-14 mb-20'>
       <Section className='flex flex-col gap-y-4'>
-        <div className='mx-auto max-w-5xl'>
+        <div className='mx-auto w-full max-w-5xl'>
           {data.page?.content && (
             <PortableTextSection content={data.page.content} />
           )}

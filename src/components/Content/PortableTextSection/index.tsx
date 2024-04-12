@@ -5,6 +5,7 @@ import { useMemo } from 'react'
 import { Image } from '../Image'
 import InlineLink from '../InlineLink'
 import Logoheader from '../Logoheader'
+import EmbedCode from '../EmbedCode'
 
 type Props = {
   content: TypedObject
@@ -19,6 +20,7 @@ const PortableTextSection = ({ content, textSize = 'medium', fontWeight = 'thin'
       types: {
         image: Image,
         logoHeader: Logoheader,
+        embedCode: EmbedCode
       },
       marks: {
         link: InlineLink as PortableTextMarkComponent<any> | undefined

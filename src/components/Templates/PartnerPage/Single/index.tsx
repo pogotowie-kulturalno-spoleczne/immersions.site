@@ -21,7 +21,7 @@ export default function SinglePartnerPage ({
   return (
     <Main className='mt-14 mb-32'>
       <Section>
-        <div className='mx-auto max-w-3xl flex flex-col gap-y-4 text-offwhite'>
+        <div className='mx-auto w-full max-w-3xl flex flex-col gap-y-4 text-offwhite'>
           <div>
             <PageTitle>
               <TextFit maxHeight={75} text={data.page.title} />

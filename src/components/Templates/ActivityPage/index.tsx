@@ -31,7 +31,7 @@ export default function ActivityPage ({ data }: Props) {
   return (
     <Main className='mt-14 mb-20'>
       <Section className='flex flex-col gap-y-4'>
-        <div className='mx-auto max-w-2xl flex flex-col gap-y-12'>
+        <div className='mx-auto w-full max-w-2xl flex flex-col gap-y-12'>
           {data.page?.content && <PortableTextSection content={data.page.content} />}
           {(data.activities && data.activities.length > 0) && (
             <div className='flex flex-col'>
