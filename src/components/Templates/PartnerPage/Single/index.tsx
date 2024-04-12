@@ -1,15 +1,15 @@
 'use client'
 
-import BorderBox from '@/components/Content/BorderBox';
-import PageTitle from '@/components/Content/PageTitle';
-import PortableTextSection from '@/components/Content/PortableTextSection';
-import TextFit from '@/components/Content/TextFit';
-import Section from '@/components/Layout/Section';
-import Main from '@/components/Layout/Section/Main';
-import { usePageStore } from '@/data/store';
-import Image from 'next/image';
-import Link from 'next/link';
-import { useEffect } from 'react';
+import BorderBox from '@/components/Content/BorderBox'
+import PageTitle from '@/components/Content/PageTitle'
+import PortableTextSection from '@/components/Content/PortableTextSection'
+import TextFit from '@/components/Content/TextFit'
+import Section from '@/components/Layout/Section'
+import Main from '@/components/Layout/Section/Main'
+import { usePageStore } from '@/data/store'
+import Link from 'next/link'
+import { useEffect } from 'react'
+import PartnerImage from '../PartnerImage'
 
 export default function SinglePartnerPage ({
   data,
@@ -29,9 +29,11 @@ export default function SinglePartnerPage ({
             <div className='h-[1px] border-t border-offwhite first:hidden'></div>
           </div>
           <div>
-            <div className='float-left pt-2 pr-3 pb-2'>
-              <Image src={data?.page.logoHover?.asset.url ?? data.page?.logo?.asset.url} alt={data.page.title} width={400} height={400} className='h-32 w-auto' />
-            </div>
+            {data.page?.logoHover && (
+              <div className='float-left pt-2 pr-3 pb-2'>
+                <PartnerImage partner={data.page} className='max-h-32 max-w-40' />
+              </div>
+            )}
             {data.page?.introText && <PortableTextSection fontWeight='thin' content={data.page.introText} />}
           </div>
           {data.page?.content && <PortableTextSection content={data.page.content} />}

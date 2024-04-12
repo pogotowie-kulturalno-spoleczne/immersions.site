@@ -2,11 +2,12 @@
 
 import PortableTextSection from '@/components/Content/PortableTextSection'
 import CollapsibleRow from '../ActivityPage/CollapsibleRow'
-import Image from 'next/image'
+
 import BorderBox from '@/components/Content/BorderBox'
 import Link from 'next/link'
 import { getSingletonPageUrl, hasContent } from '@/components/Content/helpers'
 import { useState } from 'react'
+import PartnerImage from './PartnerImage'
 
 type Props = {
   partner: SinglePartnerDocument
@@ -23,9 +24,11 @@ export default function PartnerItem ({ partner, id }: Props) {
     <CollapsibleRow setOpen={setIsOpen} id={id ?? ''} title={partner.title}>
       <div className='flex flex-col gap-y-6 mt-2 mb-4'>
         <div>
-          <div className='float-left pt-2 pr-3 pb-2'>
-            <Image loading='eager' src={partner?.logoHover?.asset.url ?? partner?.logo?.asset.url} alt={partner.title} width={200} height={200} className='h-20 w-auto' />
-          </div>
+          {partner?.logoHover && (
+            <div className='float-left pt-2 pr-3 pb-2'>
+              <PartnerImage partner={partner} className='max-h-20 max-w-32' />
+            </div>
+          )}
           {partner?.introText && hasContent(partner?.introText) && <PortableTextSection content={partner.introText} />}
         </div>
         <div className='flex justify-between md:items-center gap-x-4 gap-y-4 md:gap-y-8 flex-col md:flex-row'>
