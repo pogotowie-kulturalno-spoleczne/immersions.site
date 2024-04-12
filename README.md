@@ -41,11 +41,11 @@ We wanted a bare minimalist signup form so we created a custom one. We send an A
 
 Copy `.env-sample` to `.env.local´ and add your values.
 
-NEXT_PUBLIC_SANITY_DATASET - "staging" or "production"
-NEXT_PUBLIC_PRODUCTION_URL - can be left empty for now, unless you have a different development URL than http://localhost:3000
-SANITY_API_READ_TOKEN - this can be generated over at Sanity.io. You need an API token with read access only.
-SANITY_REVALIDATE_SECRET - this can be set to whatever you want.
-SANITY_PREVIEW_SECRET - this can be set to whatever you want.
+- NEXT_PUBLIC_SANITY_DATASET - "staging" or "production"
+- NEXT_PUBLIC_PRODUCTION_URL - can be left empty for now, unless you have a different development URL than http://localhost:3000
+- SANITY_API_READ_TOKEN - this can be generated over at Sanity.io. You need an API token with read access only.
+- SANITY_REVALIDATE_SECRET - this can be set to whatever you want.
+- SANITY_PREVIEW_SECRET - this can be set to whatever you want.
 
 Then run the development server:
 
