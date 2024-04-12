@@ -77,8 +77,8 @@ export default function Footer({ data }: Props) {
       </div>
       {hasPrivacyPolicyLink && (
         <div className='w-full bg-offwhite'>
-          <div className={`max-w-7xl py-1.5 mx-auto text-center sm:text-left ${defaultGutterClass}`}>
-            <Link link={data.privacyPolicyLink} className='underline hover:no-underline uppercase' />
+          <div className={`max-w-7xl mx-auto text-center sm:text-left ${defaultGutterClass}`}>
+            <Link link={data.privacyPolicyLink} className='w-full block px-4 sm:px-2 py-4 sm:py-2 sm:inline-block sm:w-auto underline hover:no-underline uppercase' />
           </div>
         </div>
       )}
