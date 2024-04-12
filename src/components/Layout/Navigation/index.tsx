@@ -23,6 +23,19 @@ export default function Navigation({ navigation, pageTitle }: Props) {
     setAllOtherDisabled(false)
     setMenuOpen(false) // Close menu on navigation
   }, [pathname])
+
+  useEffect(() => {
+    const detectEscapeKey = (e: KeyboardEvent) => {
+      if (menuOpen && e.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+    window.addEventListener('keyup', detectEscapeKey)
+    return () => {
+      window.removeEventListener('keyup', detectEscapeKey)
+    }
+  }, [menuOpen])
+
   return (
     <>
       <div className={`${menuOpen ? 'opacity-0' : ''} transition-all text-right`}>
