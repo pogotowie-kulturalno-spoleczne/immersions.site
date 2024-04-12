@@ -2,10 +2,11 @@
 This is a Next.js app that serves as the webpage for Immersions, the European hybrid music network for cultural peripheries.
 
 ## Project Info
-Developer: Robert Sæther
-Content: Laura Bestle Morales
-Project Lead: Karolina Wlazło-Malinowska(?)
-Other stakeholders: Hallvard Müller
+- Developer: Robert Sæther
+- Content: Laura Bestle Morales
+- Designer: Jacopo Severitano
+- Project Lead: Karolina Wlazło-Malinowska(?)
+- Other stakeholders: Hallvard Müller
 
 ## Onboarding
 As a developer you should get access to:
@@ -17,6 +18,9 @@ As a developer you should get access to:
 Vercel automatically builds and deploys when we commit to Git. See URLs and branch setup below:
 Production URL: https://immersions.site/ (main branch)
 Stage URL: https://stage.immersions.site/ (develop branch)
+
+## Design sketches
+Figma document can be found here: https://www.figma.com/file/YGfH9g77Bh7WjfS7eYvEzP/Immersions?type=design&node-id=0%3A1&mode=design&t=oKYhhjmQ0R3Hj3bO-1
 
 ## Technical information
 The project is built using Tailwind CSS, Next.js 14 and Sanity.io (used for data storage and CMS). For the being it is hosted on Vercel which relies heavily on caching for performance reasons. In Next.js we're using the App-router and the Sanity Node SDK to request data. 
