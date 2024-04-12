@@ -44,9 +44,15 @@ export const partnerPage = defineType({
             }),
             blockContent(),
             defineField({
+              name: 'displayReadMoreLink',
+              title: 'Display Read More-Link?',
+              type: 'boolean',
+            }),
+            defineField({
               name: 'readMoreLink',
               title: 'Read More-Link',
               type: 'optionalLinkWithTitle',
+              hidden: ({ parent }) => !parent.displayReadMoreLink,
             }),
           ]
         }),

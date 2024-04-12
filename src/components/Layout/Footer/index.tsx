@@ -12,7 +12,7 @@ type Props = {
 
 export default function Footer({ data }: Props) {
   const partnersLink = resolveHref({ _type: 'partnerPage' })
-  const hasPrivacyPolicyLink = data?.privacyPolicyLink && hasLinkContent(data.privacyPolicyLink)
+  const hasPrivacyPolicyLink = data?.privacyPolicyLinkActive !== false &&data?.privacyPolicyLink && hasLinkContent(data.privacyPolicyLink)
   return (
     <footer className='pointer-events-auto'>
       <div className={`max-w-7xl mx-auto ${defaultGutterClass} pt-10 ${hasPrivacyPolicyLink ? 'pb-10' : 'pb-14'}`}>

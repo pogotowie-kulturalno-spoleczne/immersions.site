@@ -71,11 +71,19 @@ export const settings = defineType({
       group: 'footer',
     }),
     defineField({
+      name: 'privacyPolicyLinkActive',
+      title: 'Display privacy policy link?',
+      description: 'Whether the privacy policy link should be displayed in the footer.',
+      type: 'boolean',
+      group: 'footer',
+    }),
+    defineField({
       name: 'privacyPolicyLink',
       title: 'Privacy policy link',
       description: 'Link to a page with the privacy policy.',
       type: 'optionalLinkWithTitle',
       group: 'footer',
+      hidden: ({ document }) => !document?.displayPrivacyPolicyLink,
     }),
     defineField({
       name: 'indexSite',

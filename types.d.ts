@@ -127,6 +127,7 @@ declare global {
     partners: SinglePartnerDocument[]
     strategicPartners: SinglePartnerDocument[]
     strategicPartnersLink: Link
+    privacyPolicyLinkActive: boolean
     privacyPolicyLink: Link
   }
 
@@ -221,6 +222,7 @@ declare global {
   type AdditionalPartnerContentItem = {
     title: string
     content: TypedObject
+    displayReadMoreLink: boolean
     readMoreLink: LinkWithTitle
   }
 

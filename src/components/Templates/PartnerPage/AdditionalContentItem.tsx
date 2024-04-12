@@ -19,7 +19,7 @@ export default function AdditionalContentItem({ item, id }: Props) {
     <CollapsibleRow setOpen={setIsOpen} id={id ?? ''} title={item.title}>
       <div className='flex flex-col gap-y-6 mt-2 mb-4'>
         {item?.content && hasContent(item.content) && <PortableTextSection content={item.content} />}
-        {item?.readMoreLink && hasLinkContent(item.readMoreLink) && (
+        {item?.displayReadMoreLink !== false && item?.readMoreLink && hasLinkContent(item.readMoreLink) && (
           <div className='sm:flex'>
             <Link link={item.readMoreLink} isTabable={isOpen}>
               <BorderBox hover={true} className='px-4 py-2 md:py-0 font-euro-technic-extended uppercase text-center sm:text-left'>

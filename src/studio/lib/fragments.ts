@@ -148,6 +148,7 @@ export const partnerPageItem = groq`
   additionalContent[] {
     title,
     content,
+    displayReadMoreLink,
     readMoreLink {
       ${link}
     },
@@ -208,6 +209,7 @@ export const footerItems = groq`
   strategicPartnersLink {
     ${link}
   },
+  privacyPolicyLinkActive,
   privacyPolicyLink {
     ${link}
   },
