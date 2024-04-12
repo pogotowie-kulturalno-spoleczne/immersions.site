@@ -29,7 +29,7 @@ export default function CollapsibleRow({ id = '', title, children, initiallyOpen
           <div className='w-6 sm:w-12'>
             <PlusMinusIcon open={open} className='w-6 h-6 sm:w-10 sm:h-10 fill-offwhite' />
           </div>
-          <PageTitle size={2} className='text-xl sm:text-3xl lg:text-4xl'>
+          <PageTitle size={2} className='text-left text-xl sm:text-3xl lg:text-4xl'>
             {title}
           </PageTitle>
         </button>
