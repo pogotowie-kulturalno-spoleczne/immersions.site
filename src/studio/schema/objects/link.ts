@@ -12,7 +12,7 @@ const maybeSkipValidation = (context: any): boolean|undefined => {
   }
 }
 
-export const linkFields = (includeTitle: boolean = false) => [
+export const linkFields = (includeTitle: boolean = false, allowEmpty = false) => [
   includeTitle ? defineField({
     title: 'Title',
     name: 'title',
@@ -42,6 +42,9 @@ export const linkFields = (includeTitle: boolean = false) => [
     to: [{ type: 'page' }],
     hidden: ({ parent }) => parent?.type !== 'dynamicPage',
     validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
+      if (allowEmpty) {
+        return true
+      }
       if (maybeSkipValidation(context)) {
         return true
       }
@@ -120,7 +123,6 @@ export const link = defineType({
   type: 'object',
   options: {
     collapsible: true,
-    collapsed: true,
   },
   fields: linkFields(),
   preview: {
@@ -140,13 +142,66 @@ export const link = defineType({
   }
 });
 
+export const optionalLink = defineType({
+  name: 'optionalLink',
+  title: 'Link',
+  type: 'object',
+  options: {
+    collapsible: true,
+  },
+  fields: linkFields(false, true),
+  preview: {
+    select: {
+      type: 'type',
+      dynamicPage: 'dynamicPage.title',
+      listPage: 'listPage',
+      url: 'url',
+    },
+    prepare({ type, dynamicPage, listPage, url }) {
+      const byType = resolveTitleByLinkType({ type, dynamicPage, listPage, url })
+      if (byType) {
+        return byType;
+      }
+      return { title: 'Unknown link type' }
+    }
+  }
+})
+
+export const optionalLinkWithTitle = defineType({
+  name: 'optionalLinkWithTitle',
+  title: 'Link with title',
+  type: 'object',
+  options: {
+    collapsible: true,
+  },
+  fields: linkFields(true, true),
+  preview: {
+    select: {
+      title: 'title',
+      type: 'type',
+      dynamicPage: 'dynamicPage.title',
+      listPage: 'listPage',
+      url: 'url',
+    },
+    prepare({ title, type, dynamicPage, listPage, url }) {
+      if (title) {
+        return { title }
+      }
+      const byType = resolveTitleByLinkType({ type, dynamicPage, listPage, url })
+      if (byType) {
+        return byType;
+      }
+      return { title: 'Unknown link type' }
+    }
+  }
+})
+
 export const linkWithTitle = defineType({
   name: 'linkWithTitle',
   title: 'Link with title',
   type: 'object',
   options: {
     collapsible: true,
-    //collapsed: true,
   },
   fields: linkFields(true),
   preview: {

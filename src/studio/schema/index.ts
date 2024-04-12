@@ -8,7 +8,7 @@ import { blockContent } from './objects/blockContent'
 import textContent from './objects/textContent'
 import { settings } from './singletons/settings'
 import { frontPage } from './singletons/frontPage'
-import { linkWithTitle, link } from './objects/link'
+import { linkWithTitle, link, optionalLinkWithTitle, optionalLink } from './objects/link'
 import socialMediaLinks from './objects/socialMediaLinks'
 import { activityPage } from './singletons/activityPage'
 import { eventPage } from './singletons/eventPage'
@@ -36,6 +36,8 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   textContent,
   linkWithTitle,
   link,
+  optionalLinkWithTitle,
+  optionalLink,
   socialMediaLinks,
 
   // Singletons

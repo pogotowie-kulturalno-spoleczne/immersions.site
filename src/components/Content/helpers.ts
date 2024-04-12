@@ -3,6 +3,10 @@ import { listPages } from '@/studio/structure/constants'
 
 export const ionify = (string: string) => `${string ?? ''}`.replaceAll(/(ions)( |$)/gi, '<span class="font-semibold">$1</span>$2')
 
+export const hasLinkContent = (link: Link|LinkWithTitle): boolean => {
+  return link && (link?.dynamicPage || link?.listPage || link?.url) ? true : false
+}
+
 export const hasContent = (content: any) => (content && content.length) > 0 ? true : false
 
 type HrefProps = {

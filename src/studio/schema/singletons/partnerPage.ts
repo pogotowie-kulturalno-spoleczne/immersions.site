@@ -46,7 +46,7 @@ export const partnerPage = defineType({
             defineField({
               name: 'readMoreLink',
               title: 'Read More-Link',
-              type: 'linkWithTitle',
+              type: 'optionalLinkWithTitle',
             }),
           ]
         }),
