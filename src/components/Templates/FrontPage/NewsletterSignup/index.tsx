@@ -43,8 +43,13 @@ export default function NewsletterSignup ({ className, privacyPolicyLink, setOpe
     setError('')
   }, [])
 
-  const errorHandler = useCallback((message: string) => {
-    setError(message)
+  const errorHandler = useCallback((state: NewsletterSignupResult) => {
+    setError(state.message)
+    if (state.resubscribeUrl) {
+      setTimeout(() => {
+        window.open(state.resubscribeUrl, '_blank')
+      }, 2250)
+    }
   }, [])
 
   const successHandler = useCallback(() => {
@@ -76,7 +81,7 @@ export default function NewsletterSignup ({ className, privacyPolicyLink, setOpe
       if (state.success) {
         successHandler()
       } else {
-        errorHandler(state.message)
+        errorHandler(state)
       }
     })
   }

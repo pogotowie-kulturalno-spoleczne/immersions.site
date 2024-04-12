@@ -7,7 +7,18 @@ const schema = z.object({
   email: z.string().email(),
 })
 
-export const newsletterSignup = async (formData: FormData) => {  
+const getSignupFormUrl = async (listId: string): Promise<string | false> => {
+  try {
+    const { mailchimp } = await getClient()
+    const signupForms = await mailchimp.lists.getListSignupForms(listId)
+    const signupForm = signupForms?.signup_forms?.[0]
+    return signupForm?.signup_form_url
+  } catch(error) {
+    return false;
+  } 
+}
+
+export const newsletterSignup = async (formData: FormData): Promise<NewsletterSignupResult> => {  
   const email = formData.get('email')
 
   const validatedFields = schema.safeParse({
@@ -21,8 +32,9 @@ export const newsletterSignup = async (formData: FormData) => {
     }
   }
 
+  const { mailchimp, config } = await getClient()
+
   try {
-    const { mailchimp, config } = await getClient()
 
     let response = await mailchimp.searchMembers.search(email);
     if (response?.exact_matches?.total_items > 0) {
@@ -43,6 +55,22 @@ export const newsletterSignup = async (formData: FormData) => {
       success: true
     }
   } catch (error: any) {
+    
+    if (error?.response?.body.title === 'Forgotten Email Not Subscribed') {
+      const signupFormUrl = await getSignupFormUrl(config.listId)
+      if (signupFormUrl) {
+        return {
+          message: 'Email must resubscribe to list',
+          resubscribeUrl: signupFormUrl,
+          success: false,
+        }
+      } else {
+        return {
+          message: 'Email is permanently unsubscribed',
+          success: false,
+        }
+      }
+    }
     if (error?.response?.body.title === 'Member Exists') {
       return {
         message: 'Email already signed up',

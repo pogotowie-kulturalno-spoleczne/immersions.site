@@ -336,4 +336,11 @@ declare global {
     title: string
     href: string
   }
+
+  // ASSORTED TYPES
+  type NewsletterSignupResult = {
+    message: string
+    resubscribeUrl?: string
+    success: boolean
+  }
 }
