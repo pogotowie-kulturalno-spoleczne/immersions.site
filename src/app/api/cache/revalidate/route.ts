@@ -6,7 +6,7 @@ import { parseBody } from 'next-sanity/webhook'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0;
-const tags = ['frontPage', 'sitemap', 'eventPage', 'partnerPage', 'recordingPage', 'activityPage', 'pages', 'partnerPages', 'navigation']
+const tags = ['frontPage', 'sitemap', 'eventPage', 'partnerPage', 'recordingPage', 'activityPage', 'pages', 'partnerPages', 'navigation', 'footer']
 
 const revalidateAll = () => {
   tags.map(revalidateTag)
