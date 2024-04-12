@@ -11,7 +11,7 @@ This is a Next.js app that serves as the webpage for Immersions, the European hy
 ## Onboarding
 As a developer you should get access to:
 - The Github repository
-- Sanity.io (for project settings and access to the CMS called Sanity Stuid)
+- Sanity.io (for project settings and access to the CMS called Sanity Studio)
 - Vercel (deployment and hosting)
 
 ## Deployment
