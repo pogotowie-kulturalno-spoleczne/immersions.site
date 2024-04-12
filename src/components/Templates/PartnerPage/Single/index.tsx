@@ -43,7 +43,7 @@ export default function SinglePartnerPage ({
               <div className='hidden sm:block'>
                 <BorderBox className='px-4 flex justify-between gap-x-6 font-extralight uppercase'>
                   {data.page.links.map((link, index) => (
-                    <Link key={index} href={link.url} target='_blank'>{link.title}</Link>
+                    <Link key={index} href={link.url} target='_blank' className='hover:underline'>{link.title}</Link>
                   ))}
                 </BorderBox>
               </div>
