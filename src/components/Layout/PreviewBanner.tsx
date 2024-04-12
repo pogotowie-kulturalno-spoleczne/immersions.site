@@ -1,11 +1,11 @@
 'use client'
 
-import { useSearchParams } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 import { defaultGutterClass } from '../constants'
 
 const PreviewBanner = () => {
   const searchParams = useSearchParams()
-  const redirectTo = typeof window !== 'undefined' ? window.location.href : false
+  const redirectTo = usePathname()
   return (
     <>
       {searchParams.get('preview') !== 'true' && (
