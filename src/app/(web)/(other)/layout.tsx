@@ -10,12 +10,14 @@ export default async function Layout({
 }) {
   const layoutData = await getLayoutData()
   return (
-    <div className='relative z-10'>
-      <HeaderContainer>
-        <Header navigation={layoutData.navigation} />
-      </HeaderContainer>
-      {children}
-      <Footer data={layoutData.footer} />
+    <div className='relative z-10 min-h-screen flex flex-col gap-y-12'>
+      <div>
+        <HeaderContainer>
+          <Header navigation={layoutData.navigation} />
+        </HeaderContainer>
+        {children}
+      </div>
+      <Footer className='flex-grow flex flex-col justify-end' data={layoutData.footer} />
     </div>
   )
 }

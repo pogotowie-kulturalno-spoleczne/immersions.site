@@ -13,6 +13,7 @@ export const getLayoutData = async (): Promise<ResolvedLayoutData> => {
   }
 }
 
+/*
 export const getNavigation = async (): Promise<SanityNavigationItem[]> => {
   const navigation = await sanityFetch<SanityNavigation>({
     query: navigationQuery,
@@ -20,3 +21,4 @@ export const getNavigation = async (): Promise<SanityNavigationItem[]> => {
   })
   return resolveNavigationItems(navigation)
 }
+*/
