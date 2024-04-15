@@ -27,6 +27,15 @@ const maybeSkipValidation = (context: any): boolean|undefined => {
   }
 }
 
+const listPageOptions = () => {
+  return Object.entries(listPages).map(([key, value]) => {
+    return {
+      title: value.title,
+      value: key,
+    }
+  })
+}
+
 export const linkFields = (includeTitle: boolean = false, allowEmpty = false) => [
   includeTitle ? defineField({
     title: 'Title',
@@ -75,12 +84,7 @@ export const linkFields = (includeTitle: boolean = false, allowEmpty = false) =>
     type: 'string',
     description: 'An internal page that lists items. Use the dropdown to select a page.',
     options: {
-      list: Object.entries(listPages).map(([key, value]) => {
-        return {
-          title: value.title,
-          value: key,
-        }
-      })
+      list: listPageOptions()
     },
     hidden: ({ parent }) => parent?.type !== 'listPage',
     validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
