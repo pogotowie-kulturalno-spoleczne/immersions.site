@@ -355,11 +355,11 @@ declare global {
   type ListPageTypes = EventPage | ActivityPage | PartnerPage | RecordingPage
   type ListPageDocumentTypes = EventPageDocument | ActivityPageDocument | PartnerPageDocument | RecordingPageDocument
 
-
   type AllPageTypes = SinglePartnerPage | DynamicPage | SingletonPageTypes
 
-  type SlugableSubPageTypes = SinglePartnerPage | DynamicPage | PartnerPage | EventPage | ActivityPage | RecordingPage
-  type SlugableSubPageDocumentTypes = SinglePartnerDocument | PageDocument | PartnerPageDocument | EventPageDocument | ActivityPageDocument | RecordingPageDocument
+  type AllSlugableSubPageTypes = SinglePartnerPage | DynamicPage | PartnerPage | EventPage | ActivityPage | RecordingPage
+  type AllSlugableSubPageDocumentTypes = SinglePartnerDocument | PageDocument | PartnerPageDocument | EventPageDocument | ActivityPageDocument | RecordingPageDocument
+
   type AllSlugablePageTypes = SinglePartnerPage | DynamicPage | SingletonPageTypes
   type AllSlugablePageDocumentTypes = SinglePartnerDocument | PageDocument | SingletonPageDocumentTypes
   

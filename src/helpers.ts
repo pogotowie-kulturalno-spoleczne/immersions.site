@@ -58,7 +58,7 @@ export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
   }
 }
 
-export const generatePageMetadata = (data: SlugableSubPageTypes, fallbackTitle?: string) => {
+export const generatePageMetadata = (data: AllSlugableSubPageTypes, fallbackTitle?: string) => {
   return {
     robots: generateRobots(data.page.seo, data.settings?.seo),
     title: data.page.pageTitle ?? buildPageTitle(data.page.title ?? fallbackTitle ?? '', data.settings?.seo),
