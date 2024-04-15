@@ -32,7 +32,7 @@ export default function FrontPage({
         <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-16 sm:gap-y-32 gap-x-12 justify-center'>
           <HeaderTextWithSymbol data={data} />
         </div>
-        <div className={`frontPageGrid-aboveTheFold flex flex-col-reverse items-stretch sm:flex-col lg:flex-row items-center ${data.page.newsletterSignupActive ? 'justify-between' : 'justify-center'}`}>
+        <div className={`frontPageGrid-aboveTheFold flex flex-col-reverse items-stretch sm:flex-col lg:flex-row ${data.page.newsletterSignupActive ? 'justify-between' : 'justify-center'}`}>
           {data.page.newsletterSignupActive ? (
             <>
               <div className='lg:w-[45%] hidden lg:flex'></div>
