@@ -19,7 +19,7 @@ export default function FrontPage({
 }: {
   data: FrontPage
 }) {
-  const navigation = resolveNavigationItems(data.settings)
+  const navigation = resolveNavigationItems(data.settings.navigation)
   const [newsletterFormOpen, setNewsletterFormOpen] = useState<boolean>(false)
   const setPageTitle = usePageStore((state) => state.setPageTitle)
   useEffect(() => setPageTitle(''), [setPageTitle])

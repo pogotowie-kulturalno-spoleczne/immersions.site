@@ -123,7 +123,6 @@ declare global {
     buttonStyle: boolean
   }
 
-
   // SETTINGS
   type FooterData = {
     fundingNoteLink: LinkWithTitle
@@ -132,31 +131,6 @@ declare global {
     strategicPartnersLink: Link
     privacyPolicyLinkActive: boolean
     privacyPolicyLink: Link
-  }
-
-  type SanityNavigation = {
-    menuItems: LinkWithTitle[]
-    activityPage: ActivityPageDocument
-    eventPage: EventPageDocument
-    partnerPage: PartnerPageDocument
-    recordingPage: RecordingPageDocument
-  }
-
-  type LayoutData = {
-    footer: FooterData
-    navigation: SanityNavigation
-  }
-
-  type ResolvedLayoutData = {
-    footer: FooterData
-    navigation: SanityNavigationItem[]
-  }
-
-  type SanityNavigationItem = {
-    title: string
-    href: string
-    relativeUrl: string
-    target: string
   }
 
   type MailchimpConfig = {
@@ -168,6 +142,33 @@ declare global {
   type SiteSettings = {
     seo: GlobalSeo
   } & FooterData & SanityNavigation & MailchimpConfig
+
+  // NAVIGATION / LAYOUT DATA
+  type LayoutData = {
+    footer: FooterData
+    navigation: SanityNavigationItem[]
+  }
+  type ResolvedLayoutData = {
+    footer: FooterData
+    navigation: ResolvedSanityNavigation
+  }
+
+
+  type SanityNavigation = {
+    navigation: SanityNavigationItem[]
+  }
+  type ResolvedSanityNavigation = ResolvedSanityNavigationItem[]
+  
+  type SanityNavigationItem = LinkWithTitle
+  type ResolvedSanityNavigationItem = {
+    title: string
+    href: string
+    relativeUrl: string
+    target: string
+  }
+  
+  
+  
 
 
   // PAGE METADATA TYPES

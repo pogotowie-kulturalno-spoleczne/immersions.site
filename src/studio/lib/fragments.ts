@@ -257,13 +257,8 @@ export const mailchimpConfig = groq`
   },
 `
 
-export const layoutData = groq`
-  'menuItems': ${navigationItems}
-  ${footerItems}
-`
-
 export const settings = groq`
-  'menuItems': ${navigationItems}
+  'navigation': ${navigationItems}
   ${globalSeoFields}
   ${footerItems}
   ${mailchimpConfig}

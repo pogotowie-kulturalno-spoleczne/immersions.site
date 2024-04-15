@@ -1,7 +1,7 @@
 'use client'
 
 import tt from '@/app/styling/TransparentText.module.scss'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { defaultGutterClass } from '../../constants'
 import { usePathname } from 'next/navigation'
 import CrossIcon from '../../Icons/CrossIcon'
@@ -10,7 +10,7 @@ import HeaderTitle from './HeaderTitle'
 import VideoControl from './VideoControl'
 
 type Props = {
-  navigation: SanityNavigationItem[]
+  navigation: ResolvedSanityNavigationItem[]
   pageTitle: string
 }
 

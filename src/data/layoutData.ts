@@ -1,6 +1,6 @@
 import { resolveNavigationItems } from '@/components/Content/helpers'
 import { sanityFetch } from '@/studio/lib/fetch'
-import { layoutDataQuery, navigationQuery } from '@/studio/lib/queries'
+import { layoutDataQuery } from '@/studio/lib/queries'
 
 export const getLayoutData = async (): Promise<ResolvedLayoutData> => {
   const data = await sanityFetch<LayoutData>({
@@ -12,13 +12,3 @@ export const getLayoutData = async (): Promise<ResolvedLayoutData> => {
     footer: data?.footer,
   }
 }
-
-/*
-export const getNavigation = async (): Promise<SanityNavigationItem[]> => {
-  const navigation = await sanityFetch<SanityNavigation>({
-    query: navigationQuery,
-    tags: ['navigation'],
-  })
-  return resolveNavigationItems(navigation)
-}
-*/

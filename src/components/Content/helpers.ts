@@ -136,10 +136,10 @@ export const resolveLinkHref = (link: Link|LinkWithTitle): any => {
   return ''
 }
 
-export const resolveNavigationItems = (navigation: SanityNavigation): SanityNavigationItem[] => {
-  const items: SanityNavigationItem[] = []
-  if (navigation?.menuItems) {
-    for (const item of navigation.menuItems) {
+export const resolveNavigationItems = (menuItems: SanityNavigationItem[]): ResolvedSanityNavigationItem[] => {
+  const items: ResolvedSanityNavigationItem[] = []
+  if (menuItems) {
+    for (const item of menuItems) {
       const target = item.targetBlank ? '_blank' : '_self'
       const title = resolveLinkTitle(item)
       switch (item.type) {
