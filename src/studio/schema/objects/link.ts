@@ -148,8 +148,8 @@ export const link = defineType({
   fields: linkFields(),
   preview: {
     select: linkPreviewObject(),
-    prepare(link: Link) {
-      const byType = resolveTitleByLinkType(link)
+    prepare(link) {
+      const byType = resolveTitleByLinkType(link as Link)
       if (byType) {
         return byType;
       }
@@ -168,8 +168,8 @@ export const optionalLink = defineType({
   fields: linkFields(false, true),
   preview: {
     select: linkPreviewObject(),
-    prepare(link: Link) {
-      const byType = resolveTitleByLinkType(link)
+    prepare(link) {
+      const byType = resolveTitleByLinkType(link as Link)
       if (byType) {
         return byType;
       }
@@ -188,9 +188,8 @@ export const optionalLinkWithTitle = defineType({
   fields: linkFields(true, true),
   preview: {
     select: linkPreviewObject(true),
-    prepare(link: LinkWithTitle) {
-      // TODO: Add title to the preview
-      const byType = resolveTitleByLinkType(link)
+    prepare(link) {
+      const byType = resolveTitleByLinkType(link as LinkWithTitle)
       if (byType) {
         return byType;
       }
@@ -209,12 +208,8 @@ export const linkWithTitle = defineType({
   fields: linkFields(true),
   preview: {
     select: linkPreviewObject(true),
-    prepare(link: LinkWithTitle) {
-      // TODO: Add title to the preview
-      /*if (title) {
-        return { title }
-      }*/
-      const byType = resolveTitleByLinkType(link)
+    prepare(link) {
+      const byType = resolveTitleByLinkType(link as LinkWithTitle)
       if (byType) {
         return byType;
       }
@@ -222,12 +217,3 @@ export const linkWithTitle = defineType({
     }
   }
 });
-
-/*if (title) {
-  return { title }
-}
-const byType = resolveTitleByLinkType({ type, dynamicPage, listPage, url })
-if (byType) {
-  return byType;
-}
-return { title: 'Unknown link type' }*/

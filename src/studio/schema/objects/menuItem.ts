@@ -8,8 +8,8 @@ export default defineType({
   fields: linkFields(true),
   preview: {
     select: linkPreviewObject(true),
-    prepare(link: LinkWithTitle) {
-      const byType = resolveTitleByLinkType(link)
+    prepare(link) {
+      const byType = resolveTitleByLinkType(link as LinkWithTitle)
       if (byType) {
         return byType;
       }
