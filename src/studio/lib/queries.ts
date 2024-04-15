@@ -40,7 +40,7 @@ export const sitemapQuery = groq `{
 
 export const layoutDataQuery = groq `${settingsQuery} {
   'footer': { ${footerItems} },
-  'navigation': ${navigationItems},
+  'navigation': ${navigationItems}
 }`
 
 export const recordingPageQuery = groq`{
