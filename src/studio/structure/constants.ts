@@ -2,10 +2,10 @@ export const singletonTypes = new Set(['settings', 'frontPage', 'activityPage', 
 export const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
 
 type ListPages = {
-  eventPage: StaticPage
-  activityPage: StaticPage
-  partnerPage: StaticPage
-  recordingPage: StaticPage
+  eventPage: StaticListPage
+  activityPage: StaticListPage
+  partnerPage: StaticListPage
+  recordingPage: StaticListPage
 }
 
 export const listPages: ListPages = {

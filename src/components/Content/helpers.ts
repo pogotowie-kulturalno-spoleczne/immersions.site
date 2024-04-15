@@ -9,6 +9,10 @@ export const hasLinkContent = (link: Link|LinkWithTitle): boolean => {
 
 export const hasContent = (content: any) => (content && content.length) > 0 ? true : false
 
+const getListPageFromType = (type: ListPageTypeStrings): StaticListPage | undefined => {
+  return Object.values(listPages).find((page: StaticListPage) => page.type === type)
+}
+
 type HrefProps = {
   _type: string
   slug?: string | null | undefined
@@ -33,7 +37,7 @@ export const resolveHref = ({ _type, slug }: HrefProps, absoluteUrl: boolean = f
     case 'activityPage':
     case 'recordingPage':
     case 'eventPage':
-      return `${baseUrl}${Object.values(listPages).find((page: StaticPage) => page.type === _type)?.slug}`
+      return `${baseUrl}${getListPageFromType(_type)?.slug}`
   }
 }
 
@@ -55,18 +59,18 @@ export const decodeSanityAsset = (assetObject: ImageAsset): any|undefined => {
   }
 }
 
-export const getSingletonPageUrl = (name: string, slug?: string): string | undefined => {
-  const page = Object.values(listPages).find((page: StaticPage) => page.type === name)
+export const getSingletonPageUrl = (name: ListPageTypeStrings, slug?: string): string | undefined => {
+  const page = getListPageFromType(name)
   if (page) {
     return getProductionUrl(`/${page?.slug}${slug ? `/${slug}` : ''}`)
   }
 }
 
-export const resolveListPageObject = (listPage: ListPageTypeStrings): StaticPage|undefined => {
+export const resolveListPageObject = (listPage: ListPageTypeStrings): StaticListPage | undefined => {
   if (listPages?.[listPage]) {
     return listPages[listPage]
   }
-  return Object.values(listPages).find((page: StaticPage) => page.slug === listPage) // Fallback to old data
+  return Object.values(listPages).find((page: StaticListPage) => page.slug === listPage) // Fallback to old data
 }
 
 export const getTitleFromLink = (link: Link|LinkWithTitle): string | undefined => {

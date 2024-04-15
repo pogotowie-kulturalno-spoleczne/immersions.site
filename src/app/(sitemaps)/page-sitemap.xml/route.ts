@@ -37,7 +37,7 @@ export async function GET() {
   }
 
   // Static pages
-  Object.values(listPages).forEach(({ slug, type }: StaticPage) => {
+  Object.values(listPages).forEach(({ slug, type }: StaticListPage) => {
     const page = data[type] as ListPageDocumentTypes | undefined
     if (page && page?.seo?.indexPage !== false) {
       pages.push({

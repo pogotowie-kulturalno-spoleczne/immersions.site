@@ -13,7 +13,7 @@ export const validateSlug = (slug: Slug): CustomValidatorResult => {
 
   // Ensure slug is not reserved for a list page
   const current = slug.current.replace(/^\/+|\/+$/g, '')
-  const reservedSlugs = Object.values(listPages).map((page: StaticPage) => page.slug)
+  const reservedSlugs = Object.values(listPages).map((page: StaticListPage) => page.slug)
 
   for (const reservedSlug of reservedSlugs) {
     const regex = new RegExp(`^${reservedSlug}(|\/.*)$`)

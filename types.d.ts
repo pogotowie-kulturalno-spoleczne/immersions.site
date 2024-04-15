@@ -340,7 +340,7 @@ declare global {
   } & GlobalData
 
   // STATIC PAGE LIST TYPES
-  type StaticPage = {
+  type StaticListPage = {
     title: string
     slug: string
     type: ListPageTypeStrings
