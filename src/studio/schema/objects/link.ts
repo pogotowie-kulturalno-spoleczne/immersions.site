@@ -1,5 +1,20 @@
+import { getTitleFromLink, resolveListPageObject, resolveListPageTitle } from '@/components/Content/helpers';
 import { listPages } from '@/studio/structure/constants'
 import { CustomValidatorResult, FieldDefinition, defineField, defineType } from 'sanity'
+
+export const linkPreviewObject = (includeTitle: boolean = false) => {
+  const fields: any = {
+    type: 'type',
+    dynamicPage: 'dynamicPage.title',
+    listPage: 'listPage',
+    listPageObject: 'listPageObject',
+    url: 'url',
+  };
+  if (includeTitle) {
+    fields.title = 'title';
+  }
+  return fields;
+}
 
 const maybeSkipValidation = (context: any): boolean|undefined => {
   // Context based validation, not sure how to move this to the upper levels of the field hierarchy
@@ -10,6 +25,15 @@ const maybeSkipValidation = (context: any): boolean|undefined => {
       }
       break
   }
+}
+
+const listPageOptions = () => {
+  return Object.entries(listPages).map(([key, value]) => {
+    return {
+      title: value.title,
+      value: key,
+    }
+  })
 }
 
 export const linkFields = (includeTitle: boolean = false, allowEmpty = false) => [
@@ -60,7 +84,7 @@ export const linkFields = (includeTitle: boolean = false, allowEmpty = false) =>
     type: 'string',
     description: 'An internal page that lists items. Use the dropdown to select a page.',
     options: {
-      list: listPages,
+      list: listPageOptions()
     },
     hidden: ({ parent }) => parent?.type !== 'listPage',
     validation: Rule => Rule.custom((value: any, context: any): CustomValidatorResult => {
@@ -96,22 +120,23 @@ export const linkFields = (includeTitle: boolean = false, allowEmpty = false) =>
   }),
 ].filter(Boolean) as FieldDefinition[]
 
-export const resolveTitleByLinkType = ({ type, dynamicPage, listPage, url }: BaseLink): any|undefined => {
+export const resolveTitleByLinkType = (link: Link|LinkWithTitle): any|undefined => {
+  const title = getTitleFromLink(link)
+  const { type, dynamicPage, url } = link
   switch (type) {
     case 'dynamicPage':
       return {
-        title: dynamicPage,
+        title: title ?? dynamicPage,
         subtitle: 'Page',
       }
     case 'listPage':
-      const title = listPages.find((page) => page.value === listPage)?.title
       return {
-        title,
+        title: title ?? resolveListPageTitle(link),
         subtitle: 'List Page',
       }
     case 'url':
       return {
-        title: url,
+        title: title ?? url,
         subtitle: 'URL',
       }
   }
@@ -126,14 +151,9 @@ export const link = defineType({
   },
   fields: linkFields(),
   preview: {
-    select: {
-      type: 'type',
-      dynamicPage: 'dynamicPage.title',
-      listPage: 'listPage',
-      url: 'url',
-    },
-    prepare({ type, dynamicPage, listPage, url }) {
-      const byType = resolveTitleByLinkType({ type, dynamicPage, listPage, url })
+    select: linkPreviewObject(),
+    prepare(link) {
+      const byType = resolveTitleByLinkType(link as Link)
       if (byType) {
         return byType;
       }
@@ -151,14 +171,9 @@ export const optionalLink = defineType({
   },
   fields: linkFields(false, true),
   preview: {
-    select: {
-      type: 'type',
-      dynamicPage: 'dynamicPage.title',
-      listPage: 'listPage',
-      url: 'url',
-    },
-    prepare({ type, dynamicPage, listPage, url }) {
-      const byType = resolveTitleByLinkType({ type, dynamicPage, listPage, url })
+    select: linkPreviewObject(),
+    prepare(link) {
+      const byType = resolveTitleByLinkType(link as Link)
       if (byType) {
         return byType;
       }
@@ -176,18 +191,9 @@ export const optionalLinkWithTitle = defineType({
   },
   fields: linkFields(true, true),
   preview: {
-    select: {
-      title: 'title',
-      type: 'type',
-      dynamicPage: 'dynamicPage.title',
-      listPage: 'listPage',
-      url: 'url',
-    },
-    prepare({ title, type, dynamicPage, listPage, url }) {
-      if (title) {
-        return { title }
-      }
-      const byType = resolveTitleByLinkType({ type, dynamicPage, listPage, url })
+    select: linkPreviewObject(true),
+    prepare(link) {
+      const byType = resolveTitleByLinkType(link as LinkWithTitle)
       if (byType) {
         return byType;
       }
@@ -205,18 +211,9 @@ export const linkWithTitle = defineType({
   },
   fields: linkFields(true),
   preview: {
-    select: {
-      title: 'title',
-      type: 'type',
-      dynamicPage: 'dynamicPage.title',
-      listPage: 'listPage',
-      url: 'url',
-    },
-    prepare({ title, type, dynamicPage, listPage, url }) {
-      if (title) {
-        return { title }
-      }
-      const byType = resolveTitleByLinkType({ type, dynamicPage, listPage, url })
+    select: linkPreviewObject(true),
+    prepare(link) {
+      const byType = resolveTitleByLinkType(link as LinkWithTitle)
       if (byType) {
         return byType;
       }

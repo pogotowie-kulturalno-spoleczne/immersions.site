@@ -1,5 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
-import { blockContent, seoFields, title } from '../defaults'
+import { blockContent, pageMetaFields, seoFields, title } from '../defaults'
 
 export const partnerPage = defineType({
   name: 'partnerPage',
@@ -7,7 +7,7 @@ export const partnerPage = defineType({
   type: 'document',
   groups: [
     { title: 'Content', name: 'content', default: true },
-    { title: 'SEO', name: 'seo' },
+    { title: 'Meta', name: 'meta' },
   ],
   fields: [
     title({ group: 'content' }),
@@ -59,6 +59,7 @@ export const partnerPage = defineType({
       ],
       group: 'content',
     }),
-    seoFields({ group: 'seo' })
+    ...pageMetaFields({ group: 'meta' }),
+    seoFields({ group: 'meta' })
   ],
 })

@@ -4,7 +4,7 @@ import tt from '@/app/styling/TransparentText.module.scss'
 
 type Props = {
   isTabable?: boolean,
-  menuItem: SanityNavigationItem,
+  menuItem: ResolvedSanityNavigationItem,
   setAllOtherDisabled: (value: boolean) => void,
   allOtherDisabled: boolean,
   pathname: string

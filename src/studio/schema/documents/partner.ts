@@ -1,6 +1,6 @@
 import { Rule, defineArrayMember, defineField, defineType } from 'sanity';
 import { DocumentsIcon } from '@sanity/icons';
-import { title, slug, blockContent, textContent, seoFields } from '../defaults';
+import { title, slug, blockContent, textContent, seoFields, pageMetaFields } from '../defaults';
 
 export const partner = defineType({
   name: 'partner',
@@ -10,7 +10,7 @@ export const partner = defineType({
   groups: [
     { title: 'Content', name: 'content', default: true },
     { title: 'Logo', name: 'logo' },
-    { title: 'SEO', name: 'seo' },
+    { title: 'Meta', name: 'meta' },
   ],
   fields: [
     title({ group: 'content' }),
@@ -77,7 +77,8 @@ export const partner = defineType({
       type: 'image',
       group: 'logo',
     }),
-    seoFields({ group: 'seo' }),
+    ...pageMetaFields({ group: 'meta' }),
+    seoFields({ group: 'meta' }),
   ],
   preview: {
     select: {

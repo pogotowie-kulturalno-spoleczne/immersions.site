@@ -37,11 +37,11 @@ export async function GET() {
   }
 
   // Static pages
-  listPages.forEach(({ value, type }: StaticPage) => {
-    const page = data[type] as SingletonDocument | undefined
+  Object.values(listPages).forEach(({ slug, type }: StaticListPage) => {
+    const page = data[type] as ListPageDocumentTypes | undefined
     if (page && page?.seo?.indexPage !== false) {
       pages.push({
-        loc: `${productionUrl}/${value}`,
+        loc: `${productionUrl}/${slug}`,
         priority: 0.7,
         changefreq: 'monthly',
         lastmod: page._updatedAt ?? page._createdAt,
@@ -50,12 +50,11 @@ export async function GET() {
   });
 
   // Partners
-  const partnerStaticPage = listPages.find(({ type }) => type === 'partnerPage');
-  const partnerPrefix = partnerStaticPage ? partnerStaticPage.value : 'partners';
+  const partnerPageSlug = listPages.partnerPage.slug
   data.partners.forEach((partner: SinglePartnerDocument) => {
     if (partner?.seo?.indexPage !== false) {
       pages.push({
-        loc: `${productionUrl}/${partnerPrefix}/${partner.slug.current}`,
+        loc: `${productionUrl}/${partnerPageSlug}/${partner.slug.current}`,
         priority: 0.6,
         changefreq: 'monthly',
         lastmod: partner._updatedAt ?? partner._createdAt,

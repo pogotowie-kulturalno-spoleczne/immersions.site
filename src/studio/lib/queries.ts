@@ -40,21 +40,7 @@ export const sitemapQuery = groq `{
 
 export const layoutDataQuery = groq `${settingsQuery} {
   'footer': { ${footerItems} },
-  'navigation': {
-    'menuItems': ${navigationItems}
-    'activityPage': ${activityPageBaseQuery} { title },
-    'eventPage': ${eventPageBaseQuery} { title },
-    'partnerPage': ${partnerPageBaseQuery} { title },
-    'recordingPage': ${recordingPageBaseQuery} { title },
-  }
-}`
-
-export const navigationQuery = groq `${settingsQuery} {
-  'menuItems': ${navigationItems}
-  'activityPage': ${activityPageBaseQuery} { title },
-  'eventPage': ${eventPageBaseQuery} { title },
-  'partnerPage': ${partnerPageBaseQuery} { title },
-  'recordingPage': ${recordingPageBaseQuery} { title },
+  'navigation': ${navigationItems}
 }`
 
 export const recordingPageQuery = groq`{

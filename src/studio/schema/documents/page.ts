@@ -1,6 +1,6 @@
 import { defineType } from 'sanity'
 import { DocumentsIcon } from '@sanity/icons'
-import { title, slug, blockContent, seoFields } from '../defaults';
+import { title, slug, blockContent, seoFields, pageMetaFields } from '../defaults';
 
 export const page = defineType({
   name: 'page',
@@ -9,13 +9,14 @@ export const page = defineType({
   icon: DocumentsIcon,
   groups: [
     { title: 'Content', name: 'content', default: true },
-    { title: 'SEO', name: 'seo' },
+    { title: 'Meta', name: 'meta' },
   ],
   fields: [
     title({ group: 'content' }),
     slug({ group: 'content'}),
     blockContent({ group: 'content' }),
-    seoFields({ group: 'seo' }),
+    ...pageMetaFields({ group: 'meta' }),
+    seoFields({ group: 'meta' }),
   ],
   preview: {
     select: {

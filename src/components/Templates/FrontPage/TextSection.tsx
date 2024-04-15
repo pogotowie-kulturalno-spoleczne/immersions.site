@@ -1,6 +1,6 @@
 import Link from '@/components/Content/Link';
 import PortableTextSection from '@/components/Content/PortableTextSection';
-import { hasContent } from '@/components/Content/helpers';
+import { hasContent, hasLinkContent } from '@/components/Content/helpers';
 import Section from '@/components/Layout/Section';
 import { TypedObject } from 'sanity';
 
@@ -11,7 +11,7 @@ type Props = {
 export default function TextSection({ page }: Props) {
   return (
     <>
-      {(hasContent(page.content) || page.ctaLink) && (
+      {(hasContent(page.content) || hasLinkContent(page?.ctaLink)) && (
         <Section>
           <div className='mx-auto max-w-2xl text-center flex flex-col gap-y-6'>
             {page?.content && hasContent(page.content) && (
@@ -25,15 +25,9 @@ export default function TextSection({ page }: Props) {
                 />
               </div>
             )}
-          </div>
-          
+          </div>  
         </Section>
       )}
-
-
-
-        
-    
     </>
   )
 }

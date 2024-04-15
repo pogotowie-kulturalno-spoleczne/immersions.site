@@ -1,14 +1,6 @@
-import { defaultDescription, defaultTitle, titleDelimiter } from '@/constants'
 import { Metadata } from 'next'
 import { OpenGraph } from 'next/dist/lib/metadata/types/opengraph-types'
 import { resolveHref } from './components/Content/helpers'
-
-export const buildTitle = (title: string): string => {
-  if (title) {
-    return `${title} ${titleDelimiter} ${defaultTitle}`
-  }
-  return defaultTitle
-}
 
 export const scrollBelowFold = (e: React.MouseEvent<HTMLElement>) => {
   const element = (e.target as HTMLElement)?.closest('header')
@@ -33,40 +25,44 @@ const generateRobots = (pageSeo: Seo, globalSeo: GlobalSeo): Robots => {
   return { index: true, follow: true }
 }
 
-export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
-  return {
-    robots: generateRobots(data.page.seo, data.settings?.seo),
-    title: `${defaultTitle} ${titleDelimiter} ${defaultDescription}`,
-    description: defaultDescription,
-    openGraph: generateOpenGraphMetadata(data.page, data.settings?.seo, defaultTitle)
-  }
-}
-
 export const generateNotFoundMetadata = (subjectName?: string): Metadata => {
   return {
-    title: buildTitle(`Could not find ${subjectName ?? 'page'}`)
+    title: buildPageTitle(`Could not find ${subjectName ?? 'page'}`)
   }
 }
 
-export const generateOpenGraphMetadata = (page: any, globalSeo?: GlobalSeo, title?: string): OpenGraph => {
+export const buildPageTitle = (title: string, seo?: GlobalSeo): string => {
+  const prefix = seo?.siteTitle
+  return prefix ? [title, prefix].join(` ${seo?.titleDelimiter ?? ''} `) : title
+}
+
+export const generateOpenGraphMetadata = (page: AllSlugablePageDocumentTypes, globalSeo?: GlobalSeo): OpenGraph => {
   return {
     url: resolveHref({
       _type: page?._type,
       slug: page?.slug?.current
     }, true),
     type: 'website',
-    title: page?.seo?.metaTitle ?? title ?? globalSeo?.metaTitle,
+    title: page?.seo?.metaTitle ?? globalSeo?.metaTitle ?? globalSeo?.siteTitle,
     description: page?.seo?.metaDescription ?? globalSeo?.metaDescription,
     images: [ page?.seo?.openGraphImage?.asset.url ?? globalSeo?.openGraphImage?.asset.url ],
   }
 }
 
-export const generatePageMetadata = (data: AllPageTypes, fallbackTitle?: string) => {
-  const title = buildTitle(data.page.title ?? fallbackTitle ?? '')  
+export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
   return {
+    title: data.page?.pageTitle ?? data.settings?.seo?.siteTitle,
+    description: data.page.pageDescription,
     robots: generateRobots(data.page.seo, data.settings?.seo),
-    title,
-    description: '',
+    openGraph: generateOpenGraphMetadata(data.page, data.settings?.seo)
+  }
+}
+
+export const generatePageMetadata = (data: AllSlugableSubPageTypes, fallbackTitle?: string) => {
+  return {
+    title: data.page.pageTitle ?? buildPageTitle(data.page.title ?? fallbackTitle ?? '', data.settings?.seo),
+    description: data.page.pageDescription,
+    robots: generateRobots(data.page.seo, data.settings?.seo),
     openGraph: generateOpenGraphMetadata(data.page, data.settings?.seo),
   }
 }

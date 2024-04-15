@@ -1,4 +1,13 @@
+import { frontPageSlug } from '@/constants'
 import { groq } from 'next-sanity'
+import { listPages } from '../structure/constants'
+
+const generateStaticSlugField = (type: string) => groq`
+  'slug': {
+    '_type': 'slug',
+    'current': '${type}',
+  },
+`
 
 export const pageMeta = groq`
   _type,
@@ -26,6 +35,8 @@ const seoFields = groq`
 `
 
 export const globalSeoBaseFields = groq`
+  siteTitle,
+  titleDelimiter,
   indexSite,
   ...seo {
     ${seoBaseFields}
@@ -58,9 +69,15 @@ const content = groq`
   },
 `
 
+export const pageMetaFields = groq`
+  pageTitle,
+  pageDescription,
+`
+
 export const page = groq`
   title,
   slug,
+  ${pageMetaFields}
   ${content}
   ${seoFields}
   ${pageMeta}
@@ -71,6 +88,9 @@ export const link = groq`
   title,
   dynamicPage->,
   listPage,
+  'listPageObject': *[_type == ^.listPage][0] {
+    title,
+  },
   url,
   targetBlank,
 `
@@ -92,7 +112,9 @@ export const newsletterSettings = groq`
 `
 
 export const frontPage = groq`
-  title,
+  heading,
+  ${generateStaticSlugField(frontPageSlug)}
+  ${pageMetaFields}
   ${content}
   ctaLink {
     ${link}
@@ -105,6 +127,7 @@ export const frontPage = groq`
 
 export const singleTonPage = groq`
   title,
+  ${pageMetaFields}
   ${content}
   ${seoFields}
   ${pageMeta}
@@ -137,11 +160,24 @@ export const strategicPartnerItem = groq`
   url,
 `
 
-export const eventPageItem = singleTonPage
-export const activityPageItem = singleTonPage
-export const recordingPageItem = singleTonPage
+export const eventPageItem = groq`
+  ${singleTonPage}
+  ${generateStaticSlugField(listPages.eventPage.slug)}
+`
+
+export const recordingPageItem = groq`
+  ${singleTonPage}
+  ${generateStaticSlugField(listPages.recordingPage.slug)}
+`
+
+export const activityPageItem = groq`
+  ${singleTonPage}
+  ${generateStaticSlugField(listPages.activityPage.slug)}
+`
+
 export const partnerPageItem = groq`
   ${singleTonPage}
+  ${generateStaticSlugField(listPages.partnerPage.slug)}
   partners[]->{
     ${partnerItem}
   },
@@ -156,6 +192,7 @@ export const partnerPageItem = groq`
 `
 
 export const singlePartnerPageItem = groq`
+  ${pageMetaFields}
   ${partnerItem}
   ${seoFields}
   ${pageMeta}
@@ -229,13 +266,8 @@ export const mailchimpConfig = groq`
   },
 `
 
-export const layoutData = groq`
-  'menuItems': ${navigationItems}
-  ${footerItems}
-`
-
 export const settings = groq`
-  'menuItems': ${navigationItems}
+  'navigation': ${navigationItems}
   ${globalSeoFields}
   ${footerItems}
   ${mailchimpConfig}

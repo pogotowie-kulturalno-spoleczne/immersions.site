@@ -9,6 +9,22 @@ export const title = (args: any = {}) => defineField({
   ...args,
 })
 
+export const pageMetaFields = (args: any = {}) => [
+  defineField({ 
+    name: 'pageTitle', 
+    title: 'Page Title',
+    description: 'Used for the title in the browser tab. Leave empty to be automatically generated.',
+    type: 'string',
+    ...args,
+  }),
+  defineField({ 
+    name: 'pageDescription', 
+    title: 'Page Description',
+    type: 'text',
+    ...args,
+  }),
+]
+
 export const parentPage = (args: any = {}) => defineField({
   name: 'parentPage',
   title: 'Parent Page',
