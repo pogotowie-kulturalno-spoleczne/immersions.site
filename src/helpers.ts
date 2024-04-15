@@ -51,18 +51,18 @@ export const generateOpenGraphMetadata = (page: AllSlugablePageDocumentTypes, gl
 
 export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
   return {
-    robots: generateRobots(data.page.seo, data.settings?.seo),
     title: data.page?.pageTitle ?? data.settings?.seo?.siteTitle,
     description: data.page.pageDescription,
+    robots: generateRobots(data.page.seo, data.settings?.seo),
     openGraph: generateOpenGraphMetadata(data.page, data.settings?.seo)
   }
 }
 
 export const generatePageMetadata = (data: AllSlugableSubPageTypes, fallbackTitle?: string) => {
   return {
-    robots: generateRobots(data.page.seo, data.settings?.seo),
     title: data.page.pageTitle ?? buildPageTitle(data.page.title ?? fallbackTitle ?? '', data.settings?.seo),
     description: data.page.pageDescription,
+    robots: generateRobots(data.page.seo, data.settings?.seo),
     openGraph: generateOpenGraphMetadata(data.page, data.settings?.seo),
   }
 }
