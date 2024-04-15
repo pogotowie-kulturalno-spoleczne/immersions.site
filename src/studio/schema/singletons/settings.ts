@@ -7,7 +7,7 @@ export const settings = defineType({
   groups: [
     { title: 'Menu', name: 'menu', default: true },
     { title: 'Footer', name: 'footer' },
-    { title: 'SEO', name: 'seo' },
+    { title: 'Meta', name: 'meta' },
     { title: 'Mailchimp Settings', name: 'mailchimpSettings' },
   ],
   fields: [
@@ -85,19 +85,34 @@ export const settings = defineType({
       group: 'footer',
       hidden: ({ document }) => !document?.privacyPolicyLinkActive,
     }),
+    
+    defineField({
+      name: 'siteTitle',
+      title: 'Site title',
+      description: 'Used for generating titles.',
+      type: 'string',
+      group: 'meta',
+    }),
+    defineField({
+      name: 'titleDelimiter',
+      title: 'Title delimiter',
+      description: 'Used for generating titles.',
+      type: 'string',
+      group: 'meta',
+    }),
     defineField({
       name: 'indexSite',
       title: 'Index site',
       description: 'Whether the site should be indexed by search engines.',
       type: 'boolean',
-      group: 'seo',
+      group: 'meta',
     }),
     defineField({
       name: 'seo',
       title: 'SEO',
       type: 'seoBase',
       description: 'Fallback SEO settings. This information will be used if no other SEO-data is specified for a page.',
-      group: 'seo',
+      group: 'meta',
     }),
   ],
 })

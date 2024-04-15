@@ -35,6 +35,8 @@ const seoFields = groq`
 `
 
 export const globalSeoBaseFields = groq`
+  siteTitle,
+  titleDelimiter,
   indexSite,
   ...seo {
     ${seoBaseFields}
@@ -67,9 +69,15 @@ const content = groq`
   },
 `
 
+export const pageMetaFields = groq`
+  pageTitle,
+  pageDescription,
+`
+
 export const page = groq`
   title,
   slug,
+  ${pageMetaFields}
   ${content}
   ${seoFields}
   ${pageMeta}
@@ -104,10 +112,9 @@ export const newsletterSettings = groq`
 `
 
 export const frontPage = groq`
-  title,
+  heading,
   ${generateStaticSlugField(frontPageSlug)}
-  siteTitle,
-  siteDescription,
+  ${pageMetaFields}
   ${content}
   ctaLink {
     ${link}
@@ -120,6 +127,7 @@ export const frontPage = groq`
 
 export const singleTonPage = groq`
   title,
+  ${pageMetaFields}
   ${content}
   ${seoFields}
   ${pageMeta}
@@ -184,6 +192,7 @@ export const partnerPageItem = groq`
 `
 
 export const singlePartnerPageItem = groq`
+  ${pageMetaFields}
   ${partnerItem}
   ${seoFields}
   ${pageMeta}

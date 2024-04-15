@@ -1,5 +1,5 @@
 import { defineField, defineType } from 'sanity'
-import { blockContent, seoFields, title } from '../defaults'
+import { blockContent, pageMetaFields, seoFields, title } from '../defaults'
 
 export const activityPage = defineType({
   name: 'activityPage',
@@ -7,7 +7,7 @@ export const activityPage = defineType({
   type: 'document',
   groups: [
     { title: 'Content', name: 'content', default: true },
-    { title: 'SEO', name: 'seo' },
+    { title: 'Meta', name: 'meta' },
   ],
   fields: [
     title({ group: 'content' }),
@@ -15,6 +15,7 @@ export const activityPage = defineType({
       description: 'This content will be displayed above the activity list.',
       group: 'content',
     }),
-    seoFields({ group: 'seo' })
+    ...pageMetaFields({ group: 'meta' }),
+    seoFields({ group: 'meta' })
   ],
 })

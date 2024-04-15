@@ -112,7 +112,8 @@ export const resolveLinkHref = (link: Link|LinkWithTitle): any => {
         absolute: `${productionUrl}${relative}`
       }
     case 'listPage':
-      relative = `/${link.listPage}`
+      const listPageObject = link?.listPage ? getListPageFromType(link.listPage) : undefined
+      relative = listPageObject ? `/${listPageObject.slug}` : '/'
       return {
         relative,
         absolute: `${productionUrl}${relative}`

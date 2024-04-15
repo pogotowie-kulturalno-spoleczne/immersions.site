@@ -83,6 +83,8 @@ declare global {
 
   type GlobalSeo = {
     indexSite: boolean
+    siteTitle: string
+    titleDelimiter: string
   } & BaseSeo
 
   type Robots = {
@@ -190,7 +192,7 @@ declare global {
   }
 
   type FrontPageDocument = {
-    title: string
+    heading: string
     slug: Slug
     pageTitle: string
     pageDescription: string
@@ -356,6 +358,8 @@ declare global {
 
   type AllPageTypes = SinglePartnerPage | DynamicPage | SingletonPageTypes
 
+  type SlugableSubPageTypes = SinglePartnerPage | DynamicPage | PartnerPage | EventPage | ActivityPage | RecordingPage
+  type SlugableSubPageDocumentTypes = SinglePartnerDocument | PageDocument | PartnerPageDocument | EventPageDocument | ActivityPageDocument | RecordingPageDocument
   type AllSlugablePageTypes = SinglePartnerPage | DynamicPage | SingletonPageTypes
   type AllSlugablePageDocumentTypes = SinglePartnerDocument | PageDocument | SingletonPageDocumentTypes
   
