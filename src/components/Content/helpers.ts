@@ -136,7 +136,7 @@ export const resolveLinkHref = (link: Link|LinkWithTitle): any => {
   return ''
 }
 
-export const resolveNavigationItems = (menuItems: SanityNavigationItem[]): ResolvedSanityNavigationItem[] => {
+export const resolveNavigationItems = (menuItems: SanityNavigationItems): ResolvedSanityNavigationItems => {
   const items: ResolvedSanityNavigationItem[] = []
   if (menuItems) {
     for (const item of menuItems) {

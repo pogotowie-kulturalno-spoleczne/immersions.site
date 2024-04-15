@@ -143,33 +143,32 @@ declare global {
     seo: GlobalSeo
   } & FooterData & SanityNavigation & MailchimpConfig
 
-  // NAVIGATION / LAYOUT DATA
+  // LAYOUT DATA
   type LayoutData = {
     footer: FooterData
-    navigation: SanityNavigationItem[]
-  }
+  } & SanityNavigation
   type ResolvedLayoutData = {
     footer: FooterData
-    navigation: ResolvedSanityNavigation
-  }
+  } & ResolvedSanityNavigation
 
 
+  // NAVIGATION
   type SanityNavigation = {
-    navigation: SanityNavigationItem[]
+    navigation: SanityNavigationItems
   }
-  type ResolvedSanityNavigation = ResolvedSanityNavigationItem[]
-  
+  type SanityNavigationItems = SanityNavigationItem[]
   type SanityNavigationItem = LinkWithTitle
+
+  type ResolvedSanityNavigation = {
+    navigation: ResolvedSanityNavigationItems
+  }
+  type ResolvedSanityNavigationItems = ResolvedSanityNavigationItem[]
   type ResolvedSanityNavigationItem = {
     title: string
     href: string
     relativeUrl: string
     target: string
   }
-  
-  
-  
-
 
   // PAGE METADATA TYPES
   type GlobalData = {

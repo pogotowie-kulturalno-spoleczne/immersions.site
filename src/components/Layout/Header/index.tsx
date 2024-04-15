@@ -7,7 +7,7 @@ import ImmersionsLogoHover from '@/components/Logo/ImmersionsLogo/Hover'
 type Props = {
   className?: string
   title?: string
-  navigation: ResolvedSanityNavigationItem[]
+  navigation: ResolvedSanityNavigationItems
 }
 
 export default function Header({ className = '', navigation, title }: Props) {

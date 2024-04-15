@@ -10,7 +10,7 @@ import HeaderTitle from './HeaderTitle'
 import VideoControl from './VideoControl'
 
 type Props = {
-  navigation: ResolvedSanityNavigationItem[]
+  navigation: ResolvedSanityNavigationItems
   pageTitle: string
 }
 
