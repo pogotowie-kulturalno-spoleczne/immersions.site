@@ -22,18 +22,18 @@ export const resolveHref = ({ _type, slug }: HrefProps, absoluteUrl: boolean = f
     case 'page':
       return `${baseUrl}${slug}`
     case 'partner':
-      return `${baseUrl}${listPages.find((page) => page.type === 'partnerPage')?.value}/${slug}`
+      return `${baseUrl}${listPages.partnerPage.slug}/${slug}`
     case 'activity':
-      return `${baseUrl}${listPages.find((page) => page.type === 'activityPage')?.value}/${slug}`
+      return `${baseUrl}${listPages.activityPage.slug}/${slug}`
     case 'recording':
-      return `${baseUrl}${listPages.find((page) => page.type === 'recordingPage')?.value}/${slug}`
+      return `${baseUrl}${listPages.recordingPage.slug}/${slug}`
     case 'event':
-      return `${baseUrl}${listPages.find((page) => page.type === 'eventPage')?.value}/${slug}`
+      return `${baseUrl}${listPages.eventPage.slug}/${slug}`
     case 'partnerPage':
     case 'activityPage':
     case 'recordingPage':
     case 'eventPage':
-      return `${baseUrl}${listPages.find((page) => page.type === _type)?.value}`
+      return `${baseUrl}${Object.values(listPages).find((page: StaticPage) => page.type === _type)?.slug}`
   }
 }
 
@@ -56,23 +56,43 @@ export const decodeSanityAsset = (assetObject: ImageAsset): any|undefined => {
 }
 
 export const getSingletonPageUrl = (name: string, slug?: string): string | undefined => {
-  const page = listPages.find((page) => page.type === name)
+  const page = Object.values(listPages).find((page: StaticPage) => page.type === name)
   if (page) {
-    return getProductionUrl(`/${page?.value}${slug ? `/${slug}` : ''}`)
+    return getProductionUrl(`/${page?.slug}${slug ? `/${slug}` : ''}`)
   }
 }
 
-export const resolveLinkTitle = (link: Link|LinkWithTitle, navigation?: SanityNavigation): string => {
+export const resolveListPageObject = (listPage: ListPageTypeStrings): StaticPage|undefined => {
+  if (listPages?.[listPage]) {
+    return listPages[listPage]
+  }
+  return Object.values(listPages).find((page: StaticPage) => page.slug === listPage) // Fallback to old data
+}
+
+export const getTitleFromLink = (link: Link|LinkWithTitle): string | undefined => {
   if ((link as LinkWithTitle)?.title) {
     return (link as LinkWithTitle)?.title // Specified title
   }
+}
+
+export const resolveListPageTitle = (link: BaseLink) => {
+  if (link?.listPageObject?.title) {
+    return link.listPageObject.title; // Page title for the singleton page / list page
+  }
+  const listPageObject = link?.listPage && resolveListPageObject(link.listPage)
+  return listPageObject ? listPageObject?.title : 'Unknown list page' // Fallback to static page name or unknown list page
+}
+
+export const resolveLinkTitle = (link: Link|LinkWithTitle): string => {
+  const titleOverride = getTitleFromLink(link)
+  if (titleOverride) {
+    return titleOverride // Specified title
+  }
   switch (link?.type) {
     case 'dynamicPage':
-      return link.dynamicPage?.title // Page title
+      return link.dynamicPage?.title // Page title for the selected page
     case 'listPage':
-      const listPageObject = listPages.find((listPage) => listPage.value === link.listPage) as StaticPage
-      const pageObject = navigation && navigation[listPageObject?.type]
-      return pageObject?.title ?? listPageObject?.title // Page title with fallback to static page name
+      return resolveListPageTitle(link) // Page title for the selected list page
   }
   return '' // Title missing
 }
@@ -117,7 +137,7 @@ export const resolveNavigationItems = (navigation: SanityNavigation): SanityNavi
   if (navigation?.menuItems) {
     for (const item of navigation.menuItems) {
       const target = item.targetBlank ? '_blank' : '_self'
-      const title = resolveLinkTitle(item, navigation)
+      const title = resolveLinkTitle(item)
       switch (item.type) {
         case 'dynamicPage':
           const { relative: dynamicPageRelative, absolute: dynamicPageAbsolute } = resolveLinkHref(item)

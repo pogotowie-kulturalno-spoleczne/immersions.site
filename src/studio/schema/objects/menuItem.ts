@@ -1,5 +1,5 @@
 import { defineType } from 'sanity';
-import { linkFields, resolveTitleByLinkType } from './link';
+import { linkFields, resolveTitleByLinkType, linkPreviewObject } from './link';
 
 export default defineType({
   name: 'menuItem',
@@ -7,19 +7,10 @@ export default defineType({
   type: 'object',
   fields: linkFields(true),
   preview: {
-    select: {
-      title: 'title',
-      type: 'type',
-      dynamicPage: 'dynamicPage.title',
-      listPage: 'listPage',
-      url: 'url',
-    },
-    prepare({ title, type, dynamicPage, listPage, url }) {
-      const byType = resolveTitleByLinkType({ type, dynamicPage, listPage, url })
+    select: linkPreviewObject(true),
+    prepare(link: LinkWithTitle) {
+      const byType = resolveTitleByLinkType(link)
       if (byType) {
-        if (title) {
-          byType.title = title;
-        }
         return byType;
       }
       return { title: 'Unknown link type' }

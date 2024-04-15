@@ -95,7 +95,10 @@ declare global {
   type BaseLink = {
     type: 'dynamicPage' | 'listPage' | 'url'
     dynamicPage?: Page
-    listPage?: string
+    listPage?: ListPageTypeStrings
+    listPageObject: {
+      title: string
+    }
     url?: string
     targetBlank?: boolean
   }
@@ -188,6 +191,9 @@ declare global {
 
   type FrontPageDocument = {
     title: string
+    slug: Slug
+    pageTitle: string
+    pageDescription: string
     content: TypedObject
     ctaLink: LinkWithTitle
     seo: Seo
@@ -202,6 +208,8 @@ declare global {
   // PARTNER PAGE - SINGLE
   type SinglePartnerDocument = {
     title: string
+    pageTitle: string
+    pageDescription: string
     parentPageTitle?: string
     longTitle?: string
     slug: Slug
@@ -228,6 +236,9 @@ declare global {
 
   type PartnerPageDocument = {
     title: string
+    slug: Slug
+    pageTitle: string
+    pageDescription: string
     content: TypedObject
     seo: Seo
     partners: SinglePartnerDocument[]
@@ -253,6 +264,9 @@ declare global {
 
   type ActivityPageDocument = {
     title: string
+    slug: Slug
+    pageTitle: string
+    pageDescription: string
     content: TypedObject
     seo: Seo
   } & DocumentMeta<'activityPage'>
@@ -274,6 +288,9 @@ declare global {
 
   type EventPageDocument = {
     title: string
+    slug: Slug
+    pageTitle: string
+    pageDescription: string
     content: TypedObject
     seo: Seo
   } & DocumentMeta<'eventPage'>
@@ -296,6 +313,9 @@ declare global {
 
   type RecordingPageDocument = {
     title: string
+    slug: Slug
+    pageTitle: string
+    pageDescription: string
     content: TypedObject
     seo: Seo
   } & DocumentMeta<'recordingPage'>
@@ -308,6 +328,8 @@ declare global {
   // DYNAMIC PAGE
   type PageDocument = {
     title: string
+    pageTitle: string
+    pageDescription: string
     content: TypedObject
     seo: Seo
     slug: Slug
@@ -320,14 +342,22 @@ declare global {
   // STATIC PAGE LIST TYPES
   type StaticPage = {
     title: string
-    value: string
-    type: 'eventPage' | 'activityPage' | 'partnerPage' | 'recordingPage'
+    slug: string
+    type: ListPageTypeStrings
   }
 
-  type SingletonDocument = FrontPageDocument | PartnerPageDocument | ActivityPageDocument | RecordingPageDocument
+  type SingletonPageTypes = FrontPage | PartnerPage | EventPage | ActivityPage | RecordingPage
+  type SingletonPageDocumentTypes = FrontPageDocument | PartnerPageDocument | ActivityPageDocument | RecordingPageDocument | EventPageDocument
+  
+  type ListPageTypeStrings = 'eventPage' | 'activityPage' | 'partnerPage' | 'recordingPage'
+  type ListPageTypes = EventPage | ActivityPage | PartnerPage | RecordingPage
+  type ListPageDocumentTypes = EventPageDocument | ActivityPageDocument | PartnerPageDocument | RecordingPageDocument
 
-  type SingletonPageTypes = PartnerPage | EventPage | ActivityPage | RecordingPage
-  type AllPageTypes = FrontPage | SinglePartnerPage | DynamicPage | SingletonPageTypes
+
+  type AllPageTypes = SinglePartnerPage | DynamicPage | SingletonPageTypes
+
+  type AllSlugablePageTypes = SinglePartnerPage | DynamicPage | SingletonPageTypes
+  type AllSlugablePageDocumentTypes = SinglePartnerDocument | PageDocument | SingletonPageDocumentTypes
   
   type Sitemap = {
     pages: PageDocument[]

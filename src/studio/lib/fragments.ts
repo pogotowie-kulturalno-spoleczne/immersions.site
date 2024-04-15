@@ -1,4 +1,13 @@
+import { frontPageSlug } from '@/constants'
 import { groq } from 'next-sanity'
+import { listPages } from '../structure/constants'
+
+const generateStaticSlugField = (type: string) => groq`
+  'slug': {
+    '_type': 'slug',
+    'current': '${type}',
+  },
+`
 
 export const pageMeta = groq`
   _type,
@@ -71,6 +80,9 @@ export const link = groq`
   title,
   dynamicPage->,
   listPage,
+  'listPageObject': *[_type == ^.listPage][0] {
+    title,
+  },
   url,
   targetBlank,
 `
@@ -93,6 +105,9 @@ export const newsletterSettings = groq`
 
 export const frontPage = groq`
   title,
+  ${generateStaticSlugField(frontPageSlug)}
+  siteTitle,
+  siteDescription,
   ${content}
   ctaLink {
     ${link}
@@ -137,11 +152,24 @@ export const strategicPartnerItem = groq`
   url,
 `
 
-export const eventPageItem = singleTonPage
-export const activityPageItem = singleTonPage
-export const recordingPageItem = singleTonPage
+export const eventPageItem = groq`
+  ${singleTonPage}
+  ${generateStaticSlugField(listPages.eventPage.slug)}
+`
+
+export const recordingPageItem = groq`
+  ${singleTonPage}
+  ${generateStaticSlugField(listPages.recordingPage.slug)}
+`
+
+export const activityPageItem = groq`
+  ${singleTonPage}
+  ${generateStaticSlugField(listPages.activityPage.slug)}
+`
+
 export const partnerPageItem = groq`
   ${singleTonPage}
+  ${generateStaticSlugField(listPages.partnerPage.slug)}
   partners[]->{
     ${partnerItem}
   },

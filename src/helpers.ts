@@ -1,4 +1,5 @@
-import { defaultDescription, defaultTitle, titleDelimiter } from '@/constants'
+//import { defaultDescription, defaultTitle, titleDelimiter } from '@/constants'
+import { defaultTitle, titleDelimiter } from '@/constants'
 import { Metadata } from 'next'
 import { OpenGraph } from 'next/dist/lib/metadata/types/opengraph-types'
 import { resolveHref } from './components/Content/helpers'
@@ -33,22 +34,13 @@ const generateRobots = (pageSeo: Seo, globalSeo: GlobalSeo): Robots => {
   return { index: true, follow: true }
 }
 
-export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
-  return {
-    robots: generateRobots(data.page.seo, data.settings?.seo),
-    title: `${defaultTitle} ${titleDelimiter} ${defaultDescription}`,
-    description: defaultDescription,
-    openGraph: generateOpenGraphMetadata(data.page, data.settings?.seo, defaultTitle)
-  }
-}
-
 export const generateNotFoundMetadata = (subjectName?: string): Metadata => {
   return {
     title: buildTitle(`Could not find ${subjectName ?? 'page'}`)
   }
 }
 
-export const generateOpenGraphMetadata = (page: any, globalSeo?: GlobalSeo, title?: string): OpenGraph => {
+export const generateOpenGraphMetadata = (page: AllSlugablePageDocumentTypes, globalSeo?: GlobalSeo, title?: string): OpenGraph => {
   return {
     url: resolveHref({
       _type: page?._type,
@@ -61,12 +53,20 @@ export const generateOpenGraphMetadata = (page: any, globalSeo?: GlobalSeo, titl
   }
 }
 
-export const generatePageMetadata = (data: AllPageTypes, fallbackTitle?: string) => {
-  const title = buildTitle(data.page.title ?? fallbackTitle ?? '')  
+export const generateFrontPageMetadata = (data: FrontPage): Metadata => {
   return {
     robots: generateRobots(data.page.seo, data.settings?.seo),
-    title,
-    description: '',
+    title: data.page.pageTitle,
+    description: data.page.pageDescription,
+    openGraph: generateOpenGraphMetadata(data.page, data.settings?.seo, defaultTitle)
+  }
+}
+
+export const generatePageMetadata = (data: AllSlugablePageTypes, fallbackTitle?: string) => {
+  return {
+    robots: generateRobots(data.page.seo, data.settings?.seo),
+    title: data.page.pageTitle ?? buildTitle(data.page.title ?? fallbackTitle ?? ''),
+    description: data.page.pageDescription,
     openGraph: generateOpenGraphMetadata(data.page, data.settings?.seo),
   }
 }

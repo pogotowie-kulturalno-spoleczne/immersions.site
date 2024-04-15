@@ -11,7 +11,28 @@ export const frontPage = defineType({
     { title: 'SEO', name: 'seo' },
   ],
   fields: [
-    title({ description: 'The title in the header of the front page.', group: 'content' }),
+    defineField({ 
+      name: 'heading', 
+      title: 'Heading',
+      type: 'string',
+      description: 'The title in the header of the front page.',
+      group: 'content',
+    }),
+    
+    defineField({ 
+      name: 'pageTitle', 
+      title: 'Page Title',
+      description: 'Used for the title tag in the browser tab. Leave empty to be automatically generated.',
+      type: 'string',
+      group: 'content',
+    }),
+    defineField({ 
+      name: 'pageDescription', 
+      title: 'Page Description',
+      type: 'text',
+      group: 'content',
+    }),
+
     blockContent({ group: 'content' }),
     defineField({
       name: 'ctaLink',
