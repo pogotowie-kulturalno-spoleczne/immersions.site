@@ -29,7 +29,7 @@ export default function FrontPage({
         <div className='frontPageGrid-header pt-10 pointer-events-auto'>
           <Header navigation={navigation} />
         </div>
-        <div className='frontPageGrid-content flex flex-col-reverse sm:flex-row items-center gap-y-16 sm:gap-y-32 gap-x-12 justify-center'>
+        <div className='frontPageGrid-content flex items-center justify-center'>
           <HeaderTextWithSymbol data={data} />
         </div>
         <div className={`frontPageGrid-aboveTheFold flex flex-col-reverse items-stretch sm:flex-col lg:flex-row ${data.page.newsletterSignupActive ? 'justify-between' : 'justify-center'}`}>

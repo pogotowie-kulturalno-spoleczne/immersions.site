@@ -10,7 +10,7 @@ export default async function VideoBackground() {
       itemType="http://schema.org/VideoObject"
       poster="/video/poster.jpg" 
       className="object-cover w-full min-h-full h-full"
-      autoPlay={autoPlay}
+      autoPlay={autoPlay}  
       muted loop playsInline
     >
       <source src="/video/background.mp4" type="video/mp4" />
