@@ -1,5 +1,6 @@
 'use client'
 
+import { getVideoElement } from '@/components/Content/helpers'
 import { usePageStore } from '@/data/store'
 import { useEffect, useRef } from 'react'
 
@@ -7,28 +8,19 @@ export default function Inner({ autoPlay }: { autoPlay: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const setAutoplayState = usePageStore((state) => state.setAutoplayState)
   
-  const didAutoplay = () => setAutoplayState(true)
-  const didNotAutoPlay = () => setAutoplayState(false)
-  
   useEffect(() => {
-    videoRef.current?.addEventListener('suspend', didNotAutoPlay)
-    if (!videoRef?.current?.paused) {
-      didAutoplay()
-    }
-
     if (autoPlay && videoRef.current?.paused) {
-      try {
-          videoRef.current?.play()
-          didAutoplay()
-          console.log('playyy')
-      } catch (error) {
-        didNotAutoPlay()
-        console.log('no playyy', error)
-      }
+      videoRef.current?.play()
+        .then(() => {
+          console.log('playing!')
+          setAutoplayState(true)
+        })
+        .catch((error) => {
+          // NotAllowedError
+          console.log('video play error', error.name)
+          setAutoplayState(false)
+        })
     }
-
-
-    return () => videoRef.current?.removeEventListener('suspend', didNotAutoPlay)
   }, [videoRef])
   return (
     <video
@@ -37,7 +29,6 @@ export default function Inner({ autoPlay }: { autoPlay: boolean }) {
       itemType="http://schema.org/VideoObject"
       poster="/video/poster.jpg" 
       className="object-cover w-full min-h-full h-full"
-      autoPlay={autoPlay}
       muted loop playsInline
     >
       <source src="/video/background.mp4" type="video/mp4" />
