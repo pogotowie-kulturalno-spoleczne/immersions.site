@@ -1,26 +1,18 @@
-import DotsIcon from '@/components/Icons/DotsIcon'
-import { useEffect, useState } from 'react'
+'use client'
 
-export default function HeaderTextWithSymbol({
-  data,
-}: {
+import DotsIcon from '@/components/Icons/DotsIcon'
+import { usePageStore } from '@/data/store'
+
+type Props = {
   data: FrontPage
-}) {
-  const [display, setDisplay] = useState<boolean>(false)
-  const [isPlaying, setIsPlaying] = useState<boolean>(false)
-  useEffect(() => {
-    const video = document.querySelector('video')
-    if (video) {
-      video.addEventListener('play', () => setIsPlaying(true))
-      video.addEventListener('pause', () => setIsPlaying(false))
-      setIsPlaying(!video.paused)
-    }
-    if (!display) {
-      setDisplay(true)
-    }
-  }, [])
+  shouldAutoPlay: boolean
+}
+
+export default function HeaderTextWithSymbol({ data, shouldAutoPlay }: Props) {
+  const didAutoplay = usePageStore((state) => state.autoPlay)
+  const displayText = !shouldAutoPlay || didAutoplay === null || (shouldAutoPlay && didAutoplay === true)
   return (
-    <div className={`${!display || !isPlaying ? 'opacity-0' : ''} md:opacity-100 transition-opacity flex flex-col-reverse sm:flex-row items-center gap-y-16 sm:gap-y-32 gap-x-12 justify-center`}>
+    <div className={`${displayText ? '' : 'opacity-0'} transition-opacity flex flex-col-reverse sm:flex-row items-center gap-y-16 sm:gap-y-32 gap-x-12 justify-center`}>
       {data.page?.heading && (
         <div className='text-offwhite font-eina text-lg sm:text-xl xl:text-lg 2xl:text-xl uppercase text-center sm:text-right'>
           {data.page.heading}
