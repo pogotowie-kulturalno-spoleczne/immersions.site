@@ -29,15 +29,16 @@ export default async function Home() {
   if (!data || !data.page) {
     return notFound()
   }
+  const autoPlay = shouldAutoPlay()
 
   const isDraftMode = draftMode().isEnabled
 
   if (isDraftMode && token) {
     return (
       <PreviewProvider token={token}>
-        <FrontPagePreview data={data} />
+        <FrontPagePreview shouldAutoPlay={autoPlay} data={data} />
       </PreviewProvider>
     )
   }
-  return <FrontPage shouldAutoPlay={shouldAutoPlay()} data={data} />
+  return <FrontPage shouldAutoPlay={autoPlay} data={data} />
 }

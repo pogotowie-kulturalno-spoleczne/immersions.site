@@ -18,6 +18,6 @@ export default function AutoPlayControl({ autoPlay }: Props) {
           .catch((error) => setAutoplayState(false))
       }
     }
-  }, [])
+  }, [autoPlay, setAutoplayState])
   return <></>
 }

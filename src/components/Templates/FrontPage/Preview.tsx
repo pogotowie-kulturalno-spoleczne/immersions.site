@@ -4,16 +4,17 @@ import { useLiveQuery } from 'next-sanity/preview'
 import FrontPage from './index'
 import { frontPageQuery } from '@/studio/lib/queries'
 
-const FrontPagePreview = ({
-  data: serverData,
-}: {
+type Props = {
   data: FrontPage
-}) => {
+  shouldAutoPlay: boolean
+}
+
+const FrontPagePreview = ({ data: serverData, shouldAutoPlay }: Props) => {
   const [data] = useLiveQuery(
     serverData,
     frontPageQuery,
   )
-  return <FrontPage data={data} />
+  return <FrontPage shouldAutoPlay={shouldAutoPlay} data={data} />
 }
 
 export default FrontPagePreview
