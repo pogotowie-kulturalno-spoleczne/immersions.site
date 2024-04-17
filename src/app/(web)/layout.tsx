@@ -6,6 +6,7 @@ import PreviewBanner from '@/components/Layout/PreviewBanner'
 import { draftMode } from 'next/headers'
 import ScrollToTop from '@/components/ScrollToTop'
 import SkipToMainContent from '@/components/SkipToMainContent'
+import { shouldAutoPlay } from '@/components/Layout/helpers'
 
 export default function Layout({
   children, // will be a page or nested layout
@@ -18,7 +19,7 @@ export default function Layout({
       <ScrollToTop />
       <script dangerouslySetInnerHTML={{__html: `document.body.classList.add('no-transition');`}}></script>
       {draftMode().isEnabled && <PreviewBanner />}
-      <VideoBackground />
+      <VideoBackground shouldAutoPlay={shouldAutoPlay()} />
       {children}
       <script dangerouslySetInnerHTML={{__html: `window.addEventListener('load', function() { document.body.classList.remove('no-transition'); });`}}></script>
       <script defer data-domain="immersions.site" src="https://plausible.ichiva.no/js/script.js"></script>

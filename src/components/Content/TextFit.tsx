@@ -107,7 +107,7 @@ const TextFit = ({
 
   return (
     <>
-      <div className={`${isHidden ? 'opacity-0' : ''} transition-all w-full overflows-hidden`} ref={containerRef}>
+      <div className={`${isHidden ? 'opacity-0' : ''} transition-all w-full overflow-hidden`} ref={containerRef}>
         <span className='whitespace-nowrap box-content' ref={textContainerRef}>
           {text}
         </span>

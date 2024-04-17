@@ -2,17 +2,17 @@ import { create } from 'zustand'
 
 type State = {
   pageTitle: string
-  autoPlay: boolean | null
+  didAutoPlay: boolean | null
 }
 
 type Action = {
   setPageTitle: (pageTitle: State['pageTitle']) => void
-  setAutoPlay: (pageTitle: State['autoPlay']) => void
+  setDidAutoPlay: (pageTitle: State['didAutoPlay']) => void
 }
 
 export const usePageStore = create<State & Action>((set) => ({
   pageTitle: '',
-  autoPlay: null,
+  didAutoPlay: null,
   setPageTitle: (pageTitle) => set(() => ({ pageTitle: pageTitle })),
-  setAutoPlay: (autoPlay) => set(() => ({ autoPlay: autoPlay })),
+  setDidAutoPlay: (didAutoPlay) => set(() => ({ didAutoPlay: didAutoPlay })),
 }))
