@@ -7,6 +7,7 @@ import { generateFrontPageMetadata, generateNotFoundMetadata } from '@/helpers'
 import FrontPage from '@/components/Templates/FrontPage'
 import FrontPagePreview from '@/components/Templates/FrontPage/Preview'
 import { notFound } from 'next/navigation'
+import { cookies } from 'next/headers'
 
 const getData = async () => {
   return await sanityFetch<FrontPage>({
@@ -25,6 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const data = await getData()
+  const cookieStore = cookies()
+  const autoPlayValue = cookieStore.get('shouldAutoPlay')
+  const autoPlay = autoPlayValue?.value !== 'false'
 
   if (!data || !data.page) {
     return notFound()
@@ -39,5 +43,5 @@ export default async function Home() {
       </PreviewProvider>
     )
   }
-  return <FrontPage data={data} />
+  return <FrontPage shouldAutoPlay={autoPlay} data={data} />
 }

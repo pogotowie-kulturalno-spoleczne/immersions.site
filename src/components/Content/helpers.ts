@@ -9,6 +9,8 @@ export const hasLinkContent = (link: Link|LinkWithTitle): boolean => {
 
 export const hasContent = (content: any) => (content && content.length) > 0 ? true : false
 
+export const getVideoElement = () => document.querySelector('#video') as HTMLVideoElement
+
 const getListPageFromType = (type: ListPageTypeStrings): StaticListPage | undefined => {
   return Object.values(listPages).find((page: StaticListPage) => page.type === type)
 }
