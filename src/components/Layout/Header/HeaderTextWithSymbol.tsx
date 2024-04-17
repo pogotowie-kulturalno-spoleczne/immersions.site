@@ -1,3 +1,4 @@
+import { getVideoElement } from '@/components/Content/helpers'
 import DotsIcon from '@/components/Icons/DotsIcon'
 import { useEffect, useState } from 'react'
 
@@ -9,7 +10,7 @@ export default function HeaderTextWithSymbol({
   const [display, setDisplay] = useState<boolean>(false)
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
   useEffect(() => {
-    const video = document.querySelector('video')
+    const video = getVideoElement()
     if (video) {
       video.addEventListener('play', () => setIsPlaying(true))
       video.addEventListener('pause', () => setIsPlaying(false))
