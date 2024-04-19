@@ -10,7 +10,8 @@ type Props = {
 
 export default function HeaderTextWithSymbol({ data, shouldAutoPlay }: Props) {
   const didAutoplay = usePageStore((state) => state.didAutoPlay)
-  const displayText = !shouldAutoPlay || didAutoplay === null || (shouldAutoPlay && didAutoplay === true)
+  const isPlaying = usePageStore((state) => state.isPlaying)
+  const displayText = isPlaying || !shouldAutoPlay || didAutoplay === null || (shouldAutoPlay && didAutoplay === true)
   return (
     <div className={`${displayText ? '' : 'opacity-0'} transition-opacity flex flex-col-reverse sm:flex-row items-center gap-y-16 sm:gap-y-32 gap-x-12 justify-center`}>
       {data.page?.heading && (
