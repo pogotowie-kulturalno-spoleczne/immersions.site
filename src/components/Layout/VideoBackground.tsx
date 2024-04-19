@@ -19,7 +19,6 @@ export default function VideoBackground({ shouldAutoPlay }: Props) {
       video.addEventListener('play', setIsPlayingStateCallback)
     }
     if (shouldAutoPlay && video) {
-      video.addEventListener('play', setIsPlayingStateCallback)
       if (video.paused) {
         video.play()
           .then(() => {
