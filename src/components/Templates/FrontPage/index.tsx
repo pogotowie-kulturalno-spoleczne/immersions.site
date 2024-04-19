@@ -38,7 +38,7 @@ export default function FrontPage({ data, shouldAutoPlay }: Props) {
             <>
               <div className='lg:w-[45%] hidden lg:flex'></div>
               <div className={`${newsletterFormOpen ? 'opacity-0 sm:opacity-100 max-h-0' : 'max-h-[8.5rem]'} transition-all lg:w-[10%] flex justify-center items-center`}>
-                <ScrollBelowFold className='pt-6 pb-6 xs:pb-10 sm:py-0 px-8 pointer-events-auto' />
+                <ScrollBelowFold className={`${newsletterFormOpen ? '' : 'pointer-events-auto'} pt-6 pb-6 xs:pb-10 sm:py-0 px-8`} />
               </div>
               <NewsletterSignup 
                 setOpen={setNewsletterFormOpen}
