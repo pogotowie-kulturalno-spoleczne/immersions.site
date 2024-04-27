@@ -29,7 +29,7 @@ const EventPage = ({
                   {data.pastEvents.map((event: EventDocument, index: number) => (
                     <Fragment key={index}>
                       <div className='h-[1px] border-t border-offwhite first:hidden my-12'></div>
-                      <EventCard registrationActive={false} isTabable={pastEventOpen} event={event} />
+                      <EventCard isPastEvent={true} isTabable={pastEventOpen} event={event} />
                     </Fragment>
                   ))}
                 </div>

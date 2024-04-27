@@ -285,8 +285,12 @@ declare global {
     date?: string
     activity?: ActivityDocument
     linkTitle?: string
-    links?: GenericLink[]
+    links?: EventLink[]
   } & ActivityAttributes & DocumentMeta<'event'>
+
+  type EventLink = {
+    shouldExpire: boolean
+  } & GenericLink
 
   type EventPageDocument = {
     title: string

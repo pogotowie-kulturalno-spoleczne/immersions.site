@@ -6,16 +6,17 @@ import { hasContent } from '@/components/Content/helpers'
 import PortableTextSection from '@/components/Content/PortableTextSection'
 import ClickTip from '@/components/ClickTip'
 import { Fragment } from 'react'
+import slugify from 'slugify'
 
 type Props = {
   event: EventDocument
   title?: string
   className?: string
   isTabable?: boolean
-  registrationActive?: boolean
+  isPastEvent?: boolean
 }
 
-export default function EventCard({ title, event, className = '', isTabable = true, registrationActive = true }: Props) {
+export default function EventCard({ title, event, className = '', isTabable = true, isPastEvent = false }: Props) {
   return (
     <div className={`${className} flex flex-col gap-y-4 text-offwhite`}>
       
@@ -36,45 +37,39 @@ export default function EventCard({ title, event, className = '', isTabable = tr
       </div>
       {event.links && (
         <div className='flex flex-col gap-y-6 md:gap-y-4'>
-          {event.linkTitle && registrationActive && (
+          {event.linkTitle && !isPastEvent && (
             <PageTitle size={4} className='text-xl'>
               <TextFit maxHeight={40} text={event.linkTitle} />
             </PageTitle>
           )}
           <div className='flex gap-y-6 gap-x-4 flex-col md:flex-row'>
-            {registrationActive ? (
-              <>
-                {event.links.map((link, number) => (
-                  <Fragment key={`${number}-slugify(link.title)`}>
-                    {link?.url ? (
-                      <a href={link.url} target='_blank' tabIndex={isTabable ? 0 : -1}>
-                        <BorderBox hover={true} className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase text-offwhite'>
-                          {link.title}
-                        </BorderBox>
-                      </a> 
-                    ) : (
-                      <ClickTip text='Coming soon' isTabable={isTabable}>
-                        <BorderBox className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase text-offwhite opacity-60'>
-                          {link.title}
-                        </BorderBox>
-                      </ClickTip>
-                    )}
-                  </Fragment>
-                ))}
-              </>
-            ) : (
-              <>
-                {event.links.map((link, number) => (
-                  <Fragment key={`${number}-slugify(link.title)`}>
-                    <ClickTip text='Expired' isTabable={isTabable}>
+            {event.links.map((link: EventLink, number) => (
+              <Fragment key={`${number}-${slugify(link.title)}`}>
+              {(isPastEvent && !link.shouldExpire || !isPastEvent) ? (
+                <>
+                  {link?.url ? (
+                    <a href={link.url} target='_blank' tabIndex={isTabable ? 0 : -1}>
+                      <BorderBox hover={true} className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase text-offwhite'>
+                        {link.title}
+                      </BorderBox>
+                    </a> 
+                  ) : (
+                    <ClickTip text='Coming soon' isTabable={isTabable}>
                       <BorderBox className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase text-offwhite opacity-60'>
                         {link.title}
                       </BorderBox>
                     </ClickTip>
-                  </Fragment>
-                ))}
-              </>
-            )}
+                  )}
+                </>
+              ) : (
+                <ClickTip text='Expired' isTabable={isTabable}>
+                  <BorderBox className='py-3 md:py-1 px-7 text-center font-euro-technic-extended uppercase text-offwhite opacity-60'>
+                    {link.title}
+                  </BorderBox>
+                </ClickTip>
+              )}
+              </Fragment>
+            ))}
           </div>
         </div>
       )}

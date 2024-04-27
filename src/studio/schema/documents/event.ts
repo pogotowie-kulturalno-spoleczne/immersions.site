@@ -43,6 +43,12 @@ export const event = defineType({
               validation: Rule => Rule.required(),
             }),
             defineField({
+              name: 'shouldExpire',
+              title: 'Should expire when event is over?',
+              type: 'boolean',
+              initialValue: true,
+            }),
+            defineField({
               name: 'url',
               title: 'URL',
               type: 'url',
