@@ -19,13 +19,17 @@ export default function CollapsibleRow({ id = '', persistState = false, persistS
   const router = useRouter()
   const queryString = useSearchParams()
   const pathname = usePathname()
-  
+
   const heightMargin = 50
   const identifier = useMemo(() => id ? `${id}` : slugify(title, { lower: true }), [id, title])
 
+  const getOpenRows = useCallback(() => {
+    return queryString.get(persistStateKey)?.split(',') ?? []
+  }, [queryString, persistStateKey])
+
   const isOpen = useCallback((): boolean => {
-    return (queryString.get(persistStateKey)?.split(',') ?? []).includes(`${identifier}`)
-  }, [identifier, persistStateKey, queryString])
+    return getOpenRows().includes(`${identifier}`)
+  }, [identifier, getOpenRows])
 
   const setQueryString = useCallback((existing: string[]) => {
     const query = existing.length > 0 ? existing.join(',') : null
@@ -33,20 +37,18 @@ export default function CollapsibleRow({ id = '', persistState = false, persistS
   }, [pathname, router, persistStateKey])
 
   const addToQueryString = useCallback(() => {
-    const existing = queryString.get(persistStateKey)?.split(',') ?? []
+    const existing = getOpenRows()
     if (!existing.includes(`${identifier}`)) {
       existing.push(`${identifier}`)
       setQueryString(existing)
     }
-  }, [identifier, persistStateKey, queryString, setQueryString])
+  }, [identifier, getOpenRows, setQueryString])
 
   const removeFromQueryString = useCallback(() => {
-    const existing = queryString.get(persistStateKey)?.split(',') ?? []
+    const existing = getOpenRows()
     const updated = existing.filter((item) => item != `${identifier}`)
     setQueryString(updated)
-  }, [identifier, persistStateKey, queryString, setQueryString])
-
-  
+  }, [identifier, getOpenRows, setQueryString])
 
   const [open, setOpen] = useState<boolean>(typeof initiallyOpen === 'boolean' ? initiallyOpen : isOpen())
 
