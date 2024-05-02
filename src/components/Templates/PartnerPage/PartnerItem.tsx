@@ -17,10 +17,10 @@ const partnerSlug = (slug: string) => {
   return getSingletonPageUrl('partnerPage', slug)
 } 
 
-export default function PartnerItem ({ partner, id }: Props) {
+export default function PartnerItem ({ partner, id = '' }: Props) {
   const [isOpen, setIsOpen] = useState<boolean>(false)
   return (
-    <CollapsibleRow persistState={true} setOpen={setIsOpen} id={id ?? ''} title={partner.title}>
+    <CollapsibleRow persistState={true} setOpen={setIsOpen} id={id} title={partner.title}>
       <div className='flex flex-col gap-y-6 mt-2 mb-4'>
         <div>
           {partner?.logoHover && (
