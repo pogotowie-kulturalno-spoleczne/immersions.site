@@ -23,6 +23,15 @@ export default function Navigation({ navigation, pageTitle }: Props) {
     setAllOtherDisabled(false)
     setMenuOpen(false) // Close menu on navigation
   }, [pathname])
+  
+  useEffect(() => {
+    const closeMenu = () => {
+      setMenuOpen(false)
+    }
+    const item = document.getElementById('menu-container')
+    item?.addEventListener('close-menu', closeMenu) // Close menu on navigation to current page
+    return () => item?.removeEventListener('close-menu', closeMenu)
+  }, [])
 
   useEffect(() => {
     const detectEscapeKey = (e: KeyboardEvent) => {

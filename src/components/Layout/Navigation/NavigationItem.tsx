@@ -1,6 +1,9 @@
+'use client'
+
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import tt from '@/app/styling/TransparentText.module.scss'
+import { useRouter } from 'next/navigation'
 
 type Props = {
   isTabable?: boolean,
@@ -11,13 +14,18 @@ type Props = {
 }
 
 export default function NavigationItem({ isTabable = true, menuItem, setAllOtherDisabled, allOtherDisabled, pathname }: Props) {
+  const router = useRouter()
   const [clicked, setClicked] = useState<boolean>(false)
-  const click = useCallback(() => {
-    setClicked(true)
-    setAllOtherDisabled(true)
-  }, [setAllOtherDisabled])
   const isDisabled = allOtherDisabled && !clicked
   const isCurrent = useMemo(() => pathname === menuItem.relativeUrl || pathname.startsWith(`${menuItem.relativeUrl}/`), [pathname, menuItem.relativeUrl])
+  const click = useCallback(() => {
+    if (isCurrent) {
+      router.refresh()
+      document.getElementById('menu-container')?.dispatchEvent(new Event('close-menu'))
+    }
+    setClicked(true)
+    setAllOtherDisabled(true)
+  }, [setAllOtherDisabled, router, isCurrent])
   useEffect(() => setClicked(false), [pathname])
   return (
     <>
