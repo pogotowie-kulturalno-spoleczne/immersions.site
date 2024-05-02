@@ -11,6 +11,7 @@ type Props = {
 
 export default function SlidedownContent({ id = '', heightMargin = 0, allowOverflow = false, open = false, className = '', children }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const [shouldAnimate, setShouldAnimate] = useState<boolean>(false)
   const [containerHeight, setContainerHeight] = useState<number>(0)
   const measureContainerHeight = useCallback(() => {
     if (containerRef.current) {
@@ -28,8 +29,11 @@ export default function SlidedownContent({ id = '', heightMargin = 0, allowOverf
       screen.orientation.removeEventListener('change', measureContainerHeight)
     }
   }, [children, measureContainerHeight])
+  useEffect(() => {
+    setTimeout(() => setShouldAnimate(true), 500)
+  }, [])
   return (
-    <div id={id} ref={containerRef} style={{ maxHeight: open ? `${containerHeight + heightMargin}px` : '0'}} className={`${open ? 'opacity-100' : 'opacity-0'} ${allowOverflow ? 'overflow-visible' : 'overflow-hidden'} duration-300 transition-all ${className}`}>
+    <div id={id} ref={containerRef} style={{ maxHeight: shouldAnimate ? (open ? `${containerHeight + heightMargin}px` : '0') : (open ? 'none' : '0')}} className={`${shouldAnimate ? (open ? 'opacity-100' : 'opacity-0') : ''} ${allowOverflow ? 'overflow-visible' : 'overflow-hidden'} ${shouldAnimate ? 'duration-300 transition-all' : ''} ${className}`}>
       {children}
     </div>
   )
