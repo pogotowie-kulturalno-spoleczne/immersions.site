@@ -19,8 +19,7 @@ export default function CollapsibleRow({ id = '', persistState = false, persistS
   const router = useRouter()
   const queryString = useSearchParams()
   const pathname = usePathname()
-  
-  const heightMargin = 50;
+  const heightMargin = 50
   const identifier = useMemo(() => id ? `${id}` : slugify(title, { lower: true }), [id, title])
 
   const isOpen = useCallback((): boolean => {
