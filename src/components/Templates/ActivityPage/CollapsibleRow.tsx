@@ -29,7 +29,7 @@ export default function CollapsibleRow({ id = '', persistState = false, persistS
 
   const setQueryString = useCallback((existing: string[]) => {
     const query = existing.length > 0 ? existing.join(',') : null
-    router.push(`${pathname}${query ? `?${persistStateKey}=${query}` : ''}`, { scroll: false })
+    router.replace(`${pathname}${query ? `?${persistStateKey}=${query}` : ''}`, { scroll: false })
   }, [pathname, router, persistStateKey])
 
   const addToQueryString = useCallback(() => {
