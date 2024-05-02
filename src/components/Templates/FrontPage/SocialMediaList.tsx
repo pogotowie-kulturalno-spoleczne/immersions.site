@@ -1,6 +1,6 @@
-import Section from '@/components/Layout/Section';
-import { getSocialMediaItems } from '@/data/SocialMediaItems';
-import Link from 'next/link';
+import Section from '@/components/Layout/Section'
+import { getSocialMediaItems } from '@/data/SocialMediaItems'
+import Link from 'next/link'
 
 type Props = {
   socialMediaLinks: SocialMediaLinks

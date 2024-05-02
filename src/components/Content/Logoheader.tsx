@@ -1,10 +1,10 @@
-import NextImage from 'next/image';
-import PageTitle from './PageTitle';
-import { decodeSanityAsset } from './helpers';
-import { SanityAsset } from '@sanity/image-url/lib/types/types';
+import NextImage from 'next/image'
+import PageTitle from './PageTitle'
+import { decodeSanityAsset } from './helpers'
+import { SanityAsset } from '@sanity/image-url/lib/types/types'
 import imageUrlBuilder from '@sanity/image-url'
-import { client } from '@/studio/lib/client';
-import { ImageUrlBuilder } from '@sanity/image-url/lib/types/builder';
+import { client } from '@/studio/lib/client'
+import { ImageUrlBuilder } from '@sanity/image-url/lib/types/builder'
 import styles from './PortableTextSection/PortableTextSection.module.scss'
 
 type Props = {

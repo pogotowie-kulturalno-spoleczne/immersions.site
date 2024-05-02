@@ -1,4 +1,4 @@
-import { TypedObject } from '@portabletext/types';
+import { TypedObject } from '@portabletext/types'
 
 declare global {
 

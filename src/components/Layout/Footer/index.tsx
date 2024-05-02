@@ -86,5 +86,5 @@ export default function Footer({ data, className = '' }: Props) {
         )}
       </div>
     </footer>
-  );
+  )
 }

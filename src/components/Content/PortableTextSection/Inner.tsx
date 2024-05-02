@@ -24,8 +24,8 @@ export default function PortableTextSectionInner({ content, className = '', appl
       marks: {
         link: InlineLink as PortableTextMarkComponent<any> | undefined
       }
-    };
-  }, []);
+    }
+  }, [])
   return (
     <>
       {applyGenericStyling ? (

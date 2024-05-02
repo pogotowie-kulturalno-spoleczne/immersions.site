@@ -1,12 +1,12 @@
 'use client'
 
-import PortableTextSection from '@/components/Content/PortableTextSection';
-import Section from '@/components/Layout/Section';
-import Main from '@/components/Layout/Section/Main';
-import { usePageStore } from '@/data/store';
-import { Fragment, useEffect, useState } from 'react';
-import CollapsibleRow from '../ActivityPage/CollapsibleRow';
-import EventCard from './EventCard';
+import PortableTextSection from '@/components/Content/PortableTextSection'
+import Section from '@/components/Layout/Section'
+import Main from '@/components/Layout/Section/Main'
+import { usePageStore } from '@/data/store'
+import { Fragment, useEffect, useState } from 'react'
+import CollapsibleRow from '../ActivityPage/CollapsibleRow'
+import EventCard from './EventCard'
 
 const EventPage = ({
   data,

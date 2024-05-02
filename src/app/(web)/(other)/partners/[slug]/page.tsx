@@ -11,8 +11,8 @@ import { generatePageMetadata, generateNotFoundMetadata } from '@/helpers'
 type Props = {
   params: {
     slug: string
-  };
-};
+  }
+}
 
 const getData = async (slug: string) => {
   return await sanityFetch<SinglePartnerPage>({

@@ -1,8 +1,7 @@
-import Link from '@/components/Content/Link';
-import PortableTextSection from '@/components/Content/PortableTextSection';
-import { hasContent, hasLinkContent } from '@/components/Content/helpers';
-import Section from '@/components/Layout/Section';
-import { TypedObject } from 'sanity';
+import Link from '@/components/Content/Link'
+import PortableTextSection from '@/components/Content/PortableTextSection'
+import { hasContent, hasLinkContent } from '@/components/Content/helpers'
+import Section from '@/components/Layout/Section'
 
 type Props = {
   page: FrontPageDocument

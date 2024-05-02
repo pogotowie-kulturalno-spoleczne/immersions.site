@@ -36,7 +36,7 @@ export const newsletterSignup = async (formData: FormData): Promise<NewsletterSi
 
   try {
 
-    let response = await mailchimp.searchMembers.search(email);
+    let response = await mailchimp.searchMembers.search(email)
     if (response?.exact_matches?.total_items > 0) {
       throw new Error('Email already signed up')
     }

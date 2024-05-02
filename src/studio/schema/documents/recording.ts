@@ -1,6 +1,6 @@
-import { defineField, defineType } from 'sanity';
-import { PlayIcon } from '@sanity/icons';
-import { textContent, title } from '../defaults';
+import { defineField, defineType } from 'sanity'
+import { PlayIcon } from '@sanity/icons'
+import { textContent, title } from '../defaults'
 
 export const recording = defineType({
   name: 'recording',

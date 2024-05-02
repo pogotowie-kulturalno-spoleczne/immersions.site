@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import SubmitButton from './SubmitButton'
 import SlidedownContent from '@/components/Content/SlidedownContent'
 import { hasContent } from '@/components/Content/helpers'
-import { TypedObject } from '@portabletext/types';
+import { TypedObject } from '@portabletext/types'
 import PortableTextSectionInner from '@/components/Content/PortableTextSection/Inner'
 
 type Props = {
@@ -19,7 +19,7 @@ export default function NewsletterSignup({ className, privacyPolicyContent, setO
   const inputRef = useRef<HTMLInputElement>(null)
   const waitTimeAfterSubmit = 5000
   const waitTimeAfterBlur = 750
-  const [isPending, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition()
   const [success, setSuccess] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
   const [hasFocus, setHasFocus] = useState<boolean>(false)

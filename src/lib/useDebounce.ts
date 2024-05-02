@@ -1,16 +1,16 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react'
 export const useDebounce = (callback: Function, delay: number) => {
-  const timeoutRef = useRef<null|NodeJS.Timeout>(null);
+  const timeoutRef = useRef<null|NodeJS.Timeout>(null)
   useEffect(() => {
     return () => {
       if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
+        clearTimeout(timeoutRef.current)
       }
-    };
-  }, []);
+    }
+  }, [])
   const clear = () => {
     if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
+      clearTimeout(timeoutRef.current)
     }
   }
   const debouncedCallback = (...args: any) => {

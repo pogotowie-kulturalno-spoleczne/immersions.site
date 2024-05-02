@@ -1,4 +1,4 @@
-import { getTitleFromLink, resolveListPageObject, resolveListPageTitle } from '@/components/Content/helpers';
+import { getTitleFromLink, resolveListPageTitle } from '@/components/Content/helpers'
 import { listPages } from '@/studio/structure/constants'
 import { CustomValidatorResult, FieldDefinition, defineField, defineType } from 'sanity'
 
@@ -9,9 +9,9 @@ export const linkPreviewObject = (includeTitle: boolean = false) => {
     listPage: 'listPage',
     listPageObject: 'listPageObject',
     url: 'url',
-  };
+  }
   if (includeTitle) {
-    fields.title = 'title';
+    fields.title = 'title'
   }
   return fields;
 }
@@ -73,7 +73,7 @@ export const linkFields = (includeTitle: boolean = false, allowEmpty = false) =>
         return true
       }
       if (context?.parent?.type === 'dynamicPage' && !value) {
-        return 'Page is required';
+        return 'Page is required'
       }
       return true;
     }),
@@ -92,7 +92,7 @@ export const linkFields = (includeTitle: boolean = false, allowEmpty = false) =>
         return true
       }
       if (context?.parent?.type === 'listPage' && !value) {
-        return 'Page is required';
+        return 'Page is required'
       }
       return true;
     }),
@@ -108,7 +108,7 @@ export const linkFields = (includeTitle: boolean = false, allowEmpty = false) =>
         return true
       }
       if (context?.parent?.type === 'url' && !value) {
-        return 'URL is required';
+        return 'URL is required'
       }
       return true;
     }),
@@ -160,7 +160,7 @@ export const link = defineType({
       return { title: 'Unknown link type' }
     }
   }
-});
+})
 
 export const optionalLink = defineType({
   name: 'optionalLink',
@@ -220,4 +220,4 @@ export const linkWithTitle = defineType({
       return { title: 'Unknown link type' }
     }
   }
-});
+})
