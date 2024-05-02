@@ -16,7 +16,7 @@ type Props = {
 export default function AdditionalContentItem({ item, id }: Props) {
   const [isOpen, setIsOpen] = useState<boolean>(false)
   return (
-    <CollapsibleRow setOpen={setIsOpen} id={id ?? ''} title={item.title}>
+    <CollapsibleRow persistState={true} setOpen={setIsOpen} id={id ?? ''} title={item.title}>
       <div className='flex flex-col gap-y-6 mt-2 mb-4'>
         {item?.content && hasContent(item.content) && <PortableTextSection content={item.content} />}
         {item?.displayReadMoreLink !== false && item?.readMoreLink && hasLinkContent(item.readMoreLink) && (

@@ -36,7 +36,7 @@ export default function ActivityPage ({ data }: Props) {
           {(data.activities && data.activities.length > 0) && (
             <div className='flex flex-col'>
               {data.activities.map((activity, index) => (
-                <CollapsibleRow key={index} id={`activity-${activity._id}`} title={activity.title}>
+                <CollapsibleRow persistState={true} key={index} id={`activity-${activity._id}`} title={activity.title}>
                   {activity.content && hasContent(activity.content) && <PortableTextSection textSize='small' fontWeight='normal' content={activity.content} />}
                 </CollapsibleRow>
               ))}

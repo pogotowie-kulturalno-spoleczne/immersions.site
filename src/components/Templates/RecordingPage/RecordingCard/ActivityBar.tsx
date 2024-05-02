@@ -10,7 +10,7 @@ type Props = {
 }
 
 export default function ActivityBar({ data, className = '', isTabable = true }: Props) {
-  const activityUrl = getSingletonPageUrl('activityPage', `?open=activity-${data.activity?._id}`)
+  const activityUrl = getSingletonPageUrl('activityPage', `?open=activity-${data.activity?._id}&scroll`)
   return (
     <div className={`${className} flex gap-4 flex-col xxs:flex-row justify-between`}>
       <BorderBox className='px-5 text-sm sm:text-base font-light text-center'>
@@ -30,7 +30,6 @@ export default function ActivityBar({ data, className = '', isTabable = true }: 
             </BorderBox>
           )}
         </>
-        
       )}
     </div>
   )

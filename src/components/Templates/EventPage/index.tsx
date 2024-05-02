@@ -23,7 +23,7 @@ const EventPage = ({
         <div className='mx-auto w-full max-w-3xl flex flex-col gap-y-12'>
           {data.page?.content && <PortableTextSection content={data.page.content} />}
           <div className='flex flex-col'>
-            <CollapsibleRow setOpen={setPastEventOpen} id='pastEvents' title='Past events'>
+            <CollapsibleRow persistState={true} setOpen={setPastEventOpen} id='pastEvents' title='Past events'>
               {(data.pastEvents && data.pastEvents.length > 0) ? (
                 <div className='my-8'>
                   {data.pastEvents.map((event: EventDocument, index: number) => (
@@ -37,7 +37,7 @@ const EventPage = ({
                 <p>No past events</p>
               )}
             </CollapsibleRow>
-            <CollapsibleRow setOpen={setFutureEventsOpen} id='futureEvents' initiallyOpen={true} title='Upcoming events'>
+            <CollapsibleRow persistState={true} setOpen={setFutureEventsOpen} id='futureEvents' initiallyOpen={true} title='Upcoming events'>
               {(data.events && data.events.length > 0) ? (
                 <div className='my-8'>
                   {data.events.map((event: EventDocument, index: number) => (

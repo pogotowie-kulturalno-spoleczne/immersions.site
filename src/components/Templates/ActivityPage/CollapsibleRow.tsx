@@ -2,59 +2,55 @@ import PageTitle from '@/components/Content/PageTitle'
 import SlidedownContent from '@/components/Content/SlidedownContent'
 import PlusMinusIcon from '@/components/Icons/PlusMinusIcon'
 import { useRouter, usePathname, useSearchParams } from 'next/navigation'
-import path from 'path'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import slugify from 'slugify'
 
 type Props = {
   id?: string|number
   title: string
+  persistState?: boolean
   persistStateKey?: string
   children: React.ReactNode
   initiallyOpen?: boolean | null
   setOpen?: (open: boolean) => void
 }
 
-
-
-export default function CollapsibleRow({ id = '', persistStateKey = 'open', title, children, initiallyOpen = null, setOpen: setOpenParent }: Props) {
+export default function CollapsibleRow({ id = '', persistState = false, persistStateKey = 'open', title, children, initiallyOpen = null, setOpen: setOpenParent }: Props) {
   const router = useRouter()
   const queryString = useSearchParams()
   const pathname = usePathname()
   
   const heightMargin = 50;
-  const identifier = useMemo(() => `${id}` ?? slugify(title, { lower: true }), [id, title])
+  const identifier = useMemo(() => id ? `${id}` : slugify(title, { lower: true }), [id, title])
 
-  const isOpen = useCallback((id: string | number, persistStateKey: string): boolean => {
-    const existing = queryString.get(persistStateKey)?.split(',') ?? []
-    console.log('existing', existing)
-    return existing.includes(`${id}`)
-  }, [id, persistStateKey, queryString])
+  const isOpen = useCallback((): boolean => {
+    return (queryString.get(persistStateKey)?.split(',') ?? []).includes(`${identifier}`)
+  }, [identifier, persistStateKey, queryString])
 
-  const addToQueryString = useCallback((id: string | number, persistStateKey: string) => {
+  const addToQueryString = useCallback(() => {
     const existing = queryString.get(persistStateKey)?.split(',') ?? []
-    if (!existing.includes(`${id}`)) {
-      existing.push(`${id}`)
+    if (!existing.includes(`${identifier}`)) {
+      existing.push(`${identifier}`)
       setQueryString(existing)
     }
-  }, [id, persistStateKey, queryString])
+  }, [identifier, persistStateKey, queryString])
 
-  const removeFromQueryString = useCallback((id: string | number, persistStateKey: string) => {
+  const removeFromQueryString = useCallback(() => {
     const existing = queryString.get(persistStateKey)?.split(',') ?? []
-    const updated = existing.filter((item) => item != `${id}`)
+    const updated = existing.filter((item) => item != `${identifier}`)
     setQueryString(updated)
-  }, [id, persistStateKey, queryString])
+  }, [identifier, persistStateKey, queryString])
 
   const setQueryString = useCallback((existing: string[]) => {
     const query = existing.length > 0 ? existing.join(',') : null
-    router.push(`${pathname}${query ? `?${persistStateKey}=${query}` : ''}`)
-  }, [id, persistStateKey, queryString])
+    router.push(`${pathname}${query ? `?${persistStateKey}=${query}` : ''}`, { scroll: false })
+  }, [identifier, persistStateKey, queryString])
 
-  const [open, setOpen] = useState<boolean>(typeof initiallyOpen === 'boolean' ? initiallyOpen : isOpen(id, persistStateKey))
+  const [open, setOpen] = useState<boolean>(typeof initiallyOpen === 'boolean' ? initiallyOpen : isOpen())
 
   useEffect(() => {
-    if (id) {
-      open ? addToQueryString(id, persistStateKey) : removeFromQueryString(id, persistStateKey)
+    if (persistState) {
+      open ? addToQueryString() : removeFromQueryString()
     }
     if (setOpenParent) {
       setOpenParent(open)

@@ -20,7 +20,7 @@ const partnerSlug = (slug: string) => {
 export default function PartnerItem ({ partner, id }: Props) {
   const [isOpen, setIsOpen] = useState<boolean>(false)
   return (
-    <CollapsibleRow setOpen={setIsOpen} id={id ?? ''} title={partner.title}>
+    <CollapsibleRow persistState={true} setOpen={setIsOpen} id={id ?? ''} title={partner.title}>
       <div className='flex flex-col gap-y-6 mt-2 mb-4'>
         <div>
           {partner?.logoHover && (

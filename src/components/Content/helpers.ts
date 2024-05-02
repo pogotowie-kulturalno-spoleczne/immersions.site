@@ -64,9 +64,7 @@ export const decodeSanityAsset = (assetObject: ImageAsset): any|undefined => {
 export const getSingletonPageUrl = (name: ListPageTypeStrings, slug?: string): string | undefined => {
   const page = getListPageFromType(name)
   if (page) {
-    //console.log('hehe', slug.startsWith('?'))
-    const resolvesdSlug = slug ? (slug.startsWith('?') ? slug : `/${slug}`) : null
-    return getProductionUrl(`/${page?.slug}${resolvesdSlug ? `/${resolvesdSlug}` : ''}`)
+    return getProductionUrl(`/${page?.slug}${slug ? `/${slug}` : ''}`)
   }
 }
 

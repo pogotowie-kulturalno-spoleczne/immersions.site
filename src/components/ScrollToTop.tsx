@@ -7,7 +7,7 @@ import { useState } from 'react'
 export default function ScrollToTop() {
   const pathname = usePathname()
   const [hasNavigated, setHasNavigated] = useState<boolean>(false)
-  /*useEffectNonInit(() => {
+  useEffectNonInit(() => {
     if (!hasNavigated) {
       setHasNavigated(true)
       return
@@ -16,6 +16,6 @@ export default function ScrollToTop() {
     if (element) {
       (element as HTMLDivElement).scrollIntoView({ behavior: 'smooth' })
     }
-  }, [pathname])*/
+  }, [pathname])
   return <></>
 }
