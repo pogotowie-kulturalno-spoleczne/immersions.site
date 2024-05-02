@@ -14,6 +14,6 @@ export default function ScrollToOpen() {
         scrollIntoView(element, 'center')
       }
     }
-  }, [openItems])
+  }, [openItems, params])
   return <></>
 }

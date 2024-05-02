@@ -27,24 +27,26 @@ export default function CollapsibleRow({ id = '', persistState = false, persistS
     return (queryString.get(persistStateKey)?.split(',') ?? []).includes(`${identifier}`)
   }, [identifier, persistStateKey, queryString])
 
+  const setQueryString = useCallback((existing: string[]) => {
+    const query = existing.length > 0 ? existing.join(',') : null
+    router.push(`${pathname}${query ? `?${persistStateKey}=${query}` : ''}`, { scroll: false })
+  }, [pathname, router, persistStateKey])
+
   const addToQueryString = useCallback(() => {
     const existing = queryString.get(persistStateKey)?.split(',') ?? []
     if (!existing.includes(`${identifier}`)) {
       existing.push(`${identifier}`)
       setQueryString(existing)
     }
-  }, [identifier, persistStateKey, queryString])
+  }, [identifier, persistStateKey, queryString, setQueryString])
 
   const removeFromQueryString = useCallback(() => {
     const existing = queryString.get(persistStateKey)?.split(',') ?? []
     const updated = existing.filter((item) => item != `${identifier}`)
     setQueryString(updated)
-  }, [identifier, persistStateKey, queryString])
+  }, [identifier, persistStateKey, queryString, setQueryString])
 
-  const setQueryString = useCallback((existing: string[]) => {
-    const query = existing.length > 0 ? existing.join(',') : null
-    router.push(`${pathname}${query ? `?${persistStateKey}=${query}` : ''}`, { scroll: false })
-  }, [identifier, persistStateKey, queryString])
+  
 
   const [open, setOpen] = useState<boolean>(typeof initiallyOpen === 'boolean' ? initiallyOpen : isOpen())
 
@@ -55,7 +57,7 @@ export default function CollapsibleRow({ id = '', persistState = false, persistS
     if (setOpenParent) {
       setOpenParent(open)
     }
-  }, [open, setOpenParent])
+  }, [open, setOpenParent, persistState, addToQueryString, removeFromQueryString])
   return (
     <>
       <div className='ml-10 sm:ml-16 h-[1px] border-t border-offwhite first:hidden'></div>
