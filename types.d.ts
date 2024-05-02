@@ -348,13 +348,15 @@ declare global {
   // STATIC PAGE LIST TYPES
   type StaticListPage = {
     title: string
-    slug: string
+    slug: StaticSlugs
     type: ListPageTypeStrings
   }
 
   type SingletonPageTypes = FrontPage | PartnerPage | EventPage | ActivityPage | RecordingPage
   type SingletonPageDocumentTypes = FrontPageDocument | PartnerPageDocument | ActivityPageDocument | RecordingPageDocument | EventPageDocument
   
+  type ListableDocumentType = EventDocument | ActivityDocument | RecordingDocument
+  type StaticSlugs = 'events' | 'activities' | 'partners' | 'recordings'
   type ListPageTypeStrings = 'eventPage' | 'activityPage' | 'partnerPage' | 'recordingPage'
   type ListPageTypes = EventPage | ActivityPage | PartnerPage | RecordingPage
   type ListPageDocumentTypes = EventPageDocument | ActivityPageDocument | PartnerPageDocument | RecordingPageDocument
@@ -370,6 +372,9 @@ declare global {
   type Sitemap = {
     pages: PageDocument[]
     partners: SinglePartnerDocument[]
+    activities: ActivityDocument[]
+    events: EventDocument[]
+    recordings: RecordingDocument[]
     activityPage: ActivityPageDocument
     eventPage: EventPageDocument
     partnerPage: PartnerPageDocument

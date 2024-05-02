@@ -30,6 +30,9 @@ export const mailchimpConfigQuery = groq`${settingsQuery} {
 export const sitemapQuery = groq `{
   'pages': *[_type == 'page'] { ${page} },
   'partners': *[_type == 'partner'] { ${singlePartnerPageItem} },
+  'activities': *[_type == 'activity'] { ${activityItem} },
+  'events': *[_type == 'event'] { ${eventItem} },
+  'recordings': *[_type == 'recording'] { ${recordingItem} },
   'activityPage': ${activityPageBaseQuery} { ${activityPageItem} },
   'eventPage': ${eventPageBaseQuery} { ${eventPageItem} },
   'partnerPage': ${partnerPageBaseQuery} { ${partnerPageItem} },

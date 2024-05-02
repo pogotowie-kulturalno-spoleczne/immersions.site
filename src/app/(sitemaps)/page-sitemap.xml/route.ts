@@ -11,6 +11,17 @@ type SitemapItem = {
   changefreq: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never'
 }
 
+// Get the latest change date, either from the list page object or from the list items
+const getLatestChange = (pageItem: ListPageDocumentTypes, items: any): string => {
+  const { _createdAt, _updatedAt } = pageItem
+  const changeDates = [
+      ...items.map(({ _createdAt, _updatedAt }: any) => ({ _createdAt, _updatedAt })), 
+      { _createdAt, _updatedAt }
+    ]
+    .map(({ _createdAt, _updatedAt }) => _updatedAt ?? _createdAt)
+  return changeDates.reduce((prev, current) => (prev > current ? prev : current))
+}
+
 export async function GET() {
   const data = await sanityFetch<Sitemap>({
     query: sitemapQuery,
@@ -44,10 +55,10 @@ export async function GET() {
         loc: `${productionUrl}/${slug}`,
         priority: 0.7,
         changefreq: 'monthly',
-        lastmod: page._updatedAt ?? page._createdAt,
-      });
+        lastmod: getLatestChange(page, data[slug] ?? []),
+      })
     }
-  });
+  })
 
   // Partners
   const partnerPageSlug = listPages.partnerPage.slug

@@ -72,7 +72,7 @@ export const resolveListPageObject = (listPage: ListPageTypeStrings): StaticList
   if (listPages?.[listPage]) {
     return listPages[listPage]
   }
-  return Object.values(listPages).find((page: StaticListPage) => page.slug === listPage) // Fallback to old data
+  //return Object.values(listPages).find((page: StaticListPage) => page.slug === listPage) // Fallback to old data -> removed due to type errors
 }
 
 export const getTitleFromLink = (link: Link|LinkWithTitle): string | undefined => {
