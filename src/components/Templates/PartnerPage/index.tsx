@@ -24,7 +24,7 @@ export default function PartnerPage ({
           {data.page?.content && <PortableTextSection content={data.page.content} />}
           {(hasPartners || hasAdditionalContent) && (
             <div className='flex flex-col'>
-              {hasPartners && data.page.partners.map((partner, index) => <PartnerItem key={index} id={partner._id} partner={partner} />)}
+              {hasPartners && data.page.partners.map((partner, index) => <PartnerItem key={index} id={`partner-${partner._id}`} partner={partner} />)}
               {hasAdditionalContent && data.page?.additionalContent.map((additional, index) => <AdditionalContentItem key={index} item={additional}/>)}
             </div>
           )}
