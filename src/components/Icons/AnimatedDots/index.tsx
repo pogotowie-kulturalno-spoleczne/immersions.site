@@ -8,5 +8,5 @@ export default function AnimatedDots() {
         <span key={`key-${i}`} className={`${styling.dot} block border-white/[.55] w-4 h-4 border rounded-full`}></span>
       ))}
     </div>
-  );
+  )
 }

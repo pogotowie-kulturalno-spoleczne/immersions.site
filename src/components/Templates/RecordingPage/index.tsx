@@ -1,11 +1,11 @@
 'use client'
 
-import PortableTextSection from '@/components/Content/PortableTextSection';
-import Section from '@/components/Layout/Section';
-import Main from '@/components/Layout/Section/Main';
-import { usePageStore } from '@/data/store';
-import { useEffect } from 'react';
-import RecordingCard from './RecordingCard';
+import PortableTextSection from '@/components/Content/PortableTextSection'
+import Section from '@/components/Layout/Section'
+import Main from '@/components/Layout/Section/Main'
+import { usePageStore } from '@/data/store'
+import { useEffect } from 'react'
+import RecordingCard from './RecordingCard'
 
 export default function RecordingPage ({
   data,

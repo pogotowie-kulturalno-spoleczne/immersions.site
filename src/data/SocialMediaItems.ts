@@ -3,4 +3,4 @@ export const getSocialMediaItems = (socialMediaLinks: SocialMediaLinks): SocialM
   { title: 'Instagram', href: socialMediaLinks?.instagramUrl },
   { title: 'YouTube', href: socialMediaLinks?.youtubeUrl },
   { title: 'Facebook', href: socialMediaLinks?.facebookUrl },
-].filter((item) => item.href);
+].filter((item) => item.href)

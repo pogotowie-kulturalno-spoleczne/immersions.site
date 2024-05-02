@@ -1,6 +1,5 @@
-import { defineField, defineType } from 'sanity';
-import { linkFields, resolveTitleByLinkType } from './link';
-import { title } from '../defaults';
+import { defineField, defineType } from 'sanity'
+import { title } from '../defaults'
 
 export default defineType({
   name: 'strategicPartner',

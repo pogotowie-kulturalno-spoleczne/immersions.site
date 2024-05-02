@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react'
 
 type Props = {
   text: string
@@ -25,20 +25,20 @@ const TextFit = ({
 
   const getCurrentFontSize = useCallback((): number => {
     if (textContainerRef.current) {
-      return parseFloat(window.getComputedStyle(textContainerRef.current).fontSize);
+      return parseFloat(window.getComputedStyle(textContainerRef.current).fontSize)
     }
     return 0
   }, [])
 
   const decreaseFontSize = useCallback((): void => {
     if (textContainerRef.current) {
-      textContainerRef.current.style.fontSize = (getCurrentFontSize() - fontStepSize) + 'px';
+      textContainerRef.current.style.fontSize = (getCurrentFontSize() - fontStepSize) + 'px'
     }
   }, [fontStepSize, getCurrentFontSize])
   
   const increaseFontSize = useCallback((): void => {
     if (textContainerRef.current) {
-      textContainerRef.current.style.fontSize = (getCurrentFontSize() + fontStepSize) + 'px';
+      textContainerRef.current.style.fontSize = (getCurrentFontSize() + fontStepSize) + 'px'
     }
   }, [fontStepSize, getCurrentFontSize])
 

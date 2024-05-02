@@ -1,5 +1,5 @@
-import { defineType } from 'sanity';
-import { linkFields, resolveTitleByLinkType, linkPreviewObject } from './link';
+import { defineType } from 'sanity'
+import { linkFields, resolveTitleByLinkType, linkPreviewObject } from './link'
 
 export default defineType({
   name: 'menuItem',

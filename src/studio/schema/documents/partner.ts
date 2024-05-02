@@ -1,6 +1,6 @@
-import { Rule, defineArrayMember, defineField, defineType } from 'sanity';
-import { DocumentsIcon } from '@sanity/icons';
-import { title, slug, blockContent, textContent, seoFields, pageMetaFields } from '../defaults';
+import { defineArrayMember, defineField, defineType } from 'sanity'
+import { DocumentsIcon } from '@sanity/icons'
+import { title, slug, blockContent, textContent, seoFields, pageMetaFields } from '../defaults'
 
 export const partner = defineType({
   name: 'partner',

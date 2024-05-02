@@ -1,11 +1,10 @@
-import PageTitle from '@/components/Content/PageTitle';
-import Footer from '@/components/Layout/Footer';
+import PageTitle from '@/components/Content/PageTitle'
+import Footer from '@/components/Layout/Footer'
 import Header from '@/components/Layout/Header'
 import HeaderContainer from '@/components/Layout/Header/HeaderContainer'
-import Section from '@/components/Layout/Section';
-import Main from '@/components/Layout/Section/Main';
-import { defaultGutterClass } from '@/components/constants';
-import { getLayoutData } from '@/data/layoutData';
+import Main from '@/components/Layout/Section/Main'
+import { defaultGutterClass } from '@/components/constants'
+import { getLayoutData } from '@/data/layoutData'
 
 export default async function NotFound() {
   const layoutData = await getLayoutData()

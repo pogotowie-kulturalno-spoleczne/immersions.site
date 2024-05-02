@@ -1,6 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
-import { title, textContent } from '../defaults';
-import { CalendarIcon } from '@sanity/icons';
+import { title, textContent } from '../defaults'
+import { CalendarIcon } from '@sanity/icons'
 
 export const event = defineType({
   name: 'event',

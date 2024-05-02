@@ -147,6 +147,7 @@ export const partnerItem = groq`
   ${content}
   url,
   links,
+  ${pageMeta}
 `
 
 export const strategicPartnerItem = groq`

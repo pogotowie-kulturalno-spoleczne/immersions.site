@@ -1,6 +1,5 @@
-import { defineField, defineType } from 'sanity';
+import { defineField, defineType } from 'sanity'
 import { CodeBlockIcon } from '@sanity/icons'
-
 
 export default defineType({
   name: 'embedCode',

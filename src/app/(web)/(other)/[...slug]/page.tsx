@@ -11,8 +11,8 @@ import { Metadata } from 'next'
 type Props = {
   params: {
     slug: string[]
-  };
-};
+  }
+}
 
 const getData = async (path: string) => {
   return await sanityFetch<DynamicPage>({
