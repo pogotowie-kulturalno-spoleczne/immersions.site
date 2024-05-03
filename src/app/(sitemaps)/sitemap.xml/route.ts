@@ -40,7 +40,7 @@ export async function GET() {
     if (data.frontPage?.seo?.indexPage !== false) {
       pages.push({
         loc: productionUrl,
-        changefreq: 'yearly',
+        changefreq: 'monthly',
         priority: 1,
         lastmod: data.frontPage._updatedAt ?? data.frontPage._createdAt,
       })
