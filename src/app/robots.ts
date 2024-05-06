@@ -6,6 +6,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      disallow: [
+        '/video/background.mp4',
+        '/video/background.webm',
+      ],
     },
     host: getProductionUrl(),
     sitemap: `${getProductionUrl()}/sitemap.xml`,
