@@ -34,7 +34,7 @@ Each time content is updated in the CMS then Sanity sends a webhook-request to `
 ### Mailchimp integration
 We wanted a bare minimalist signup form so we created a custom one. We send an API request to Mailchimp to add a new subscriber to our list. The Mailchimp config is stored in the global site settings (check `/src/studio/lib/schema/singletons/settings.ts`).
 
-#### How to get/renew API key
+#### How to get/renew API key?
 Log into Mailchimp, click your profile picture in the upper right corner, click "Profile", click "Extras", click "API keys", click "Create A Key", give it a name, click "Generate Key", copy the key. The key is managed via [Sanity Studio](https://www.immersions.site/studio) by going to "Settings" -> "Mailchimp Settings". Add it to the field "API Key" and save.
 
 ## TODO / Improvements
