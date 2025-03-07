@@ -267,13 +267,17 @@ export const mailchimpConfig = groq`
   },
 `
 
-export const settings = groq`
+export const publicSettings = groq`
   'navigation': ${navigationItems}
   ${globalSeoFields}
   ${footerItems}
+`
+
+export const privateSettings = groq`
+  ${publicSettings},
   ${mailchimpConfig}
 `
 
 export const globalData = groq`
-  'settings': ${settingsQuery} { ${settings} },
+  'settings': ${settingsQuery} { ${publicSettings} },
 `
