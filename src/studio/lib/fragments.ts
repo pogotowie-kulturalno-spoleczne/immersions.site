@@ -226,6 +226,7 @@ export const recordingItem = groq`
   activity->,
   type,
   embedHtml,
+  embedHtmlAspectRatio,
   image {
     asset->,
   },

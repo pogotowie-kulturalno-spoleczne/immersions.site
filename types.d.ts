@@ -24,6 +24,7 @@ declare global {
   type EmbedCode = {
     _type: 'embedCode'
     embedHtml: string
+    embedHtmlAspectRatio?: boolean
   }
 
   type FileReference = {
@@ -313,6 +314,7 @@ declare global {
     content: TypedObject
     type: 'imageWithLink' | 'embedHtml'
     embedHtml?: string
+    embedHtmlAspectRatio?: boolean
     image?: ImageReference
     link?: LinkWithTitle
   } & ActivityAttributes

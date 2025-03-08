@@ -13,7 +13,7 @@ export default function EmbeddedRecording({ recording }: Props) {
       <div className='flex flex-col gap-y-4'>
         <ActivityBar data={recording} />
         {recording.embedHtml && (
-          <div dangerouslySetInnerHTML={{ __html: recording.embedHtml }} />
+          <div className={recording.embedHtmlAspectRatio ? 'relative aspect-video video-embed-container' : ''} dangerouslySetInnerHTML={{ __html: recording.embedHtml }} />
         )}
       </div>
       {recording.title && (

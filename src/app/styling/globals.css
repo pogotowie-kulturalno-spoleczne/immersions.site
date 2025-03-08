@@ -23,7 +23,7 @@ body:has(#menu-container.open) {
   transition: none !important;
 }
 
-video {
+#video {
   transition: transform 5s ease-in-out;
   position: fixed;
   top: 50%;
@@ -31,6 +31,9 @@ video {
   transform: translate(-50%, -50%);
 }
 
+.video-embed-container iframe {
+  @apply absolute inset-0 w-full h-full;
+}
 
 /* Generated using https://cssgrid-generator.netlify.app/ */
 .frontPageGrid {

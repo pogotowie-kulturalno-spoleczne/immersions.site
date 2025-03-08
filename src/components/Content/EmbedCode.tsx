@@ -4,6 +4,6 @@ type Props = {
 
 export default function EmbedCode({ value }: Props) {
   return (
-    <div dangerouslySetInnerHTML={{__html: value.embedHtml}} />
+    <div className={value.embedHtmlAspectRatio ? 'relative aspect-video video-embed-container' : ''} dangerouslySetInnerHTML={{__html: value.embedHtml}} />
   )
 }

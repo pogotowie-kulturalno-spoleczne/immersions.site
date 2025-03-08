@@ -43,6 +43,13 @@ export const recording = defineType({
       hidden: ({ document }) => document?.type !== 'embedHtml',
     }),
     defineField({
+      name: 'embedHtmlAspectRatio',
+      title: 'Aspect ratio 16:9?',
+      description: 'Check this if you want the video to have aspect ratio 16:9. This works best for video embeds.',
+      type: 'boolean',
+      hidden: ({ document }) => document?.type !== 'embedHtml',
+    }),
+    defineField({
       name: 'image',
       title: 'Image',
       type: 'image',
