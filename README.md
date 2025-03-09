@@ -28,6 +28,9 @@ The project is built using Tailwind CSS, Next.js 14 and Sanity.io (used for data
 ### Sanity setup
 All the document and field definitions can be found in `/src/studio/lib/schema/`. This is the "database" setup, where we create the data structure. You can find the queries and the fragments (parts of the queries) in the same folder. When you fire up the project you can navigate to `http://localhost:3000/studio` which is the CMS-part of the system. Other URLs can be found in the setup configred in `src/app`.
 
+### Video hosting
+The video background files (located in `public/video`) are hosted at the Monument-server (`https://cdn.mnmt.no/immersions/video/`). We're using the CDN-server due to the faster load time (due to the use of Cloudflare Proxy). If the files need to be updated then please contact Monument Administrators (Hallvard Müller, Robert Sæther).
+
 ### Cache invalidation
 Each time content is updated in the CMS then Sanity sends a webhook-request to `/api/cache/revalidate` to invalidate the site cache.
 
