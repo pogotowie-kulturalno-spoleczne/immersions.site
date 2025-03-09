@@ -10,7 +10,7 @@ type Props = {
 export default function VideoBackground({ shouldAutoPlay }: Props) {
   const [autoPlay, setAutoPlay] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const videoBaseUrl = "https://cdn.mnmt.no/immersions";
+  const cdnUrl = "https://cdn.mnmt.no/immersions";
   const setDidAutoplayState = usePageStore((state) => state.setDidAutoPlay)
   const setIsPlayingState = usePageStore((state) => state.setIsPlaying)
   const setIsPlayingStateCallback = () => setIsPlayingState(true)
@@ -45,13 +45,13 @@ export default function VideoBackground({ shouldAutoPlay }: Props) {
       id='video'
       ref={videoRef}
       itemType="http://schema.org/VideoObject"
-      poster="/video/poster.jpg" 
+      poster={`${cdnUrl}/images/poster.jpg`} 
       className="object-cover w-full min-h-full h-full"
       autoPlay={autoPlay}
       muted loop playsInline
     >
-      <source src={`${videoBaseUrl}/video/background.mp4`} type="video/mp4" />
-      <source src={`${videoBaseUrl}/video/background.webm`} type="video/webm" />
+      <source src={`${cdnUrl}/video/background.mp4`} type="video/mp4" />
+      <source src={`${cdnUrl}/video/background.webm`} type="video/webm" />
       <meta itemProp="description" content="Full screen video-background displaying abstract waves of colors in a cloud-like pattern" />
     </video>
   )
