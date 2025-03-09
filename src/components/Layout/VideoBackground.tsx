@@ -10,6 +10,7 @@ type Props = {
 export default function VideoBackground({ shouldAutoPlay }: Props) {
   const [autoPlay, setAutoPlay] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const videoBaseUrl = "https://cdn.mnmt.no/immersions";
   const setDidAutoplayState = usePageStore((state) => state.setDidAutoPlay)
   const setIsPlayingState = usePageStore((state) => state.setIsPlaying)
   const setIsPlayingStateCallback = () => setIsPlayingState(true)
@@ -49,8 +50,8 @@ export default function VideoBackground({ shouldAutoPlay }: Props) {
       autoPlay={autoPlay}
       muted loop playsInline
     >
-      <source src="/video/background.mp4" type="video/mp4" />
-      <source src="/video/background.webm" type="video/webm" />
+      <source src={`${videoBaseUrl}/video/background.mp4`} type="video/mp4" />
+      <source src={`${videoBaseUrl}/video/background.webm`} type="video/webm" />
       <meta itemProp="description" content="Full screen video-background displaying abstract waves of colors in a cloud-like pattern" />
     </video>
   )
