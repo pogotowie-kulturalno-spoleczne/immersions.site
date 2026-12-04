@@ -17,7 +17,7 @@ export default function NavigationItem({ isTabable = true, menuItem, setAllOther
   const router = useRouter()
   const [clicked, setClicked] = useState<boolean>(false)
   const isDisabled = allOtherDisabled && !clicked
-  const isCurrent = useMemo(() => pathname === menuItem.relativeUrl || pathname.startsWith(`${menuItem.relativeUrl}/`), [pathname, menuItem.relativeUrl])
+  const isCurrent = useMemo(() => pathname === menuItem.href || pathname.startsWith(`${menuItem.href}/`), [pathname, menuItem.href])
   const click = useCallback(() => {
     if (isCurrent) {
       router.refresh()

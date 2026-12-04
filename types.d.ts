@@ -168,7 +168,6 @@ declare global {
   type ResolvedSanityNavigationItem = {
     title: string
     href: string
-    relativeUrl: string
     target: string
   }
 

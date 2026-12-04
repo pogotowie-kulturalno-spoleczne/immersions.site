@@ -3,6 +3,10 @@ import { listPages } from '@/studio/structure/constants'
 
 export const ionify = (string: string) => `${string ?? ''}`.replaceAll(/(ions)( |$)/gi, '<span class="font-semibold">$1</span>$2')
 
+// Editors paste full https://www.immersions.site/... URLs; render them root-relative
+const ownOrigin = /^https?:\/\/(www\.)?immersions\.site(?=\/|\?|#|$)/i
+export const toSitePath = (url: string): string => url.replace(ownOrigin, '') || '/'
+
 export const hasLinkContent = (link: Link|LinkWithTitle): boolean => {
   return link && (link?.dynamicPage || link?.listPage || link?.url) ? true : false
 }
@@ -64,7 +68,7 @@ export const decodeSanityAsset = (assetObject: ImageAsset): any|undefined => {
 export const getSingletonPageUrl = (name: ListPageTypeStrings, slug?: string): string | undefined => {
   const page = getListPageFromType(name)
   if (page) {
-    return getProductionUrl(`/${page?.slug}${slug ? `/${slug}` : ''}`)
+    return `/${page?.slug}${slug ? `/${slug}` : ''}`
   }
 }
 
@@ -103,37 +107,17 @@ export const resolveLinkTitle = (link: Link|LinkWithTitle): string => {
   return '' // Title missing
 }
 
-export const resolveLinkHref = (link: Link|LinkWithTitle): any => {
-  const productionUrl = getProductionUrl()
-  let relative: string = ''
+// Internal links are root-relative so the site works on any domain (preview deploys, localhost)
+export const resolveLinkHref = (link: Link|LinkWithTitle): string => {
   switch (link?.type) {
     case 'dynamicPage':
-      relative = `/${link.dynamicPage?.slug.current}`
-      return {
-        relative,
-        absolute: `${productionUrl}${relative}`
-      }
+      return `/${link.dynamicPage?.slug.current}`
     case 'listPage':
       const listPageObject = link?.listPage ? getListPageFromType(link.listPage) : undefined
-      relative = listPageObject ? `/${listPageObject.slug}` : '/'
-      return {
-        relative,
-        absolute: `${productionUrl}${relative}`
-      }
+      return listPageObject ? `/${listPageObject.slug}` : '/'
     case 'url':
       if (link?.url) {
-        if (link.url.startsWith('http')) {
-          return {
-            relative: link.url,
-            absolute: link.url
-          }
-        } else {
-          relative = `/${link.url}`
-          return {
-            relative,
-            absolute: `${productionUrl}${relative}`
-          }
-        }
+        return link.url.startsWith('http') ? toSitePath(link.url) : `/${link.url.replace(/^\/+/, '')}`
       }
   }
   return ''
@@ -143,38 +127,12 @@ export const resolveNavigationItems = (menuItems: SanityNavigationItems): Resolv
   const items: ResolvedSanityNavigationItem[] = []
   if (menuItems) {
     for (const item of menuItems) {
-      const target = item.targetBlank ? '_blank' : '_self'
-      const title = resolveLinkTitle(item)
-      switch (item.type) {
-        case 'dynamicPage':
-          const { relative: dynamicPageRelative, absolute: dynamicPageAbsolute } = resolveLinkHref(item)
-          items.push({
-            title,
-            href: dynamicPageAbsolute,
-            relativeUrl: dynamicPageRelative,
-            target,
-          })
-          break
-        case 'listPage':
-          const { relative: listPageRelative, absolute: listPageAbsolute } = resolveLinkHref(item)
-          items.push({
-            title,
-            href: listPageAbsolute,
-            relativeUrl: listPageRelative,
-            target,
-          })
-          break
-        case 'url':
-          if (item?.url) {
-            const { relative: relativeUrl, absolute: absoluteUrl } = resolveLinkHref(item)
-            items.push({
-              title,
-              href: absoluteUrl,
-              relativeUrl,
-              target,
-            })
-          }
-          break
+      if (item.type === 'dynamicPage' || item.type === 'listPage' || (item.type === 'url' && item?.url)) {
+        items.push({
+          title: resolveLinkTitle(item),
+          href: resolveLinkHref(item),
+          target: item.targetBlank ? '_blank' : '_self',
+        })
       }
     }
   }
