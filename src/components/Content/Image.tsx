@@ -15,7 +15,7 @@ export const Image = ({ value }: { value: SanityAsset }) => {
   const url = urlFor(value).width(2400).fit('max').auto('format').url()
   return <NextImage 
     src={url}
-    priority={true} 
+    sizes='(max-width: 896px) 100vw, 896px'
     alt={value.asset?.altText ?? ''} 
     title={value.asset?.title ?? ''}
     width={decoded.width} 

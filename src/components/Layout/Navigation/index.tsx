@@ -1,7 +1,7 @@
 'use client'
 
 import tt from '@/app/styling/TransparentText.module.scss'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { defaultGutterClass } from '../../constants'
 import { usePathname } from 'next/navigation'
 import CrossIcon from '../../Icons/CrossIcon'
@@ -17,6 +17,7 @@ type Props = {
 export default function Navigation({ navigation, pageTitle }: Props) {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const [allOtherDisabled, setAllOtherDisabled] = useState<boolean>(false)
 
   useEffect(() => {
@@ -33,16 +34,15 @@ export default function Navigation({ navigation, pageTitle }: Props) {
     return () => item?.removeEventListener('close-menu', closeMenu)
   }, [])
 
+  // showModal() makes the page inert, handles Escape and returns focus to the opener on close
   useEffect(() => {
-    const detectEscapeKey = (e: KeyboardEvent) => {
-      if (menuOpen && e.key === 'Escape') {
-        setMenuOpen(false)
-      }
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (menuOpen && !dialog.open) {
+      dialog.showModal()
+      dialog.focus() // start Tab order at the top without drawing a focus ring on the first control
     }
-    window.addEventListener('keyup', detectEscapeKey)
-    return () => {
-      window.removeEventListener('keyup', detectEscapeKey)
-    }
+    if (!menuOpen && dialog.open) dialog.close()
   }, [menuOpen])
 
   return (
@@ -54,6 +54,8 @@ export default function Navigation({ navigation, pageTitle }: Props) {
           }} 
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen} 
+          aria-controls='site-menu'
+          aria-haspopup='dialog'
           className={`${tt['transparent-text']} font-euro-technic-extended uppercase text-2xl xs:text-3xl sm:text-6xl lg:text-7xl`}
         >
           Menu
@@ -61,13 +63,20 @@ export default function Navigation({ navigation, pageTitle }: Props) {
         <HeaderTitle pageTitle={pageTitle} />
       </div>
       
-      <div className={`transition-all duration-200 z-20 ${menuOpen ? 'fixed overflow-y-auto backdrop-blur-2xl translate-y-0' : 'absolute -translate-y-full'} top-0 right-0 left-0 bottom-0 min-h-screen`}>
+      <dialog
+        ref={dialogRef}
+        id='site-menu'
+        aria-label='Menu'
+        tabIndex={-1}
+        onClose={() => setMenuOpen(false)}
+        className='fixed inset-0 m-0 p-0 border-0 w-auto h-auto max-w-none max-h-none min-h-screen bg-transparent text-inherit backdrop:bg-transparent overflow-y-auto outline-none transition-[all,display,overlay] transition-discrete duration-200 motion-reduce:transition-none -translate-y-full open:translate-y-0 open:backdrop-blur-2xl starting:open:-translate-y-full'
+      >
         <div className='flex flex-col gap-y-10 pt-10'>
           <div className={`max-w-8xl ${defaultGutterClass} w-full mx-auto flex flex-col`}>
             <div className='flex flex-row gap-x-4 justify-between items-center'>
-              <VideoControl isTabable={menuOpen} />
+              <VideoControl />
               <div className='flex flex-1 grow'>
-                <button onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1} aria-controls='menu-container' aria-label='Close menu' className={`${tt['transparent-text']} font-euro-technic-extended uppercase pr-4 xs:pr-6 sm:pr-8 text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl ml-auto`}>
+                <button onClick={() => setMenuOpen(false)} aria-controls='site-menu' aria-label='Close menu' className={`${tt['transparent-text']} font-euro-technic-extended uppercase pr-4 xs:pr-6 sm:pr-8 text-2xl xs:text-3xl sm:text-4xl xl:text-6xl 2xl:text-7xl ml-auto`}>
                   <CrossIcon />
                 </button>
               </div>
@@ -79,7 +88,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
                 {navigation.map((menuItem, number) => (
                   <li key={number} className='border-t pt-4'>
                     <div className={`max-w-8xl ${defaultGutterClass} mx-auto`}>
-                      <NavigationItem isTabable={menuOpen} menuItem={menuItem} setAllOtherDisabled={setAllOtherDisabled} allOtherDisabled={allOtherDisabled} pathname={pathname} />
+                      <NavigationItem menuItem={menuItem} setAllOtherDisabled={setAllOtherDisabled} allOtherDisabled={allOtherDisabled} pathname={pathname} />
                     </div>
                   </li>
                 ))}
@@ -87,7 +96,7 @@ export default function Navigation({ navigation, pageTitle }: Props) {
             </nav>
           )}
         </div>
-      </div>
+      </dialog>
     </>
   )
 }

@@ -16,10 +16,9 @@ import TextSection from './TextSection'
 
 type Props = {
   data: FrontPage
-  shouldAutoPlay: boolean
 }
 
-export default function FrontPage({ data, shouldAutoPlay }: Props) {
+export default function FrontPage({ data }: Props) {
   const navigation = resolveNavigationItems(data.settings.navigation)
   const [newsletterFormOpen, setNewsletterFormOpen] = useState<boolean>(false)
   const setPageTitle = usePageStore((state) => state.setPageTitle)
@@ -31,7 +30,8 @@ export default function FrontPage({ data, shouldAutoPlay }: Props) {
           <Header navigation={navigation} />
         </div>
         <div className='frontPageGrid-content flex items-center justify-center'>
-          <HeaderTextWithSymbol shouldAutoPlay={shouldAutoPlay} data={data} />
+          <h1 className='sr-only'>Immersions</h1>
+          <HeaderTextWithSymbol data={data} />
         </div>
         <div className={`frontPageGrid-aboveTheFold flex flex-col-reverse items-stretch sm:flex-col lg:flex-row ${data.page.newsletterSignupActive ? 'justify-between' : 'justify-center'}`}>
           {data.page.newsletterSignupActive ? (

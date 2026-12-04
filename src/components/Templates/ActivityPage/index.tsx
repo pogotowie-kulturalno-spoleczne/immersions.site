@@ -20,6 +20,7 @@ export default function ActivityPage ({ data }: Props) {
     <>
       <ScrollToOpen />
       <Main className='mt-14 mb-20'>
+        <h1 className='sr-only'>{data.page?.title ?? 'Activities'}</h1>
         <Section className='flex flex-col gap-y-4'>
           <div className='mx-auto w-full max-w-2xl flex flex-col gap-y-12'>
             {data.page?.content && <PortableTextSection content={data.page.content} />}

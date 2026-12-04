@@ -15,7 +15,7 @@ export default function Header({ className = '', navigation, title }: Props) {
   const resolvedTitle = title ?? pageTitle
   return (
     <div className={`${className} flex justify-between items-center`}>
-      <Link href='/' className={`${resolvedTitle ? 'mb-8' : ''}`}>
+      <Link href='/' aria-label='Immersions – home' className={`${resolvedTitle ? 'mb-8' : ''}`}>
         <ImmersionsLogoHover className={`w-28 xxs:w-32 xs:w-52 sm:w-64 lg:w-72 fill-offwhite`} />
       </Link>
       <Navigation pageTitle={resolvedTitle} navigation={navigation} />

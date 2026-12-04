@@ -14,7 +14,7 @@ export default function ScrollToTop() {
     }
     const element = document.querySelector('header')
     if (element) {
-      (element as HTMLDivElement).scrollIntoView({ behavior: 'smooth' })
+      (element as HTMLDivElement).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }
   }, [pathname])
   return <></>

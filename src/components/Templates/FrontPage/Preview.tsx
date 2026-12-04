@@ -6,15 +6,14 @@ import { frontPageQuery } from '@/studio/lib/queries'
 
 type Props = {
   data: FrontPage
-  shouldAutoPlay: boolean
 }
 
-const FrontPagePreview = ({ data: serverData, shouldAutoPlay }: Props) => {
+const FrontPagePreview = ({ data: serverData }: Props) => {
   const [data] = useLiveQuery(
     serverData,
     frontPageQuery,
   )
-  return <FrontPage shouldAutoPlay={shouldAutoPlay} data={data} />
+  return <FrontPage data={data} />
 }
 
 export default FrontPagePreview

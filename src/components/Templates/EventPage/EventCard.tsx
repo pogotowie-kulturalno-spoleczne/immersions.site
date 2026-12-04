@@ -22,7 +22,7 @@ export default function EventCard({ title, event, className = '', isTabable = tr
       
       <div className='flex flex-col gap-y-5'>
         {title && (
-          <PageTitle size={3} className='text-5xl'>
+          <PageTitle size={2} className='text-5xl'>
             <TextFit text={title} />
           </PageTitle>
         )}
@@ -30,7 +30,7 @@ export default function EventCard({ title, event, className = '', isTabable = tr
       </div>
 
       <div className='flex flex-col gap-y-2'>
-        <PageTitle size={2} className='text-2xl leading-10'>
+        <PageTitle size={3} className='text-2xl leading-10'>
           {event.title}
         </PageTitle>
         {event.content && hasContent(event.content) && <PortableTextSection textSize='small' fontWeight='normal' content={event.content} />}

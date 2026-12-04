@@ -6,11 +6,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Cookies from 'js-cookie'
 import { getVideoElement } from '@/components/Content/helpers'
 
-type Props = {
-  isTabable?: boolean
-}
-
-export default function VideoControl({ isTabable = true }: Props) {
+export default function VideoControl() {
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
 
   useEffect(() => {
@@ -37,9 +33,8 @@ export default function VideoControl({ isTabable = true }: Props) {
   return (
     <button 
       onClick={() => toggleVideo()} 
-      tabIndex={isTabable ? 0 : -1}
       aria-controls='video' 
-      aria-label={`${isPlaying ? 'Pause video' : 'Play video'}`}
+      aria-label={`${isPlaying ? 'Pause' : 'Play'} video control`}
       className={`flex flex-row items-center gap-x-2 text-offwhite transition-opacity opacity-80 hover:opacity-100 p-4 font-inter uppercase`}
     >
       {isPlaying ? (
@@ -47,7 +42,7 @@ export default function VideoControl({ isTabable = true }: Props) {
       ) : (
         <PlayIcon className='w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12' /> 
       )}
-      <p className='text-left text-sm sm:text-base lg:text-xl uppercase'>Video<br />control</p>
+      <span className='block text-left text-sm sm:text-base lg:text-xl uppercase'>Video<br />control</span>
     </button>
   )
 }

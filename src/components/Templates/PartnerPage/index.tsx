@@ -22,6 +22,7 @@ export default function PartnerPage ({
     <>
       <ScrollToOpen />
       <Main className='mt-14 mb-20'>
+        <h1 className='sr-only'>{data.page?.title ?? 'Partners'}</h1>
         <Section>
           <div className='mx-auto w-full max-w-3xl flex flex-col gap-y-12 text-offwhite'>
             {data.page?.content && <PortableTextSection content={data.page.content} />}

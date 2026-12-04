@@ -7,6 +7,13 @@ import { createPageQuery, singlePartnerQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { Metadata } from 'next'
 import { generatePageMetadata, generateNotFoundMetadata } from '@/helpers'
+import { groq } from 'next-sanity'
+import { client } from '@/studio/lib/client'
+
+export async function generateStaticParams() {
+  const slugs = await client.fetch<string[]>(groq`*[_type == 'partner' && defined(slug.current)].slug.current`)
+  return slugs.map((slug) => ({ slug }))
+}
 
 type Props = {
   params: Promise<{

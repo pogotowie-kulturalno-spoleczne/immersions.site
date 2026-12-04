@@ -13,7 +13,7 @@ type Props = {
 const RecordingImage = ({ image }: { image: ImageReference }) => {
   const imageAsset = decodeSanityAsset(image.asset)
   return (
-    <Image src={imageAsset.url} width={imageAsset.width} alt='hehe' height={imageAsset.height} />
+    <Image src={imageAsset.url} width={imageAsset.width} alt={image.asset?.altText ?? ''} height={imageAsset.height} />
   )
 }
 

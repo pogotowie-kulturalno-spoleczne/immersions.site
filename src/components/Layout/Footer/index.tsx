@@ -20,7 +20,7 @@ export default function Footer({ data, className = '' }: Props) {
         <div className={`max-w-7xl mx-auto ${defaultGutterClass} pt-10 ${hasPrivacyPolicyLink ? 'pb-10' : 'pb-14'}`}>
           <div className='flex flex-col lg:flex-row justify-between gap-y-12'>
             <div className='flex flex-col gap-y-3'>
-              <NextLink href='https://culture.ec.europa.eu/creative-europe' className='-ml-px' target='_blank'>
+              <NextLink href='https://culture.ec.europa.eu/creative-europe' aria-label='Co-funded by the European Union – Creative Europe (opens in a new tab)' className='-ml-px' target='_blank'>
                 <EuFundLogoHover className='h-14 xl:h-14 mx-auto sm:mx-0 max-w-full fill-offwhite' />
               </NextLink>
               {data?.fundingNoteLink && (
@@ -36,7 +36,7 @@ export default function Footer({ data, className = '' }: Props) {
                         <Fragment key={`key-${i}`}>
                           {partner?.logo?.asset && (
                             <NextLink href={partner?.url ?? ''} target='_blank'>
-                              <LogoHover image={partner.logo.asset} hoverImage={partner?.logoHover?.asset} alt={partner?.title ? `${partner.title} logo` : 'Partner title'} className='h-14 w-auto' />
+                              <LogoHover image={partner.logo.asset} hoverImage={partner?.logoHover?.asset} alt={partner?.title ?? 'Partner website'} className='h-14 w-auto' />
                             </NextLink>
                           )}
                         </Fragment>
@@ -58,7 +58,7 @@ export default function Footer({ data, className = '' }: Props) {
                         <Fragment key={`key-${i}`}>
                           {partner?.logo?.asset && (
                             <NextLink href={partner.url} target='_blank'>
-                              <LogoHover image={partner.logo.asset} hoverImage={partner?.logoHover?.asset} alt={partner?.title ? `${partner.title} logo` : 'Partner title'} className='h-14 w-auto' />
+                              <LogoHover image={partner.logo.asset} hoverImage={partner?.logoHover?.asset} alt={partner?.title ?? 'Partner website'} className='h-14 w-auto' />
                             </NextLink>
                           )}
                         </Fragment>

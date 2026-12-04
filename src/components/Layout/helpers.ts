@@ -1,6 +1,10 @@
-import { cookies } from 'next/headers'
+import Cookies from 'js-cookie'
+import { useSyncExternalStore } from 'react'
 
-export const shouldAutoPlay = async (): Promise<boolean> => {
-  const autoPlayValue = (await cookies()).get('shouldAutoPlay')
-  return autoPlayValue?.value !== 'false'
-}
+// Read on the client: a server-side cookie read made every page dynamic (no CDN caching)
+export const shouldAutoPlay = (): boolean =>
+  Cookies.get('shouldAutoPlay') !== 'false' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const noSubscribe = () => () => {}
+
+export const useShouldAutoPlay = (): boolean => useSyncExternalStore(noSubscribe, shouldAutoPlay, () => true)

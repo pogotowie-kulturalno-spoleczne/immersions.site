@@ -2,13 +2,14 @@
 
 import DotsIcon from '@/components/Icons/DotsIcon'
 import { usePageStore } from '@/data/store'
+import { useShouldAutoPlay } from '../helpers'
 
 type Props = {
   data: FrontPage
-  shouldAutoPlay: boolean
 }
 
-export default function HeaderTextWithSymbol({ data, shouldAutoPlay }: Props) {
+export default function HeaderTextWithSymbol({ data }: Props) {
+  const shouldAutoPlay = useShouldAutoPlay()
   const didAutoplay = usePageStore((state) => state.didAutoPlay)
   const isPlaying = usePageStore((state) => state.isPlaying)
   const displayText = isPlaying || !shouldAutoPlay || didAutoplay === null || (shouldAutoPlay && didAutoplay === true)

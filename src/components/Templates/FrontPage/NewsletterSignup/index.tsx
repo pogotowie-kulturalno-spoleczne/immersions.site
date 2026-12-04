@@ -101,7 +101,7 @@ export default function NewsletterSignup({ className, privacyPolicyContent, setO
   }, [value])
 
   return (
-    <form className={`${className}`} autoComplete="off" onSubmit={onSubmit}>
+    <form className={`${className}`} onSubmit={onSubmit}>
       <div className={`flex flex-col items-end ${hasFocus ? 'max-w-96' : 'max-w-72'} transition-all sm:pb-6 md:pb-14`}>
         <div className='relative w-full'>
           <label htmlFor='email' className='sr-only'>Email</label>
@@ -116,6 +116,10 @@ export default function NewsletterSignup({ className, privacyPolicyContent, setO
             id='email' 
             name='email' 
             required
+            autoComplete='email'
+            spellCheck={false}
+            aria-invalid={!!error}
+            aria-describedby={error ? 'newsletter-error' : undefined}
             className={`${hasFocus ? 'px-4 w-full sm:pr-44' : 'sm:min-w-72 placeholder:text-center cursor-pointer hover:bg-offwhite hover:placeholder:text-zinc-800'} ${success ? 'border-green-300' : 'border-offwhite'} transition-all text-sm xxs:text-base bg-transparent rounded-full border-2 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite w-full pb-1 pt-1.5`}
             placeholder={success ? '' : hasFocus ? 'Email' : 'Sign up for news'}
           />
@@ -141,10 +145,11 @@ export default function NewsletterSignup({ className, privacyPolicyContent, setO
           </div>
         </SlidedownContent>
         <SlidedownContent className='w-full' open={error ? true : false}>
-          <div className='mt-2 py-2 font-eina text-offwhite pt-1.5 pb-1 text-center sm:text-left px-4 bg-red-500 rounded-full uppercase'>
+          <div id='newsletter-error' className='mt-2 py-2 font-eina text-offwhite pt-1.5 pb-1 text-center sm:text-left px-4 bg-red-800 rounded-full uppercase'>
             {error}
           </div>
         </SlidedownContent>
+        <p role='status' aria-live='polite' className='sr-only'>{error || (success ? 'Check your email to confirm your subscription' : '')}</p>
         {privacyPolicyContent && hasContent(privacyPolicyContent) && (
           <SlidedownContent className='w-full' open={hasFocus && !success}>
             <div className='mt-2 font-eina text-xs sm:text-sm text-offwhite'>

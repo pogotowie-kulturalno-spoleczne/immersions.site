@@ -33,7 +33,7 @@ export default function SlidedownContent({ id = '', heightMargin = 0, allowOverf
     setTimeout(() => setShouldAnimate(true), 500)
   }, [])
   return (
-    <div id={id} ref={containerRef} style={{ maxHeight: shouldAnimate ? (open ? `${containerHeight + heightMargin}px` : '0') : (open ? 'none' : '0')}} className={`${shouldAnimate ? (open ? 'opacity-100' : 'opacity-0') : ''} ${allowOverflow ? 'overflow-visible' : 'overflow-hidden'} ${shouldAnimate ? 'duration-300 transition-all' : ''} ${className}`}>
+    <div id={id} ref={containerRef} inert={!open} style={{ maxHeight: shouldAnimate ? (open ? `${containerHeight + heightMargin}px` : '0') : (open ? 'none' : '0')}} className={`${shouldAnimate ? (open ? 'opacity-100' : 'opacity-0') : ''} ${allowOverflow ? 'overflow-visible' : 'overflow-hidden'} ${shouldAnimate ? 'duration-300 transition-all' : ''} ${className}`}>
       {children}
     </div>
   )

@@ -14,10 +14,13 @@ export async function sanityFetch<QueryResponse>({
   query,
   params = DEFAULT_PARAMS,
   tags = DEFAULT_TAGS,
+  revalidate = false,
 }: {
   query: string
   params?: QueryParams
   tags: string[]
+  // Seconds; needed when the query depends on now() (upcoming events), since no webhook fires when time passes
+  revalidate?: number | false
 }): Promise<QueryResponse> {
   const isDraftMode = (await draftMode()).isEnabled
   if (isDraftMode && !token) {
@@ -32,7 +35,7 @@ export async function sanityFetch<QueryResponse>({
       perspective: 'drafts',
     }),
     next: {
-      revalidate: isDraftMode || process.env.NODE_ENV === 'development' ? 0 : false,
+      revalidate: isDraftMode || process.env.NODE_ENV === 'development' ? 0 : revalidate,
       tags,
     },
   })

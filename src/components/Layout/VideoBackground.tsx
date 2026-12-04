@@ -2,15 +2,12 @@
 
 import { usePageStore } from '@/data/store'
 import { useEffect, useRef, useState } from 'react'
+import { mediaUrl, videoPosterUrl } from '@/constants'
+import { shouldAutoPlay } from './helpers'
 
-type Props = {
-  shouldAutoPlay: boolean
-}
-
-export default function VideoBackground({ shouldAutoPlay }: Props) {
+export default function VideoBackground() {
   const [autoPlay, setAutoPlay] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const cdnUrl = "https://media.immersions.site";
   const setDidAutoplayState = usePageStore((state) => state.setDidAutoPlay)
   const setIsPlayingState = usePageStore((state) => state.setIsPlaying)
   const setIsPlayingStateCallback = () => setIsPlayingState(true)
@@ -19,7 +16,7 @@ export default function VideoBackground({ shouldAutoPlay }: Props) {
     if (video) {
       video.addEventListener('play', setIsPlayingStateCallback)
     }
-    if (shouldAutoPlay && video) {
+    if (shouldAutoPlay() && video) {
       if (video.paused) {
         video.play()
           .then(() => {
@@ -39,20 +36,19 @@ export default function VideoBackground({ shouldAutoPlay }: Props) {
         video.removeEventListener('play', setIsPlayingStateCallback)
       }
     }
-  }, [videoRef?.current, shouldAutoPlay, setDidAutoplayState])
+  }, [videoRef?.current, setDidAutoplayState])
   return (
     <video
       id='video'
       ref={videoRef}
-      itemType="http://schema.org/VideoObject"
-      poster={`${cdnUrl}/images/poster.jpg`} 
+      aria-hidden='true'
+      poster={videoPosterUrl}
       className="object-cover w-full min-h-full h-full"
       autoPlay={autoPlay}
       muted loop playsInline
     >
-      <source src={`${cdnUrl}/video/background.mp4`} type="video/mp4" />
-      <source src={`${cdnUrl}/video/background.webm`} type="video/webm" />
-      <meta itemProp="description" content="Full screen video-background displaying abstract waves of colors in a cloud-like pattern" />
+      <source src={`${mediaUrl}/video/background.mp4`} type="video/mp4" />
+      <source src={`${mediaUrl}/video/background.webm`} type="video/webm" />
     </video>
   )
 }

@@ -1,7 +1,6 @@
 const DotsIcon = (props: any) => (
   <svg
-    role="img"
-    aria-label="Pattern of dots"
+    aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 150.29 152.75"
     {...props}

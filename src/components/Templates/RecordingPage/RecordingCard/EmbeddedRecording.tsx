@@ -1,4 +1,4 @@
-import { hasContent } from '@/components/Content/helpers'
+import { hasContent, prepareEmbedHtml } from '@/components/Content/helpers'
 import ActivityBar from './ActivityBar'
 import PageTitle from '@/components/Content/PageTitle'
 import PortableTextSection from '@/components/Content/PortableTextSection'
@@ -13,7 +13,7 @@ export default function EmbeddedRecording({ recording }: Props) {
       <div className='flex flex-col gap-y-4'>
         <ActivityBar data={recording} />
         {recording.embedHtml && (
-          <div className={recording.embedHtmlAspectRatio ? 'relative aspect-video video-embed-container' : ''} dangerouslySetInnerHTML={{ __html: recording.embedHtml }} />
+          <div className={recording.embedHtmlAspectRatio ? 'relative aspect-video video-embed-container' : ''} dangerouslySetInnerHTML={{ __html: prepareEmbedHtml(recording.embedHtml) }} />
         )}
       </div>
       {recording.title && (

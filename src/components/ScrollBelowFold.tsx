@@ -9,7 +9,7 @@ type Props = {
 
 export default function ScrollBelowFold({ className = '' }: Props) {
   return (
-    <button type='button' className={`${className}`} onClick={scrollBelowFold}>
+    <button type='button' aria-label='Scroll to content' className={`${className}`} onClick={scrollBelowFold}>
       <AnimatedDots />
     </button>
   )

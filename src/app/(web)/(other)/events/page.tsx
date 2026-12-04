@@ -12,6 +12,7 @@ const getData = async () => {
   return await sanityFetch<EventPage>({
     query: eventPageQuery,
     tags: ['eventPage'],
+    revalidate: 3600, // upcoming/past split depends on the current date
   })
 }
 

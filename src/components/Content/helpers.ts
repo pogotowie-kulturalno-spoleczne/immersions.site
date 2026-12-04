@@ -138,3 +138,8 @@ export const resolveNavigationItems = (menuItems: SanityNavigationItems): Resolv
   }
   return items
 }
+
+// CMS embeds (mostly YouTube) arrive without a title or lazy loading
+export const prepareEmbedHtml = (html: string) => html
+  .replace(/<iframe(?![^>]*\stitle=)/gi, '<iframe title="Embedded video"')
+  .replace(/<iframe(?![^>]*\sloading=)/gi, '<iframe loading="lazy"')

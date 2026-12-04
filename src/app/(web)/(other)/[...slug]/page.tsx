@@ -7,6 +7,14 @@ import { createPageQuery, pageQuery } from '@/studio/lib/queries'
 import { draftMode } from 'next/headers'
 import { generatePageMetadata, generateNotFoundMetadata } from '@/helpers'
 import { Metadata } from 'next'
+import { groq } from 'next-sanity'
+import { client } from '@/studio/lib/client'
+
+// Prerender known pages at build; new ones render on first request and are then cached
+export async function generateStaticParams() {
+  const paths = await client.fetch<string[]>(groq`*[_type == 'page' && defined(slug.current)].slug.current`)
+  return paths.map((path) => ({ slug: path.split('/') }))
+}
 
 type Props = {
   params: Promise<{

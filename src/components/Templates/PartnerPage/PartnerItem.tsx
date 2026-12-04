@@ -53,7 +53,7 @@ export default function PartnerItem ({ partner, id = '' }: Props) {
           )}
           <Link href={partnerSlug(partner.slug.current) ?? ''} className='md:ml-auto' tabIndex={isOpen ? 0 : -1}>
             <BorderBox hover={true} className='px-4 w-full py-2 md:py-0 font-euro-technic-extended uppercase text-center'>
-              Read more
+              Read more<span className='sr-only'> about {partner.title}</span>
             </BorderBox>
           </Link>
         </div>

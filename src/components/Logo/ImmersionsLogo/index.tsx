@@ -1,7 +1,6 @@
 const ImmersionsLogo = (props: any) => (
   <svg
-    role="img"
-    aria-label="Immersions-logo"
+    aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg"
     viewBox='0 0 312 103'
     fill="none"
