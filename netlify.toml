@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# Sites created via the API don't get the Next.js runtime auto-installed; without it every route 404s
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
