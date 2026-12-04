@@ -262,7 +262,6 @@ export const navigationItems = groq`
 
 export const mailchimpConfig = groq`
   mailchimpConfig {
-    apiKey,
     listId,
     dataCenter,
   },

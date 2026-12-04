@@ -7,6 +7,6 @@ import { redirect } from 'next/navigation'
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
   const redirectTo = searchParams.get('redirectTo')
-  draftMode().disable()
+  ;(await draftMode()).disable()
   redirect(redirectTo ? redirectTo : getProductionUrl())
 }

@@ -8,21 +8,22 @@ import ScrollToTop from '@/components/ScrollToTop'
 import SkipToMainContent from '@/components/SkipToMainContent'
 import { shouldAutoPlay } from '@/components/Layout/helpers'
 
-export default function Layout({
-  children, // will be a page or nested layout
-}: {
-  children: React.ReactNode
-}) {
+export default async function Layout(
+  {
+    children, // will be a page or nested layout
+  }: {
+    children: React.ReactNode
+  }
+) {
   return (
     <body className={`${EuroTechnicExtended.variable} ${Eina.variable} ${Inter.className} bg-zinc-800`}>
       <SkipToMainContent />
       <ScrollToTop />
       <script dangerouslySetInnerHTML={{__html: `document.body.classList.add('no-transition');`}}></script>
-      {draftMode().isEnabled && <PreviewBanner />}
-      <VideoBackground shouldAutoPlay={shouldAutoPlay()} />
+      {(await draftMode()).isEnabled && <PreviewBanner />}
+      <VideoBackground shouldAutoPlay={await shouldAutoPlay()} />
       {children}
       <script dangerouslySetInnerHTML={{__html: `window.addEventListener('load', function() { document.body.classList.remove('no-transition'); });`}}></script>
-      <script defer data-domain="immersions.site" src="https://plausible.ichiva.no/js/script.js"></script>
     </body>
-  )
+  );
 }

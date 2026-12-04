@@ -21,8 +21,9 @@ const mailchimpApiConfig = async (): Promise<MailchimpConfig> => {
 export const getClient = async (): Promise<any> => {
   const config = await mailchimpApiConfig()
 
+  // Key lives in env, not Sanity: the dataset is publicly readable
   mailchimp.setConfig({
-    apiKey: config.apiKey,
+    apiKey: process.env.MAILCHIMP_API_KEY,
     server: config.dataCenter,
   })
 

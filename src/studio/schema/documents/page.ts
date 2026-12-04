@@ -1,5 +1,5 @@
 import { defineType } from 'sanity'
-import { DocumentsIcon } from '@sanity/icons'
+import { DocumentsIcon } from '@sanity/icons/Documents'
 import { title, slug, blockContent, seoFields, pageMetaFields } from '../defaults'
 
 export const page = defineType({

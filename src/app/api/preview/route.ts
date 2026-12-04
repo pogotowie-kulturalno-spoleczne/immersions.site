@@ -9,7 +9,7 @@ export async function GET(req: Request) {
   const slug = searchParams.get('slug')
 
   if (secret === process.env.NEXT_PUBLIC_SANITY_PREVIEW_SECRET) {
-    draftMode().enable()
+    (await draftMode()).enable()
     const url = resolveHref({
       _type: doc ?? '',
       slug

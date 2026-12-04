@@ -1,5 +1,5 @@
 import { StructureBuilder } from 'sanity/structure'
-import { CalendarIcon } from '@sanity/icons'
+import { CalendarIcon } from '@sanity/icons/Calendar'
 import { documentListItem } from './helpers'
 import { SortOrdering } from 'sanity'
 

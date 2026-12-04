@@ -1,8 +1,8 @@
 import Image from 'next/image'
-import { SanityAsset } from '@sanity/image-url/lib/types/types'
-import imageUrlBuilder from '@sanity/image-url'
+import type { SanityAsset } from '@sanity/image-url'
+import { createImageUrlBuilder as imageUrlBuilder } from '@sanity/image-url'
 import { client } from '@/studio/lib/client'
-import { ImageUrlBuilder } from '@sanity/image-url/lib/types/builder'
+import type { ImageUrlBuilder } from '@sanity/image-url'
 import { decodeSanityAsset } from '@/components/Content/helpers'
 
 type Props = {

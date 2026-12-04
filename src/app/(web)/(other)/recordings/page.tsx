@@ -29,7 +29,7 @@ export default async function Page() {
     return notFound()
   }
 
-  const isDraftMode = draftMode().isEnabled
+  const isDraftMode = (await draftMode()).isEnabled
 
   if (isDraftMode && token) {
     return (

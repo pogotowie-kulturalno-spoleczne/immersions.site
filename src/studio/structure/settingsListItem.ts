@@ -1,5 +1,5 @@
 import { StructureBuilder } from 'sanity/structure'
-import { CogIcon } from '@sanity/icons'
+import { CogIcon } from '@sanity/icons/Cog'
 import { singletonListItem } from './helpers'
 
 export const settingsListItem = (S: StructureBuilder) => singletonListItem(

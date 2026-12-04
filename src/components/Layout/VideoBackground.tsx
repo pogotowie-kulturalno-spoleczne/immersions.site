@@ -10,7 +10,7 @@ type Props = {
 export default function VideoBackground({ shouldAutoPlay }: Props) {
   const [autoPlay, setAutoPlay] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const cdnUrl = "https://cdn.mnmt.no/immersions";
+  const cdnUrl = "https://media.immersions.site";
   const setDidAutoplayState = usePageStore((state) => state.setDidAutoPlay)
   const setIsPlayingState = usePageStore((state) => state.setIsPlaying)
   const setIsPlayingStateCallback = () => setIsPlayingState(true)

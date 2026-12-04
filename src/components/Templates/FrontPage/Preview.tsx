@@ -1,6 +1,6 @@
 'use client'
 
-import { useLiveQuery } from 'next-sanity/preview'
+import { useLiveQuery } from '@sanity/preview-kit'
 import FrontPage from './index'
 import { frontPageQuery } from '@/studio/lib/queries'
 

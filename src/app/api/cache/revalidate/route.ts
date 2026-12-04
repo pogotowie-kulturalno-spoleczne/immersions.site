@@ -1,6 +1,5 @@
 //import { revalidateTag, revalidatePath } from 'next/cache'
 import { revalidateTag } from 'next/cache'
-import type { NextApiRequest } from 'next'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { parseBody } from 'next-sanity/webhook'
@@ -10,13 +9,14 @@ export const revalidate = 0;
 const tags = ['frontPage', 'sitemap', 'eventPage', 'partnerPage', 'recordingPage', 'activityPage', 'pages', 'partnerPages', 'navigation', 'footer']
 
 const revalidateAll = () => {
-  tags.map(revalidateTag)
+  // expire: 0 = purge immediately (webhook), not stale-while-revalidate
+  tags.forEach((tag) => revalidateTag(tag, { expire: 0 }))
 }
 
 export async function POST(req: NextRequest) {
   try {
     const { isValidSignature, body } = await parseBody<BodyInit & { _type: string; slug?: Slug }>(
-      req as unknown as NextApiRequest,
+      req,
       process.env.SANITY_REVALIDATE_SECRET,
     )
 

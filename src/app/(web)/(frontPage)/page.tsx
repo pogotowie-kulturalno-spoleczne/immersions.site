@@ -29,9 +29,9 @@ export default async function Home() {
   if (!data || !data.page) {
     return notFound()
   }
-  const autoPlay = shouldAutoPlay()
+  const autoPlay = await shouldAutoPlay()
 
-  const isDraftMode = draftMode().isEnabled
+  const isDraftMode = (await draftMode()).isEnabled
 
   if (isDraftMode && token) {
     return (

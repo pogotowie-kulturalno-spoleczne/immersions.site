@@ -19,7 +19,7 @@ export async function sanityFetch<QueryResponse>({
   params?: QueryParams
   tags: string[]
 }): Promise<QueryResponse> {
-  const isDraftMode = draftMode().isEnabled
+  const isDraftMode = (await draftMode()).isEnabled
   if (isDraftMode && !token) {
     throw new Error(
       'The `SANITY_API_READ_TOKEN` environment variable is required.',
@@ -29,7 +29,7 @@ export async function sanityFetch<QueryResponse>({
   return client.fetch<QueryResponse>(query, params, {
     ...(isDraftMode && {
       token: token,
-      perspective: 'previewDrafts',
+      perspective: 'drafts',
     }),
     next: {
       revalidate: isDraftMode || process.env.NODE_ENV === 'development' ? 0 : false,

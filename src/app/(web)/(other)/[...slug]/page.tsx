@@ -9,9 +9,9 @@ import { generatePageMetadata, generateNotFoundMetadata } from '@/helpers'
 import { Metadata } from 'next'
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string[]
-  }
+  }>
 }
 
 const getData = async (path: string) => {
@@ -22,7 +22,8 @@ const getData = async (path: string) => {
   })
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   if (!params?.slug) {
     return generateNotFoundMetadata()
   }
@@ -33,7 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generatePageMetadata(data)
 }
 
-export default async function Subpage({ params }: Props) {
+export default async function Subpage(props: Props) {
+  const params = await props.params;
   if (!params?.slug) {
     return notFound()
   }
@@ -42,7 +44,7 @@ export default async function Subpage({ params }: Props) {
     return notFound()
   }
 
-  const isDraftMode = draftMode().isEnabled
+  const isDraftMode = (await draftMode()).isEnabled
 
   if (isDraftMode && token) {
     return (
@@ -51,6 +53,6 @@ export default async function Subpage({ params }: Props) {
       </PreviewProvider>
     )
   }
-  
+
   return <Page data={data} />
 }

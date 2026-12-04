@@ -1,5 +1,5 @@
 import {  MenuItem, MenuItemBuilder, StructureBuilder } from 'sanity/structure'
-import { EditIcon } from '@sanity/icons'
+import { EditIcon } from '@sanity/icons/Edit'
 import React from 'react'
 import { SanityDocument } from 'next-sanity'
 import { getProductionUrl } from '../lib/helpers'

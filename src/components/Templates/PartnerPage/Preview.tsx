@@ -1,6 +1,6 @@
 'use client'
 
-import { useLiveQuery } from 'next-sanity/preview'
+import { useLiveQuery } from '@sanity/preview-kit'
 import { useParams } from 'next/navigation'
 import PartnerPage from './index'
 import { partnerPageQuery } from '@/studio/lib/queries'

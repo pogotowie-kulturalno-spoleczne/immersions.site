@@ -1,7 +1,7 @@
 
 'use client'
 
-import { LiveQueryProvider } from 'next-sanity/preview'
+import { LiveQueryProvider } from '@sanity/preview-kit'
 import { suspend } from 'suspend-react'
 //import dynamic from 'next/dynamic'
 //const LiveQueryProvider = dynamic(() => import('next-sanity/preview'))

@@ -139,7 +139,6 @@ declare global {
   type MailchimpConfig = {
     listId: string
     dataCenter: string
-    apiKey: string
   }
 
   type SiteSettings = {

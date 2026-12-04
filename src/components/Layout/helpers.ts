@@ -1,7 +1,6 @@
-import { cookies, draftMode } from 'next/headers'
+import { cookies } from 'next/headers'
 
-export const shouldAutoPlay = (): boolean => {
-  const cookieStore = cookies()
-  const autoPlayValue = cookieStore.get('shouldAutoPlay')
+export const shouldAutoPlay = async (): Promise<boolean> => {
+  const autoPlayValue = (await cookies()).get('shouldAutoPlay')
   return autoPlayValue?.value !== 'false'
 }

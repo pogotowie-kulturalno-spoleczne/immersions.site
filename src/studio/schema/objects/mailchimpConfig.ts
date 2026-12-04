@@ -11,11 +11,6 @@ export default defineType({
       type: 'string',
     }),
     defineField({
-      name: 'apiKey',
-      title: 'API Key',
-      type: 'string',
-    }),
-    defineField({
       name: 'dataCenter',
       title: 'Data Center',
       type: 'string',

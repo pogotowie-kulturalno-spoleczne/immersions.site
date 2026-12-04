@@ -10,35 +10,35 @@ This is a Next.js app that serves as the webpage for Immersions, the European hy
 
 ## Onboarding
 As a developer you should get access to:
-- The Github repository
-- Sanity.io (for project settings and access to the CMS called Sanity Studio)
-- Vercel (deployment and hosting)
+- The Github repository (https://github.com/pogotowie-kulturalno-spoleczne/immersions.site)
+- Sanity.io (organization "Pogotowie Kulturalno-Społeczne", project `rzvxvj8b`)
+- Netlify (deployment and hosting)
+- Cloudflare (DNS for immersions.site and the R2 bucket `immersions-media`)
 
 ## Deployment
-Vercel automatically builds and deploys when we commit to Git. See URLs and branch setup below:
-Production URL: https://immersions.site/ (main branch)
-Stage URL: https://stage.immersions.site/ (develop branch)
+Netlify automatically builds and deploys when we commit to the `main` branch.
+Production URL: https://www.immersions.site/
 
 ## Design sketches
 Figma document can be found here: https://www.figma.com/file/YGfH9g77Bh7WjfS7eYvEzP/Immersions?type=design&node-id=0%3A1&mode=design&t=oKYhhjmQ0R3Hj3bO-1
 
 ## Technical information
-The project is built using Tailwind CSS, Next.js 14 and Sanity.io (used for data storage and CMS). For the being it is hosted on Vercel which relies heavily on caching for performance reasons. In Next.js we're using the App-router and the Sanity Node SDK to request data. 
+The project is built using Tailwind CSS 4, Next.js 16 and Sanity.io (used for data storage and CMS). It is hosted on Netlify, which relies heavily on caching for performance reasons. In Next.js we're using the App-router and the Sanity Node SDK to request data. Node.js 24 is required (see `.nvmrc`).
 
 ### Sanity setup
 All the document and field definitions can be found in `/src/studio/lib/schema/`. This is the "database" setup, where we create the data structure. You can find the queries and the fragments (parts of the queries) in the same folder. When you fire up the project you can navigate to `http://localhost:3000/studio` which is the CMS-part of the system. Other URLs can be found in the setup configred in `src/app`.
 
 ### Video hosting
-The video background files (located in `public/video`) are hosted at the Monument-server (`https://cdn.mnmt.no/immersions/video/`). We're using the CDN-server due to the faster load time (due to the use of Cloudflare Proxy). If the files need to be updated then please contact Monument Administrators (Hallvard Müller, Robert Sæther).
+The video background files (copies in `public/video`) are served from the Cloudflare R2 bucket `immersions-media` at `https://media.immersions.site/` (`video/background.mp4`, `video/background.webm`, `images/poster.jpg`). R2 has free egress, so traffic does not count against the hosting quota. To replace a file, upload it with the same key via the Cloudflare dashboard or `wrangler r2 object put immersions-media/video/background.mp4 --file background.mp4 --remote`.
 
 ### Cache invalidation
 Each time content is updated in the CMS then Sanity sends a webhook-request to `/api/cache/revalidate` to invalidate the site cache.
 
 ### Mailchimp integration
-We wanted a bare minimalist signup form so we created a custom one. We send an API request to Mailchimp to add a new subscriber to our list. The Mailchimp config is stored in the global site settings (check `/src/studio/lib/schema/singletons/settings.ts`).
+We wanted a bare minimalist signup form so we created a custom one. We send an API request to Mailchimp to add a new subscriber to our list. The list ID and data center are stored in the global site settings (check `/src/studio/schema/singletons/settings.ts`). The API key is the `MAILCHIMP_API_KEY` environment variable (Netlify → Site configuration → Environment variables), because the Sanity dataset is publicly readable.
 
 #### How to get/renew API key
-Log into Mailchimp, click your profile picture in the upper right corner, click "Profile", click "Extras", click "API keys", click "Create A Key", give it a name, click "Generate Key", copy the key. The key is managed via [Sanity Studio](https://www.immersions.site/studio) by going to "Settings" -> "Mailchimp Settings". Add it to the field "API Key" and save.
+Log into Mailchimp, click your profile picture in the upper right corner, click "Profile", click "Extras", click "API keys", click "Create A Key", give it a name, click "Generate Key", copy the key. Set it as `MAILCHIMP_API_KEY` in Netlify and redeploy.
 
 ## TODO / Improvements
 - The Newsletter signup form should have reCAPTCHA or Cloudflare Turnstile so that we can prevent misuse/spam
@@ -51,11 +51,12 @@ Log into Mailchimp, click your profile picture in the upper right corner, click 
 
 Copy `.env-sample` to `.env.local´ and add your values.
 
-- NEXT_PUBLIC_SANITY_DATASET - "staging" or "production"
+- NEXT_PUBLIC_SANITY_DATASET - "production"
 - NEXT_PUBLIC_PRODUCTION_URL - can be left empty for now, unless you have a different development URL than http://localhost:3000
 - SANITY_API_READ_TOKEN - this can be generated over at Sanity.io. You need an API token with read access only.
 - SANITY_REVALIDATE_SECRET - this can be set to whatever you want.
-- SANITY_PREVIEW_SECRET - this can be set to whatever you want.
+- NEXT_PUBLIC_SANITY_PREVIEW_SECRET - this can be set to whatever you want.
+- MAILCHIMP_API_KEY - only needed to test the newsletter signup.
 
 Then run the development server:
 

@@ -9,7 +9,7 @@ const PageTitle = ({
   size?: 1 | 2 | 3 | 4 | 5 | 6,
   className?: string
 }) => {
-  const Tag = `h${size}`  as keyof JSX.IntrinsicElements
+  const Tag = `h${size}` as const
   return (
     <Tag className={`${className} font-euro-technic-extended uppercase text-offwhite`}>
       {title ?? children}
