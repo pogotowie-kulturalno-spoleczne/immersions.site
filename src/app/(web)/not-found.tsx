@@ -24,7 +24,7 @@ export default async function NotFound() {
           </section>
         </Main>
       </div>
-      <Footer className='flex-grow flex flex-col justify-end' data={layoutData.footer} />
+      <Footer className='grow flex flex-col justify-end' data={layoutData.footer} />
     </div>
   )
 }

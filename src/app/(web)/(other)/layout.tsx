@@ -17,7 +17,7 @@ export default async function Layout({
         </HeaderContainer>
         {children}
       </div>
-      <Footer className='flex-grow flex flex-col justify-end' data={layoutData.footer} />
+      <Footer className='grow flex flex-col justify-end' data={layoutData.footer} />
     </div>
   )
 }

@@ -29,7 +29,7 @@ export default function NavigationItem({ isTabable = true, menuItem, setAllOther
   useEffect(() => setClicked(false), [pathname])
   return (
     <>
-      <Link href={menuItem.href} onClick={() => click()} tabIndex={isTabable ? 0 : -1} target={menuItem.target} className={`${tt['transparent-text-inverse']} ${((isCurrent || clicked) && !isDisabled) ? tt['active-inverse'] : ''} hyphens-auto break-words font-euro-technic-extended uppercase text-3xl xs:text-4xl sm:text-5xl xl:text-6xl 2xl:text-7xl`}>
+      <Link href={menuItem.href} onClick={() => click()} tabIndex={isTabable ? 0 : -1} target={menuItem.target} className={`${tt['transparent-text-inverse']} ${((isCurrent || clicked) && !isDisabled) ? tt['active-inverse'] : ''} hyphens-auto wrap-break-word font-euro-technic-extended uppercase text-3xl xs:text-4xl sm:text-5xl xl:text-6xl 2xl:text-7xl`}>
         {menuItem.title}
       </Link>
     </>

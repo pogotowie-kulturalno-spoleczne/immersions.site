@@ -62,7 +62,7 @@ export default function CollapsibleRow({ id = '', persistState = false, persistS
   }, [open, setOpenParent, persistState, addToQueryString, removeFromQueryString])
   return (
     <>
-      <div className='ml-10 sm:ml-16 h-[1px] border-t border-offwhite first:hidden'></div>
+      <div className='ml-10 sm:ml-16 h-px border-t border-offwhite first:hidden'></div>
       <div className='flex flex-col gap-y-2 mt-4 mb-2'>
         <button className='flex flex-row gap-x-4' onClick={() => setOpen(!open)} aria-controls={identifier} aria-expanded={open}>
           <div className='w-6 sm:w-12'>

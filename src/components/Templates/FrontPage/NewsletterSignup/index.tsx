@@ -116,7 +116,7 @@ export default function NewsletterSignup({ className, privacyPolicyContent, setO
             id='email' 
             name='email' 
             required
-            className={`${hasFocus ? 'px-4 w-full sm:pr-44' : 'sm:min-w-72 placeholder:text-center cursor-pointer hover:bg-offwhite placeholder:hover:text-zinc-800'} ${success ? 'border-green-300' : 'border-offwhite'} transition-all text-sm xxs:text-base bg-transparent rounded-full border-2 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite w-full pb-1 pt-1.5`}
+            className={`${hasFocus ? 'px-4 w-full sm:pr-44' : 'sm:min-w-72 placeholder:text-center cursor-pointer hover:bg-offwhite hover:placeholder:text-zinc-800'} ${success ? 'border-green-300' : 'border-offwhite'} transition-all text-sm xxs:text-base bg-transparent rounded-full border-2 placeholder:font-euro-technic-extended placeholder:uppercase placeholder:text-offwhite text-offwhite w-full pb-1 pt-1.5`}
             placeholder={success ? '' : hasFocus ? 'Email' : 'Sign up for news'}
           />
           {success && (

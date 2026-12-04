@@ -29,7 +29,7 @@ export default function Logoheader({ value }: Props) {
         title={logo?.asset.title ?? ''}
         width={decoded.width} 
         height={decoded.height} 
-        className='h-[3rem] pt-0.5 w-auto'
+        className='h-12 pt-0.5 w-auto'
       />
       <PageTitle className='mt-0' title={title} size={size} />
     </div>

@@ -28,7 +28,7 @@ const EventPage = ({
                 <div className='my-8'>
                   {data.pastEvents.map((event: EventDocument, index: number) => (
                     <Fragment key={index}>
-                      <div className='h-[1px] border-t border-offwhite first:hidden my-12'></div>
+                      <div className='h-px border-t border-offwhite first:hidden my-12'></div>
                       <EventCard isPastEvent={true} isTabable={pastEventOpen} event={event} />
                     </Fragment>
                   ))}
@@ -42,7 +42,7 @@ const EventPage = ({
                 <div className='my-8'>
                   {data.events.map((event: EventDocument, index: number) => (
                     <Fragment key={index}>
-                      <div className='h-[1px] border-t border-offwhite first:hidden my-12'></div>
+                      <div className='h-px border-t border-offwhite first:hidden my-12'></div>
                       <EventCard isTabable={futureEventsOpen} event={event} />
                     </Fragment>
                   ))}

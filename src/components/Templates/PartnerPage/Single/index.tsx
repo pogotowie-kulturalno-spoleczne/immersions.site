@@ -26,7 +26,7 @@ export default function SinglePartnerPage ({
             <PageTitle>
               <TextFit maxHeight={75} text={data.page.title} />
             </PageTitle>
-            <div className='h-[1px] border-t border-offwhite first:hidden'></div>
+            <div className='h-px border-t border-offwhite first:hidden'></div>
           </div>
           <div>
             {data.page?.logoHover && (
@@ -47,7 +47,7 @@ export default function SinglePartnerPage ({
                   ))}
                 </BorderBox>
               </div>
-              <div className='sm:hidden flex flex-grow flex-col justify-center gap-y-4'>
+              <div className='sm:hidden flex grow flex-col justify-center gap-y-4'>
                 {data.page.links.map((link, index) => (
                   <BorderBox key={index} className='px-4 py-2 font-euro-technic-extended uppercase text-center'>
                     <Link href={link.url} target='_blank'>{link.title}</Link>
